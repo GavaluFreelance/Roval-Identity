@@ -120,41 +120,28 @@ body { margin: 0; }
   .replay { display: none; }
 }
 
-/* Chapter system — editorial colour fields drawn from the Roval website. */
+/* Chapter system — one background, one editorial grid. */
 :root {
-  --field-gutter: clamp(24px, 6vw, 90px);
-  --field-top: clamp(36px, 8vh, 78px);
-  --chapter-heading: clamp(39px, 4.1vw, 61px);
+  --chapter-gutter: max(24px, 8vw);
+  --chapter-top: clamp(42px, 15svh, 150px);
+  --chapter-title: clamp(36px, 5.5vw, 76px);
   --chapter-body: clamp(18px, 1.65vw, 24px);
-  --chapter-statement: clamp(40px, 4.6vw, 68px);
-  --diagram-heading: clamp(25px, 2.45vw, 36px);
-  --diagram-note: clamp(15px, 1.25vw, 18px);
 }
 .slide[hidden], .nav-button[hidden] { display: none; }
 .concept, .purpose, .model {
+  background: var(--chalk);
+  color: var(--olive);
   text-align: left;
-  padding: 0;
-  place-items: stretch;
   min-height: 100svh;
-}
-.chapter-heading {
-  margin: 0;
-  font: italic 400 var(--chapter-heading)/1.08 Georgia, 'Times New Roman', serif;
-  letter-spacing: -.035em;
-}
-.presentation.is-sand, .concept { background: var(--sand); color: var(--olive); }
-.presentation.is-dark, .purpose, .model { background: var(--olive); color: var(--sand); }
-.is-sand .slide-navigation, .is-sand .nav-button { color: var(--olive); }
-.is-dark .slide-navigation, .is-dark .nav-button { color: var(--sand); }
-.slide-navigation, .replay { z-index: 3; }
-
-/* Slides 02–03 — the website's editorial hierarchy and eight-percent margin. */
-.concept, .purpose {
   grid-template-columns: minmax(0, 1fr);
-  place-items: center start;
-  padding: clamp(52px, 8vw, 118px) max(24px, 8vw) 96px;
+  place-items: start;
+  padding: var(--chapter-top) var(--chapter-gutter) 88px;
 }
-.intro-frame { width: min(100%, 1380px); margin-inline: auto; }
+.intro-frame {
+  width: min(100%, 1380px);
+  margin-inline: auto;
+  min-width: 0;
+}
 .chapter-label {
   font: 400 13px/1.4 Manrope, system-ui, sans-serif;
   letter-spacing: .16em;
@@ -162,7 +149,7 @@ body { margin: 0; }
   margin: 0 0 clamp(16px, 2vw, 30px);
 }
 .intro-title {
-  font: 400 clamp(36px, 5.5vw, 76px)/1.07 Georgia, 'Times New Roman', serif;
+  font: 400 var(--chapter-title)/1.07 Georgia, 'Times New Roman', serif;
   letter-spacing: -.025em;
   margin: 0;
   text-wrap: pretty;
@@ -182,118 +169,76 @@ body { margin: 0; }
   text-wrap: pretty;
 }
 .purpose .intro-title { max-width: 1260px; }
-.purpose .intro-title em { color: var(--clay); }
+.purpose .intro-title em { color: inherit; }
 .concept.is-entering .chapter-body, .purpose.is-entering .chapter-body, .model.is-entering .chapter-body {
   animation: rise-in .72s cubic-bezier(.22,.61,.36,1) both;
 }
+.slide-navigation, .replay { z-index: 3; }
 
-/* Slide 04 — the website's four audience fields, connected to the business model. */
-.model-content {
-  width: 100%;
-  min-width: 0;
+/* Slide 04 — four contiguous colour fields from the website. */
+.model-heading-row {
   display: flex;
-  flex-direction: column;
-  padding: var(--field-top) var(--field-gutter) 83px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: clamp(20px, 2.4vw, 34px);
 }
-.model-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-top: 18px; }
-.model-diagram { display: flex; flex-direction: column; align-items: center; text-align: center; --model-gap: 8px; --branch-height: clamp(13px, 1.5vw, 21px); width: min(100%, 1260px); margin-inline: auto; }
-.model-foundation h3 {
-  font: 400 var(--diagram-heading)/1.12 Georgia, 'Times New Roman', serif;
-  letter-spacing: -.025em;
-  margin: 0 0 7px;
+.model-formats {
+  margin: 0;
+  font: 300 clamp(14px, 1.45vw, 22px)/1.5 Manrope, system-ui, sans-serif;
+  letter-spacing: .025em;
 }
-.model-foundation p { font: 300 var(--diagram-note)/1.5 Manrope, system-ui, sans-serif; margin: 0; }
-.model-stem { width: 1px; height: clamp(13px, 1.5vw, 22px); background: var(--sand); opacity: .8; }
-.model-brand {
-  background: var(--chalk);
-  color: var(--olive);
-  font: 400 clamp(36px, 3.8vw, 53px)/1 'Cormorant Garamond', Georgia, serif;
-  letter-spacing: .16em;
-  padding: 10px 38px;
-  padding-left: calc(38px + .16em);
-  min-width: min(100%, 240px);
-}
-.model-stem.lower { height: clamp(15px, 1.6vw, 24px); }
 .model-audiences {
   display: grid;
-  position: relative;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--model-gap);
-  width: 100%;
-  padding-top: var(--branch-height);
-}
-.model-audiences::before {
-  content: '';
-  position: absolute;
-  left: calc(12.5% - 3px);
-  right: calc(12.5% - 3px);
-  top: 0;
-  height: 1px;
-  background: var(--sand);
-  opacity: .8;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .model-audience {
-  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
   align-items: flex-start;
   text-align: left;
-  gap: 12px;
-  padding: clamp(16px, 2vw, 28px);
-  color: #25271C;
+  gap: 15px;
+  padding: clamp(16px, 2.4vw, 36px);
+  color: var(--olive);
   background: var(--sand);
-  min-height: clamp(118px, 11vw, 160px);
+  min-height: clamp(110px, 18svh, 180px);
+  min-width: 0;
 }
-.model-audience:nth-child(2) { background: var(--sage); }
-.model-audience:nth-child(3) { background: var(--clay); }
+.model-audience:nth-child(2) { background: var(--sage); color: #25271C; }
+.model-audience:nth-child(3) { background: var(--clay); color: #25271C; }
 .model-audience:nth-child(4) { background: var(--muted-olive); }
-.model-audience::before {
-  content: '';
-  position: absolute;
-  top: calc(-1 * var(--branch-height));
-  height: var(--branch-height);
-  width: 1px;
-  background: var(--sand);
-  opacity: .8;
-  left: 50%;
-}
-.model-audience h3 {
-  font: italic 400 clamp(19px, 1.9vw, 28px)/1.15 Georgia, 'Times New Roman', serif;
+.model-audience h4 {
+  font: italic 400 clamp(18px, 2.7vw, 40px)/1.15 Georgia, 'Times New Roman', serif;
   letter-spacing: -.025em;
   margin: 0;
   overflow-wrap: anywhere;
 }
-.model-audience p { font: 350 var(--diagram-note)/1.5 Manrope, system-ui, sans-serif; letter-spacing: .01em; margin: 0; max-width: 220px; overflow-wrap: break-word; }
-.model-formats { margin-top: clamp(18px, 2.1vw, 30px); }
-.model-formats h3 { font: 400 12px/1.4 Manrope, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .16em; margin: 0 0 8px; }
-.model-formats p { font: 300 var(--chapter-body)/1.5 Manrope, system-ui, sans-serif; margin: 0; letter-spacing: .025em; }
-.model-formats p span { padding: 0 .1em; }
-
+.model-audience p {
+  font: 300 clamp(14px, 1.5vw, 22px)/1.5 Manrope, system-ui, sans-serif;
+  letter-spacing: .01em;
+  margin: 0;
+}
 @media (max-width: 820px) {
-  :root { --field-gutter: max(6vw, 24px); --field-top: 35px; --chapter-heading: clamp(38px, 7vw, 54px); --chapter-statement: clamp(35px, 7vw, 52px); --chapter-body: clamp(17px, 3.5vw, 22px); }
-  .concept, .purpose { padding: 48px max(24px, 8vw) 84px; }
+  :root { --chapter-top: clamp(42px, 11svh, 88px); --chapter-body: clamp(17px, 3.5vw, 22px); }
   .intro-columns { grid-template-columns: 1fr; gap: 16px; }
-  .model-audiences { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 0; gap: 6px; }
-  .model-audiences::before, .model-audience::before { display: none; }
-  .model-audience { padding: 14px; min-height: 120px; }
-  .model-audience h3 { font-size: clamp(17px, 3.6vw, 25px); }
-  .model-diagram { margin-top: 18px; }
+  .model-audience { min-height: 115px; padding: 14px; }
+  .model-audience h4 { font-size: clamp(17px, 3.2vw, 26px); }
+}
+@media (max-width: 420px) {
+  .model-audience { padding: 12px; }
+  .model-audience h4 { font-size: 17px; }
 }
 @media (max-height: 560px) and (orientation: landscape) {
-  :root { --field-top: 20px; --field-gutter: max(4vw, 22px); --chapter-heading: 34px; --chapter-body: clamp(15px, 3.5vh, 20px); --chapter-statement: clamp(27px, 7.7vh, 45px); --diagram-heading: 25px; --diagram-note: 13px; }
-  .concept, .purpose { padding: 20px max(24px, 8vw) 64px; }
-  .intro-title { font-size: clamp(34px, 9.5vh, 55px); }
+  :root { --chapter-top: 20px; --chapter-title: clamp(32px, 9.5vh, 55px); --chapter-body: clamp(15px, 3.5vh, 20px); }
+  .concept, .purpose, .model { padding-bottom: 64px; }
+  .chapter-label { margin-bottom: 12px; }
   .concept .intro-title { margin-bottom: 16px; }
   .intro-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5%; }
-  .model-content { padding-bottom: 60px; }
-  .model-body { padding-top: 10px; }
-  .model-audiences { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .model-brand { font-size: 32px; padding-block: 4px; }
-  .model-stem, .model-stem.lower { height: 10px; }
-  .model-audience { min-height: 80px; padding: 8px; gap: 6px; }
-  .model-audience h3 { font-size: clamp(15px, 2.4vw, 20px); }
-  .model-formats { margin-top: 12px; }
+  .model-heading-row { margin-bottom: 14px; }
+  .model-audience { min-height: 75px; padding: 12px; gap: 6px; }
+  .model-audience h4 { font-size: clamp(17px, 3.5vh, 24px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .concept.is-entering .chapter-body, .purpose.is-entering .chapter-body, .model.is-entering .chapter-body { animation: none; }
