@@ -4,6 +4,7 @@
 
 :root {
   --chalk: #F8F5EE;
+  --sand: #E5D9C9;
   --olive: #3D402D;
   --sage: #858972;
   font-family: Manrope, system-ui, sans-serif;
@@ -119,10 +120,10 @@ body { margin: 0; }
 
 /* Slide 02 — the company concept */
 .slide[hidden], .nav-button[hidden] { display: none; }
-.presentation.is-dark { background: var(--olive); color: var(--chalk); }
+.presentation.is-dark { background: var(--olive); color: var(--sand); }
 .concept {
   position: relative;
-  color: var(--chalk);
+  color: var(--sand);
   background: var(--olive);
   place-items: center;
   text-align: left;
@@ -132,7 +133,7 @@ body { margin: 0; }
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: clamp(26px, 3.2vw, 48px);
+  gap: clamp(14px, 1.8vw, 26px);
   width: min(100%, 760px);
 }
 .concept h2 {
@@ -151,10 +152,10 @@ body { margin: 0; }
 .concept p {
   max-width: 100%;
   margin: 0;
-  font-size: clamp(19px, 1.7vw, 24px);
-  font-weight: 350;
-  line-height: 1.7;
-  letter-spacing: .015em;
+  font-size: clamp(16px, 1.35vw, 19px);
+  font-weight: 300;
+  line-height: 1.85;
+  letter-spacing: .045em;
   text-wrap: pretty;
 }
 .concept.is-entering h2 {
@@ -163,21 +164,20 @@ body { margin: 0; }
 .concept.is-entering p {
   animation: rise-in .8s cubic-bezier(.22,.61,.36,1) .13s both;
 }
-.is-dark .slide-navigation { color: var(--chalk); }
-.is-dark .nav-button { color: var(--chalk); }
+.is-dark .slide-navigation { color: var(--sand); }
+.is-dark .nav-button { color: var(--sand); }
 .slide-navigation { z-index: 3; }
 .replay { z-index: 3; }
 @media (max-width: 850px) {
   .concept { place-items: center; padding: 48px max(7vw, 24px) 84px; }
-  .concept-content { gap: clamp(24px, 5vw, 38px); }
+  .concept-content { gap: clamp(14px, 2.8vw, 22px); }
   .concept h2 { font-size: clamp(48px, 9.6vw, 81px); }
-  .concept p { font-size: clamp(17px, 3.5vw, 22px); }
 }
 @media (max-height: 500px) and (orientation: landscape) {
   .concept { padding-block: 22px 65px; }
   .concept-content { gap: 14px; }
   .concept h2 { font-size: clamp(40px, 11vh, 65px); }
-  .concept p { font-size: clamp(15px, 3.7vh, 19px); line-height: 1.5; }
+  .concept p { font-size: clamp(16px, 1.35vw, 19px); line-height: 1.85; }
 }
 @media (prefers-reduced-motion: reduce) {
   .concept.is-entering h2, .concept.is-entering p { animation: none; }
