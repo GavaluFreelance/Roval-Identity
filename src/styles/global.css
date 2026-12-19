@@ -245,3 +245,54 @@ body { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .concept.is-entering .chapter-body, .purpose.is-entering .chapter-body, .model.is-entering .chapter-body { animation: none; }
 }
+
+/* Slide 05 — a full-colour opening for the identity chapter. */
+.identity-opening {
+  background: var(--olive);
+  color: var(--chalk);
+  text-align: left;
+  min-height: 100svh;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: start;
+  padding: var(--chapter-top) var(--chapter-gutter) 88px;
+}
+.identity-composition {
+  display: grid;
+  grid-template-columns: 39% minmax(0, 1fr);
+  align-items: center;
+  gap: 2%;
+  margin-top: clamp(30px, 7svh, 90px);
+  min-height: clamp(240px, 40svh, 440px);
+}
+.identity-title {
+  color: var(--chalk);
+  font: 400 clamp(54px, 8.2vw, 115px)/.99 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.045em;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+.identity-title em { font-style: italic; }
+.identity-symbol {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  align-self: center;
+}
+.identity-opening.is-entering .identity-composition { animation: rise-in .85s cubic-bezier(.22,.61,.36,1) both; }
+.is-dark .slide-navigation, .is-dark .nav-button { color: var(--chalk); }
+@media (max-width: 760px) {
+  .identity-composition { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 24px; min-height: auto; }
+  .identity-title { font-size: clamp(52px, 11vw, 82px); }
+  .identity-symbol { width: min(100%, 560px); justify-self: center; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .identity-opening { padding-bottom: 64px; }
+  .identity-composition { grid-template-columns: 39% minmax(0, 1fr); gap: 2%; margin-top: 18px; min-height: 0; }
+  .identity-title { font-size: clamp(40px, 11vh, 68px); }
+  .identity-symbol { max-height: 38vh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .identity-opening.is-entering .identity-composition { animation: none; }
+}
