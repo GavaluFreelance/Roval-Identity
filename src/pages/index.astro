@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/RovalLogo.png';
+const portrait = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Pb2.jpg';
 ---
 <!doctype html>
 <html lang="da">
@@ -26,24 +27,27 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
     </section>
     <section class="slide concept" aria-labelledby="concept-title" hidden>
       <div class="concept-content">
-        <h2 id="concept-title" tabindex="-1">Hvad er Roval?</h2>
+        <h2 id="concept-title" class="chapter-heading">Hvad er Roval?</h2>
         <div class="chapter-body concept-body">
-        <p class="concept-detail">Roval bygger på Robie Valenzuelas mangeårige erfaring inden for kropsbehandling og undervisning.</p>
-        <p class="concept-detail">Gennem foredrag, workshops og kurser formidler virksomheden viden om samspillet mellem krop og sind og kroppens betydning for vores trivsel, personlige udvikling og relationer.</p>
+          <p>Roval bygger på Robie Valenzuelas mangeårige erfaring inden for kropsbehandling og undervisning.</p>
+          <p>Gennem foredrag, workshops og kurser formidler virksomheden viden om samspillet mellem krop og sind og kroppens betydning for vores trivsel, personlige udvikling og relationer.</p>
         </div>
       </div>
+      <figure class="concept-portrait">
+        <img src={portrait} width="1122" height="1422" alt="Robie Valenzuela" />
+      </figure>
     </section>
     <section class="slide purpose" aria-labelledby="purpose-title" hidden>
-      <div class="purpose-content">
-        <h2 id="purpose-title">Formål</h2>
-        <div class="chapter-body purpose-body">
-          <p>At styrke menneskers forståelse af sig selv og deres relationer gennem <em>større kropsbevidsthed.</em></p>
-        </div>
+      <div class="purpose-title-field">
+        <h2 id="purpose-title" class="chapter-heading">Formål</h2>
+      </div>
+      <div class="chapter-body purpose-body">
+        <p>At styrke menneskers forståelse af sig selv og deres relationer gennem <em>større kropsbevidsthed.</em></p>
       </div>
     </section>
     <section class="slide model" aria-labelledby="model-title" hidden>
       <div class="model-content">
-        <h2 id="model-title">Virksomhedsmodel</h2>
+        <h2 id="model-title" class="chapter-heading">Virksomhedsmodel</h2>
         <div class="chapter-body model-body">
         <div class="model-diagram">
           <div class="model-foundation">
@@ -123,15 +127,15 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
         slide.hidden = i !== index;
         slide.classList.toggle('is-entering', i === index && index !== 0);
       });
-      presentation.classList.toggle('is-dark', index === 2);
+      presentation.classList.toggle('is-dark', index === 2 || index === 3);
       presentation.classList.toggle('is-sand', index === 1);
-      presentation.classList.toggle('is-muted', index === 3);
+      presentation.classList.toggle('is-muted', false);
       previous.disabled = index === 0;
       next.disabled = index === slides.length - 1;
       count.textContent = String(index + 1).padStart(2, '0') + ' / 13';
       count.setAttribute('aria-label', 'Slide ' + (index + 1) + ' af 13');
       if (replay) replay.hidden = index !== 0;
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', ['#F8F5EE', '#E5D9C9', '#3D402D', '#B4B29B'][index] ?? '#F8F5EE');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', ['#F8F5EE', '#E5D9C9', '#3D402D', '#3D402D'][index] ?? '#F8F5EE');
       if (updateUrl) history.replaceState(null, '', index === 0 ? location.pathname + location.search : '#slide-' + (index + 1));
       if (updateUrl) window.scrollTo({ top: 0, behavior: 'instant' });
     }
