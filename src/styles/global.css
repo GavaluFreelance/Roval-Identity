@@ -246,91 +246,128 @@ body { margin: 0; }
   .concept.is-entering .chapter-body, .purpose.is-entering .chapter-body, .model.is-entering .chapter-body { animation: none; }
 }
 
-/* Slide 05 — logo and symbol, shown as a family. */
+/* Slide 05 — full-bleed identity board, not the editorial chapter grid. */
 .identity-logo {
   background: var(--chalk);
   color: var(--chapter-ink);
   text-align: left;
   min-height: 100svh;
-  grid-template-columns: minmax(0, 1fr);
-  place-items: start;
-  padding: var(--chapter-top) var(--chapter-gutter) 88px;
+  display: block;
+  padding: 0 0 70px;
 }
-.identity-heading-row {
+.identity-board {
+  width: 100%;
+  min-height: calc(100svh - 70px);
   display: grid;
-  grid-template-columns: 58% minmax(0, 1fr);
-  gap: 5%;
-  align-items: end;
-  margin-bottom: clamp(20px, 2.4vw, 34px);
-}
-.identity-description {
-  font: 300 clamp(14px, 1.45vw, 22px)/1.65 Manrope, system-ui, sans-serif;
-  letter-spacing: .025em;
-  margin: 0;
-  max-width: 460px;
-}
-.identity-logo-grid {
-  display: grid;
-  grid-template-columns: 57% 43%;
+  grid-template-columns: 55% 45%;
+  grid-template-rows: 57fr 43fr;
+  grid-template-areas: "primary detail" "primary story";
 }
 .identity-logo-field {
   min-width: 0;
   margin: 0;
   position: relative;
-  min-height: clamp(190px, 37svh, 390px);
   display: grid;
   place-items: center;
-  padding: 32px 28px 56px;
+  overflow: hidden;
 }
-.primary-logo { background: var(--sand); color: var(--olive); }
-.symbol-only { background: var(--olive); color: var(--chalk); }
+.primary-logo {
+  grid-area: primary;
+  background: var(--sand);
+  color: var(--olive);
+  padding: 70px 6% 70px;
+}
+.identity-board-label {
+  position: absolute;
+  left: clamp(24px, 4vw, 64px);
+  font: 400 clamp(10px, 1vw, 14px)/1.4 Manrope, system-ui, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  z-index: 1;
+  margin: 0;
+}
+.primary-logo h2 { top: clamp(28px, 5vh, 60px); }
+.primary-logo figcaption, .symbol-only figcaption { bottom: clamp(20px, 3.5vh, 40px); }
 .identity-lockup {
-  width: min(74%, 430px);
+  width: min(91%, 720px);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(10px, 1.35vw, 20px);
+  gap: clamp(14px, 2.6vw, 40px);
 }
 .identity-lockup img { width: 100%; height: auto; display: block; }
 .identity-wordmark {
-  font: 400 clamp(30px, 5.2vw, 74px)/1 'Cormorant Garamond', Georgia, serif;
+  font: 400 clamp(42px, 7.5vw, 118px)/1 'Cormorant Garamond', Georgia, serif;
   letter-spacing: .16em;
   padding-left: .16em;
 }
-.symbol-only > img { display: block; width: min(86%, 430px); height: auto; }
-.identity-logo-field figcaption {
+.symbol-only {
+  grid-area: detail;
+  background: var(--olive);
+  color: var(--chalk);
+  min-height: 250px;
+  isolation: isolate;
+}
+.symbol-only > img {
   position: absolute;
-  bottom: clamp(12px, 1.6vw, 24px);
-  left: 0;
-  width: 100%;
-  text-align: center;
-  font: 400 11px/1.4 Manrope, system-ui, sans-serif;
-  letter-spacing: .12em;
-  text-transform: uppercase;
+  width: 153%;
+  max-width: none;
+  height: auto;
+  top: 46%;
+  left: 50%;
+  transform: translate(-47%, -50%);
+  display: block;
 }
-.identity-logo.is-entering .chapter-body { animation: rise-in .72s cubic-bezier(.22,.61,.36,1) both; }
-@media (max-width: 900px) {
-  .identity-heading-row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .identity-description { max-width: 600px; }
-  .identity-logo-field { padding-inline: 16px; }
+.symbol-only figcaption {
+  color: var(--chalk);
+  background: var(--olive);
+  padding: 5px 6px;
+  margin-left: -6px;
 }
-@media (max-width: 540px) {
-  .identity-logo-grid { grid-template-columns: minmax(0, 1fr); }
-  .identity-logo-field { min-height: 190px; }
-  .identity-lockup { width: min(60%, 220px); }
-  .symbol-only > img { width: min(70%, 260px); }
-  .identity-wordmark { font-size: 41px; }
+.identity-story {
+  grid-area: story;
+  background: var(--clay);
+  color: #25271C;
+  display: flex;
+  align-items: center;
+  padding: clamp(28px, 5vw, 84px) clamp(24px, 4vw, 64px);
+}
+.identity-story-inner { max-width: 520px; }
+.identity-story h3 {
+  font: italic 400 clamp(46px, 6.2vw, 96px)/1 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.045em;
+  margin: 0 0 clamp(16px, 2vw, 28px);
+}
+.identity-story p {
+  font: 300 clamp(16px, 1.65vw, 24px)/1.65 Manrope, system-ui, sans-serif;
+  letter-spacing: .02em;
+  margin: 0;
+  text-wrap: pretty;
+}
+.identity-logo.is-entering .identity-lockup { animation: rise-in .9s cubic-bezier(.22,.61,.36,1) both; }
+.identity-logo.is-entering .identity-story-inner { animation: rise-in .85s cubic-bezier(.22,.61,.36,1) .14s both; }
+@media (max-width: 720px) and (orientation: portrait) {
+  .identity-board { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; grid-template-areas: "primary" "detail" "story"; }
+  .primary-logo { min-height: 390px; padding: 70px 10%; }
+  .identity-lockup { width: min(100%, 430px); }
+  .identity-wordmark { font-size: clamp(52px, 11vw, 74px); }
+  .symbol-only { min-height: 230px; }
+  .symbol-only > img { width: 135%; }
+  .identity-story { min-height: 230px; }
 }
 @media (max-height: 560px) and (orientation: landscape) {
-  .identity-logo { padding-bottom: 64px; }
-  .identity-heading-row { grid-template-columns: 57% minmax(0, 1fr); gap: 5%; margin-bottom: 14px; }
-  .identity-logo-grid { grid-template-columns: 57% 43%; }
-  .identity-logo-field { min-height: 155px; padding: 20px 20px 32px; }
-  .identity-lockup { width: min(65%, 200px); gap: 8px; }
-  .identity-wordmark { font-size: 34px; }
-  .symbol-only > img { width: min(75%, 220px); }
-  .identity-logo-field figcaption { bottom: 10px; }
+  .identity-logo { padding-bottom: 60px; }
+  .identity-board { min-height: calc(100svh - 60px); }
+  .primary-logo { padding: 50px 5%; }
+  .symbol-only { min-height: 150px; }
+  .identity-wordmark { font-size: clamp(35px, 8vh, 60px); }
+  .identity-story { padding: 16px 24px; }
+  .identity-story h3 { font-size: clamp(32px, 9vh, 48px); margin-bottom: 8px; }
+  .identity-story p { font-size: 15px; line-height: 1.45; }
+  .identity-board-label { left: 24px; font-size: 10px; }
+  .primary-logo h2 { top: 16px; }
+  .primary-logo figcaption, .symbol-only figcaption { bottom: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .identity-logo.is-entering .chapter-body { animation: none; }
+  .identity-logo.is-entering .identity-lockup, .identity-logo.is-entering .identity-story-inner { animation: none; }
 }
