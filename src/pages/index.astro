@@ -8,7 +8,7 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#F8F5EE" />
+  <meta name="theme-color" content="#E5D9C9" />
   <title>Roval — Virksomhedskoncept &amp; visuel identitet</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -82,13 +82,13 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
         slide.classList.toggle('is-entering', i === index && index !== 0);
       });
       presentation.classList.toggle('is-dark', false);
-      presentation.classList.toggle('is-sand', index === 1 || index === 2);
+      presentation.classList.toggle('is-sand', index <= 2);
       previous.disabled = index === 0;
       next.disabled = index === slides.length - 1;
       count.textContent = String(index + 1).padStart(2, '0') + ' / 13';
       count.setAttribute('aria-label', 'Slide ' + (index + 1) + ' af 13');
       if (replay) replay.hidden = index !== 0;
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', index === 1 || index === 2 ? '#E5D9C9' : '#F8F5EE');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#E5D9C9');
       if (updateUrl) history.replaceState(null, '', index === 0 ? location.pathname + location.search : '#slide-' + (index + 1));
       if (updateUrl) window.scrollTo({ top: 0, behavior: 'instant' });
     }

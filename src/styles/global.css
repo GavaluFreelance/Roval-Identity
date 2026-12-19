@@ -9,7 +9,7 @@
   --sage: #858972;
   font-family: Manrope, system-ui, sans-serif;
   color: var(--olive);
-  background: var(--chalk);
+  background: var(--sand);
   font-weight: 300;
   letter-spacing: .045em;
 }
@@ -132,7 +132,7 @@ body { margin: 0; }
   width: min(100%, 1030px);
 }
 .concept h2, .purpose h2 {
-  margin: 0 0 clamp(22px, 3.2vw, 48px);
+  margin: 0 0 clamp(12px, 1.6vw, 24px);
   font-family: Manrope, system-ui, sans-serif;
   font-size: 13px;
   font-weight: 400;
@@ -151,13 +151,13 @@ body { margin: 0; }
   text-wrap: pretty;
 }
 .concept .concept-detail {
-  max-width: 760px;
+  max-width: 880px;
   margin: 0;
   font-family: Manrope, system-ui, sans-serif;
-  font-size: clamp(16px, 1.35vw, 19px);
+  font-size: clamp(18px, 1.8vw, 25px);
   font-weight: 300;
-  line-height: 1.85;
-  letter-spacing: .045em;
+  line-height: 1.7;
+  letter-spacing: .035em;
   text-wrap: pretty;
 }
 .concept .concept-detail + .concept-detail { margin-top: clamp(14px, 1.65vw, 24px); }
@@ -175,6 +175,7 @@ body { margin: 0; }
   .concept, .purpose { padding-block: 22px 65px; }
   .purpose p { font-size: clamp(28px, 8.5vh, 42px); }
   .concept h2, .purpose h2 { margin-bottom: 12px; }
+  .concept .concept-detail { font-size: clamp(16px, 3.8vh, 20px); line-height: 1.6; }
   .concept .concept-detail + .concept-detail { margin-top: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
