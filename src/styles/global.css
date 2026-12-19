@@ -120,103 +120,105 @@ body { margin: 0; }
   .replay { display: none; }
 }
 
-/* Company-concept chapter — one shared visual framework */
+/* Chapter framework: a fixed label, one content frame and reusable type roles. */
+:root {
+  --chapter-width: 1030px;
+  --chapter-gutter: max(8vw, 24px);
+  --chapter-top: clamp(34px, 10svh, 86px);
+  --chapter-bottom: 82px;
+  --chapter-label: 14px;
+  --chapter-statement: clamp(36px, 4.1vw, 56px);
+  --chapter-body: clamp(18px, 1.8vw, 24px);
+  --model-heading: clamp(25px, 2.5vw, 34px);
+  --model-subheading: clamp(19px, 1.85vw, 25px);
+  --model-note: clamp(15px, 1.25vw, 17px);
+}
 .slide[hidden], .nav-button[hidden] { display: none; }
-.presentation.is-sand { background: var(--sand); color: var(--olive); }
 .concept, .purpose, .model {
-  background: var(--sand);
-  color: var(--olive);
-  place-items: center;
+  place-items: start center;
   text-align: left;
-  padding: clamp(42px, 6vw, 88px) max(8vw, 24px) 96px;
+  padding: var(--chapter-top) var(--chapter-gutter) var(--chapter-bottom);
 }
 .concept-content, .purpose-content, .model-content {
-  width: min(100%, 1030px);
+  width: min(100%, var(--chapter-width));
+  min-height: calc(100svh - var(--chapter-top) - var(--chapter-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
 }
 .concept h2, .purpose h2, .model h2 {
-  margin: 0 0 clamp(12px, 1.6vw, 24px);
+  margin: 0 0 24px;
   font-family: Manrope, system-ui, sans-serif;
-  font-size: 13px;
+  font-size: var(--chapter-label);
   font-weight: 400;
   line-height: 1.4;
   text-transform: uppercase;
   letter-spacing: .16em;
 }
 .concept h2:focus { outline: none; }
+.chapter-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
 .purpose p {
   margin: 0;
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(40px, 4.65vw, 76px);
+  font-size: var(--chapter-statement);
   font-weight: 400;
   line-height: 1.16;
   letter-spacing: -.035em;
   text-wrap: pretty;
 }
+.purpose p em { font-style: italic; }
 .concept .concept-detail {
   max-width: 880px;
   margin: 0;
   font-family: Manrope, system-ui, sans-serif;
-  font-size: clamp(18px, 1.8vw, 25px);
+  font-size: var(--chapter-body);
   font-weight: 300;
   line-height: 1.7;
   letter-spacing: .035em;
   text-wrap: pretty;
 }
-.concept .concept-detail + .concept-detail { margin-top: clamp(14px, 1.65vw, 24px); }
-.purpose p em { font-style: italic; }
-.concept.is-entering .concept-content, .purpose.is-entering .purpose-content, .model.is-entering .model-content {
+.concept .concept-detail + .concept-detail { margin-top: 20px; }
+/* Keep the label fixed during transitions; only content enters. */
+.concept.is-entering .chapter-body, .purpose.is-entering .chapter-body, .model.is-entering .chapter-body {
   animation: rise-in .85s cubic-bezier(.22,.61,.36,1) both;
 }
-.is-sand .slide-navigation, .is-sand .nav-button { color: var(--olive); }
-.slide-navigation, .replay { z-index: 3; }
-@media (max-width: 700px) {
-  .concept, .purpose, .model { padding: 48px max(7vw, 24px) 84px; }
-  .purpose p { font-size: clamp(32px, 7vw, 49px); line-height: 1.2; }
-}
-@media (max-height: 500px) and (orientation: landscape) {
-  .concept, .purpose, .model { padding-block: 22px 65px; }
-  .purpose p { font-size: clamp(28px, 8.5vh, 42px); }
-  .concept h2, .purpose h2, .model h2 { margin-bottom: 12px; }
-  .concept .concept-detail { font-size: clamp(16px, 3.8vh, 20px); line-height: 1.6; }
-  .concept .concept-detail + .concept-detail { margin-top: 12px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .concept.is-entering .concept-content, .purpose.is-entering .purpose-content, .model.is-entering .model-content { animation: none; }
-}
-
-
-/* Chapter colours — slide one is chalk, slide two sand, slide three olive, slide four muted olive. */
+.presentation.is-sand, .concept { background: var(--sand); color: var(--olive); }
 .presentation.is-dark, .purpose { background: var(--olive); color: var(--sand); }
-.is-dark .slide-navigation, .is-dark .nav-button { color: var(--sand); }
 .presentation.is-muted, .model { background: var(--muted-olive); color: var(--olive); }
-.is-muted .slide-navigation, .is-muted .nav-button { color: var(--olive); }
+.is-sand .slide-navigation, .is-sand .nav-button, .is-muted .slide-navigation, .is-muted .nav-button { color: var(--olive); }
+.is-dark .slide-navigation, .is-dark .nav-button { color: var(--sand); }
+.slide-navigation, .replay { z-index: 3; }
 
-/* Slide 04 — business model */
-.model { padding-block: clamp(32px, 4vw, 58px) 82px; }
-.model-diagram { display: flex; flex-direction: column; align-items: center; text-align: center; --model-gap: 12px; --branch-height: clamp(18px, 2vw, 28px); }
-.model-content > h2 { margin-bottom: clamp(20px, 2.2vw, 32px); }
+/* Business model: same type families, a quieter diagram with no filled audience boxes. */
+.model-diagram { display: flex; flex-direction: column; align-items: center; text-align: center; --model-gap: 12px; --branch-height: clamp(13px, 1.5vw, 21px); }
 .model-foundation h3 {
-  font: 400 clamp(29px, 3.15vw, 46px)/1.12 Georgia, 'Times New Roman', serif;
+  font: 400 var(--model-heading)/1.12 Georgia, 'Times New Roman', serif;
   letter-spacing: -.025em;
   margin: 0 0 8px;
 }
 .model-foundation p {
-  font-size: clamp(15px, 1.5vw, 21px);
+  font-size: var(--model-note);
   font-weight: 400;
   margin: 0;
   line-height: 1.5;
 }
-.model-stem { width: 1px; height: clamp(16px, 2.1vw, 30px); background: var(--olive); opacity: .76; }
+.model-stem { width: 1px; height: clamp(14px, 1.7vw, 24px); background: var(--olive); opacity: .7; }
 .model-brand {
-  background: var(--chalk);
+  border: 1px solid var(--olive);
   color: var(--olive);
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-weight: 400;
-  font-size: clamp(38px, 4.5vw, 63px);
+  font-size: clamp(36px, 3.8vw, 52px);
   letter-spacing: .16em;
-  padding: clamp(9px, 1.1vw, 16px) 38px;
+  padding: 10px 38px;
   padding-left: calc(38px + .16em);
-  min-width: min(100%, 265px);
+  min-width: min(100%, 240px);
   line-height: 1;
 }
 .model-stem.lower { height: clamp(15px, 1.9vw, 25px); }
@@ -236,19 +238,16 @@ body { margin: 0; }
   top: 0;
   height: 1px;
   background: var(--olive);
-  opacity: .76;
+  opacity: .7;
 }
 .model-audience {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: clamp(10px, 1.4vw, 18px);
-  padding: clamp(16px, 1.85vw, 26px) 10px;
-  min-height: 125px;
-  color: #25271C;
-  background: var(--sand);
+  gap: 10px;
+  padding: 12px 8px 0;
+  color: var(--olive);
 }
 .model-audience::before {
   content: '';
@@ -257,41 +256,36 @@ body { margin: 0; }
   height: var(--branch-height);
   width: 1px;
   background: var(--olive);
-  opacity: .76;
+  opacity: .7;
   left: 50%;
 }
-.model-audience:nth-child(2) { background: var(--sage); }
-.model-audience:nth-child(3) { background: var(--clay); }
-.model-audience:nth-child(4) { background: var(--olive); color: var(--sand); }
 .model-audience h3 {
-  font: italic 400 clamp(18px, 1.85vw, 26px)/1.15 Georgia, 'Times New Roman', serif;
+  font: 400 var(--model-subheading)/1.15 Georgia, 'Times New Roman', serif;
   letter-spacing: -.025em;
   margin: 0;
 }
-.model-audience p { font-size: clamp(15px, 1.25vw, 18px); font-weight: 400; line-height: 1.5; letter-spacing: .015em; margin: 0; max-width: 220px; overflow-wrap: break-word; }
-.model-formats { margin-top: clamp(20px, 2.3vw, 32px); }
-.model-formats h3 { font: 400 12px/1.5 Manrope, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .16em; margin: 0 0 10px; }
-.model-formats p { font: 400 clamp(20px, 2.1vw, 29px)/1.4 Georgia, 'Times New Roman', serif; margin: 0; letter-spacing: -.02em; }
-.model-formats p span { padding: 0 .15em; }
+.model-audience p { font-size: var(--model-note); font-weight: 300; line-height: 1.5; letter-spacing: .035em; margin: 0; max-width: 215px; overflow-wrap: break-word; }
+.model-formats { margin-top: clamp(24px, 3vw, 42px); }
+.model-formats h3 { font: 400 var(--chapter-label)/1.4 Manrope, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .16em; margin: 0 0 10px; }
+.model-formats p { font: 300 var(--chapter-body)/1.5 Manrope, system-ui, sans-serif; margin: 0; letter-spacing: .035em; }
+.model-formats p span { padding: 0 .1em; }
 @media (max-width: 850px) {
-  .model-audiences { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 0; }
+  :root { --chapter-gutter: max(7vw, 24px); --chapter-top: clamp(28px, 7svh, 62px); --chapter-statement: clamp(32px, 7vw, 48px); --chapter-body: clamp(18px, 3vw, 23px); --model-heading: clamp(25px, 4vw, 32px); }
+  .model-audiences { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 0; gap: 18px 12px; }
   .model-audiences::before, .model-audience::before { display: none; }
-  .model-audience { min-height: 112px; padding: 15px 8px; }
-  .model-audience h3 { font-size: clamp(17px, 3.3vw, 24px); }
-  .model-audience p { font-size: 15px; }
+  .model-audience { padding: 9px 5px 0; }
 }
 @media (max-height: 560px) and (orientation: landscape) {
-  .model { padding-block: 15px 62px; }
-  .model-content > h2 { margin-bottom: 12px; }
+  :root { --chapter-top: 18px; --chapter-bottom: 62px; --chapter-statement: clamp(28px, 8.5vh, 42px); --chapter-body: clamp(16px, 3.8vh, 20px); --model-heading: 25px; --model-subheading: clamp(15px, 2.4vw, 20px); --model-note: 13px; }
+  .concept h2, .purpose h2, .model h2 { margin-bottom: 12px; }
   .model-audiences { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .model-foundation h3 { font-size: 26px; }
-  .model-foundation p { font-size: 15px; }
-  .model-brand { font-size: 36px; padding-block: 6px; }
-  .model-stem, .model-stem.lower { height: 12px; }
-  .model-diagram { --branch-height: 14px; }
-  .model-audience { min-height: 82px; padding: 10px 6px; gap: 6px; }
-  .model-audience h3 { font-size: clamp(15px, 2.4vw, 20px); }
-  .model-audience p { font-size: 13px; }
+  .model-brand { font-size: 34px; padding-block: 4px; }
+  .model-stem, .model-stem.lower { height: 10px; }
+  .model-diagram { --branch-height: 12px; }
+  .model-audience { padding: 6px 6px 0; gap: 6px; }
   .model-formats { margin-top: 12px; }
-  .model-formats p { font-size: 19px; }
+  .model-formats h3 { margin-bottom: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .concept.is-entering .chapter-body, .purpose.is-entering .chapter-body, .model.is-entering .chapter-body { animation: none; }
 }
