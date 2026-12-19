@@ -37,6 +37,25 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
         <p>At styrke menneskers forståelse af sig selv og deres relationer gennem <em>større kropsbevidsthed.</em></p>
       </div>
     </section>
+    <section class="slide services" aria-labelledby="services-title" hidden>
+      <div class="services-content">
+        <h2 id="services-title">Ydelser</h2>
+        <div class="service-formats">
+          <article>
+            <h3>Foredrag</h3>
+            <p>Faglig formidling, der introducerer deltagerne til nye perspektiver på kroppen, vores trivsel og relationer.</p>
+          </article>
+          <article>
+            <h3>Workshops</h3>
+            <p>Deltagerinddragende arrangementer med plads til dialog, refleksion og fordybelse i et konkret tema.</p>
+          </article>
+          <article>
+            <h3>Kurser</h3>
+            <p>Længere undervisningsforløb med mulighed for faglig og personlig udvikling over tid.</p>
+          </article>
+        </div>
+      </div>
+    </section>
     <nav class="slide-navigation" aria-label="Præsentationsnavigation">
       <button type="button" class="nav-button" aria-label="Forrige slide" disabled>←</button>
       <span class="slide-count" aria-label="Slide 1 af 13">01 / 13</span>
@@ -82,7 +101,7 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
         slide.classList.toggle('is-entering', i === index && index !== 0);
       });
       presentation.classList.toggle('is-dark', false);
-      presentation.classList.toggle('is-sand', index <= 2);
+      presentation.classList.toggle('is-sand', index <= 3);
       previous.disabled = index === 0;
       next.disabled = index === slides.length - 1;
       count.textContent = String(index + 1).padStart(2, '0') + ' / 13';
