@@ -8,7 +8,7 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#E5D9C9" />
+  <meta name="theme-color" content="#F8F5EE" />
   <title>Roval — Virksomhedskoncept &amp; visuel identitet</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,22 +37,39 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
         <p>At styrke menneskers forståelse af sig selv og deres relationer gennem <em>større kropsbevidsthed.</em></p>
       </div>
     </section>
-    <section class="slide services" aria-labelledby="services-title" hidden>
-      <div class="services-content">
-        <h2 id="services-title">Ydelser</h2>
-        <div class="service-formats">
-          <article>
-            <h3>Foredrag</h3>
-            <p>Faglig formidling, der introducerer deltagerne til nye perspektiver på kroppen, vores trivsel og relationer.</p>
-          </article>
-          <article>
-            <h3>Workshops</h3>
-            <p>Deltagerinddragende arrangementer med plads til dialog, refleksion og fordybelse i et konkret tema.</p>
-          </article>
-          <article>
-            <h3>Kurser</h3>
-            <p>Længere undervisningsforløb med mulighed for faglig og personlig udvikling over tid.</p>
-          </article>
+    <section class="slide model" aria-labelledby="model-title" hidden>
+      <div class="model-content">
+        <h2 id="model-title">Virksomhedsmodel</h2>
+        <div class="model-diagram">
+          <div class="model-foundation">
+            <h3>Det faglige fundament</h3>
+            <p>Erfaring · Kropsforståelse · Formidling</p>
+          </div>
+          <div class="model-stem" aria-hidden="true"></div>
+          <div class="model-brand">ROVAL</div>
+          <div class="model-stem lower" aria-hidden="true"></div>
+          <div class="model-audiences" aria-label="Målgrupper">
+            <article class="model-audience">
+              <h3>Virksomheder</h3>
+              <p>Trivsel og arbejdsfællesskab</p>
+            </article>
+            <article class="model-audience">
+              <h3>Unge</h3>
+              <p>Identitet og selvforståelse</p>
+            </article>
+            <article class="model-audience">
+              <h3>Livsovergange</h3>
+              <p>Afklaring og personlig udvikling</p>
+            </article>
+            <article class="model-audience">
+              <h3>Fagprofessionelle</h3>
+              <p>Faglighed og behandlingskvalitet</p>
+            </article>
+          </div>
+          <div class="model-formats">
+            <h3>Ydelsesformater</h3>
+            <p>Foredrag <span>·</span> Workshops <span>·</span> Kurser <span>·</span> Faglig sparring</p>
+          </div>
         </div>
       </div>
     </section>
@@ -100,14 +117,15 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
         slide.hidden = i !== index;
         slide.classList.toggle('is-entering', i === index && index !== 0);
       });
-      presentation.classList.toggle('is-dark', false);
-      presentation.classList.toggle('is-sand', index <= 3);
+      presentation.classList.toggle('is-dark', index === 2);
+      presentation.classList.toggle('is-sand', index === 1);
+      presentation.classList.toggle('is-muted', index === 3);
       previous.disabled = index === 0;
       next.disabled = index === slides.length - 1;
       count.textContent = String(index + 1).padStart(2, '0') + ' / 13';
       count.setAttribute('aria-label', 'Slide ' + (index + 1) + ' af 13');
       if (replay) replay.hidden = index !== 0;
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#E5D9C9');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', ['#F8F5EE', '#E5D9C9', '#3D402D', '#B4B29B'][index] ?? '#F8F5EE');
       if (updateUrl) history.replaceState(null, '', index === 0 ? location.pathname + location.search : '#slide-' + (index + 1));
       if (updateUrl) window.scrollTo({ top: 0, behavior: 'instant' });
     }

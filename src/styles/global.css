@@ -7,9 +7,11 @@
   --sand: #E5D9C9;
   --olive: #3D402D;
   --sage: #858972;
+  --muted-olive: #B4B29B;
+  --clay: #CB9075;
   font-family: Manrope, system-ui, sans-serif;
   color: var(--olive);
-  background: var(--sand);
+  background: var(--chalk);
   font-weight: 300;
   letter-spacing: .045em;
 }
@@ -121,17 +123,17 @@ body { margin: 0; }
 /* Company-concept chapter — one shared visual framework */
 .slide[hidden], .nav-button[hidden] { display: none; }
 .presentation.is-sand { background: var(--sand); color: var(--olive); }
-.concept, .purpose, .services {
+.concept, .purpose, .model {
   background: var(--sand);
   color: var(--olive);
   place-items: center;
   text-align: left;
   padding: clamp(42px, 6vw, 88px) max(8vw, 24px) 96px;
 }
-.concept-content, .purpose-content, .services-content {
+.concept-content, .purpose-content, .model-content {
   width: min(100%, 1030px);
 }
-.concept h2, .purpose h2, .services h2 {
+.concept h2, .purpose h2, .model h2 {
   margin: 0 0 clamp(12px, 1.6vw, 24px);
   font-family: Manrope, system-ui, sans-serif;
   font-size: 13px;
@@ -162,60 +164,134 @@ body { margin: 0; }
 }
 .concept .concept-detail + .concept-detail { margin-top: clamp(14px, 1.65vw, 24px); }
 .purpose p em { font-style: italic; }
-.concept.is-entering .concept-content, .purpose.is-entering .purpose-content, .services.is-entering .services-content {
+.concept.is-entering .concept-content, .purpose.is-entering .purpose-content, .model.is-entering .model-content {
   animation: rise-in .85s cubic-bezier(.22,.61,.36,1) both;
 }
 .is-sand .slide-navigation, .is-sand .nav-button { color: var(--olive); }
 .slide-navigation, .replay { z-index: 3; }
 @media (max-width: 700px) {
-  .concept, .purpose, .services { padding: 48px max(7vw, 24px) 84px; }
+  .concept, .purpose, .model { padding: 48px max(7vw, 24px) 84px; }
   .purpose p { font-size: clamp(32px, 7vw, 49px); line-height: 1.2; }
 }
 @media (max-height: 500px) and (orientation: landscape) {
-  .concept, .purpose, .services { padding-block: 22px 65px; }
+  .concept, .purpose, .model { padding-block: 22px 65px; }
   .purpose p { font-size: clamp(28px, 8.5vh, 42px); }
-  .concept h2, .purpose h2, .services h2 { margin-bottom: 12px; }
+  .concept h2, .purpose h2, .model h2 { margin-bottom: 12px; }
   .concept .concept-detail { font-size: clamp(16px, 3.8vh, 20px); line-height: 1.6; }
   .concept .concept-detail + .concept-detail { margin-top: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .concept.is-entering .concept-content, .purpose.is-entering .purpose-content, .services.is-entering .services-content { animation: none; }
+  .concept.is-entering .concept-content, .purpose.is-entering .purpose-content, .model.is-entering .model-content { animation: none; }
 }
 
-/* Slide 04 — three equally weighted service formats */
-.service-formats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(24px, 3.2vw, 48px);
-  align-items: start;
+
+/* Chapter colours — slide one is chalk, slide two sand, slide three olive, slide four muted olive. */
+.presentation.is-dark, .purpose { background: var(--olive); color: var(--sand); }
+.is-dark .slide-navigation, .is-dark .nav-button { color: var(--sand); }
+.presentation.is-muted, .model { background: var(--muted-olive); color: var(--olive); }
+.is-muted .slide-navigation, .is-muted .nav-button { color: var(--olive); }
+
+/* Slide 04 — business model */
+.model { padding-block: clamp(32px, 4vw, 58px) 82px; }
+.model-diagram { display: flex; flex-direction: column; align-items: center; text-align: center; --model-gap: 12px; --branch-height: clamp(18px, 2vw, 28px); }
+.model-content > h2 { margin-bottom: clamp(20px, 2.2vw, 32px); }
+.model-foundation h3 {
+  font: 400 clamp(29px, 3.15vw, 46px)/1.12 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.025em;
+  margin: 0 0 8px;
 }
-.service-formats article { min-width: 0; }
-.service-formats h3 {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(27px, 3vw, 43px);
-  line-height: 1.12;
-  letter-spacing: -.035em;
+.model-foundation p {
+  font-size: clamp(15px, 1.5vw, 21px);
   font-weight: 400;
-  font-style: normal;
-  margin: 0 0 clamp(12px, 1.3vw, 20px);
-}
-.service-formats p {
   margin: 0;
-  font-family: Manrope, system-ui, sans-serif;
-  font-size: clamp(18px, 1.8vw, 25px);
-  font-weight: 300;
-  line-height: 1.7;
-  letter-spacing: .035em;
-  overflow-wrap: break-word;
-  text-wrap: pretty;
+  line-height: 1.5;
 }
-@media (max-width: 860px) {
-  .service-formats { grid-template-columns: 1fr; gap: 26px; }
-  .service-formats h3 { margin-bottom: 8px; font-size: clamp(28px, 5vw, 37px); }
-  .service-formats p { max-width: 580px; font-size: clamp(18px, 2.8vw, 21px); }
+.model-stem { width: 1px; height: clamp(16px, 2.1vw, 30px); background: var(--olive); opacity: .76; }
+.model-brand {
+  background: var(--chalk);
+  color: var(--olive);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(38px, 4.5vw, 63px);
+  letter-spacing: .16em;
+  padding: clamp(9px, 1.1vw, 16px) 38px;
+  padding-left: calc(38px + .16em);
+  min-width: min(100%, 265px);
+  line-height: 1;
 }
-@media (max-height: 500px) and (orientation: landscape) {
-  .service-formats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-  .service-formats h3 { font-size: clamp(20px, 6vh, 30px); margin-bottom: 8px; }
-  .service-formats p { font-size: clamp(15px, 3.6vh, 19px); line-height: 1.5; }
+.model-stem.lower { height: clamp(15px, 1.9vw, 25px); }
+.model-audiences {
+  display: grid;
+  position: relative;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--model-gap);
+  width: 100%;
+  padding-top: var(--branch-height);
+}
+.model-audiences::before {
+  content: '';
+  position: absolute;
+  left: calc(12.5% - 4.5px);
+  right: calc(12.5% - 4.5px);
+  top: 0;
+  height: 1px;
+  background: var(--olive);
+  opacity: .76;
+}
+.model-audience {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.4vw, 18px);
+  padding: clamp(16px, 1.85vw, 26px) 10px;
+  min-height: 125px;
+  color: #25271C;
+  background: var(--sand);
+}
+.model-audience::before {
+  content: '';
+  position: absolute;
+  top: calc(-1 * var(--branch-height));
+  height: var(--branch-height);
+  width: 1px;
+  background: var(--olive);
+  opacity: .76;
+  left: 50%;
+}
+.model-audience:nth-child(2) { background: var(--sage); }
+.model-audience:nth-child(3) { background: var(--clay); }
+.model-audience:nth-child(4) { background: var(--olive); color: var(--sand); }
+.model-audience h3 {
+  font: italic 400 clamp(18px, 1.85vw, 26px)/1.15 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.025em;
+  margin: 0;
+}
+.model-audience p { font-size: clamp(15px, 1.25vw, 18px); font-weight: 400; line-height: 1.5; letter-spacing: .015em; margin: 0; max-width: 220px; overflow-wrap: break-word; }
+.model-formats { margin-top: clamp(20px, 2.3vw, 32px); }
+.model-formats h3 { font: 400 12px/1.5 Manrope, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .16em; margin: 0 0 10px; }
+.model-formats p { font: 400 clamp(20px, 2.1vw, 29px)/1.4 Georgia, 'Times New Roman', serif; margin: 0; letter-spacing: -.02em; }
+.model-formats p span { padding: 0 .15em; }
+@media (max-width: 850px) {
+  .model-audiences { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 0; }
+  .model-audiences::before, .model-audience::before { display: none; }
+  .model-audience { min-height: 112px; padding: 15px 8px; }
+  .model-audience h3 { font-size: clamp(17px, 3.3vw, 24px); }
+  .model-audience p { font-size: 15px; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .model { padding-block: 15px 62px; }
+  .model-content > h2 { margin-bottom: 12px; }
+  .model-audiences { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .model-foundation h3 { font-size: 26px; }
+  .model-foundation p { font-size: 15px; }
+  .model-brand { font-size: 36px; padding-block: 6px; }
+  .model-stem, .model-stem.lower { height: 12px; }
+  .model-diagram { --branch-height: 14px; }
+  .model-audience { min-height: 82px; padding: 10px 6px; gap: 6px; }
+  .model-audience h3 { font-size: clamp(15px, 2.4vw, 20px); }
+  .model-audience p { font-size: 13px; }
+  .model-formats { margin-top: 12px; }
+  .model-formats p { font-size: 19px; }
 }
