@@ -126,18 +126,18 @@ body { margin: 0; }
   background: var(--olive);
   place-items: center;
   text-align: left;
-  padding: clamp(44px, 7vw, 112px) max(8vw, 28px) 104px;
+  padding: 72px max(7vw, 24px) 92px;
 }
 .concept-content {
-  display: grid;
-  grid-template-columns: minmax(0, .94fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(36px, 7vw, 108px);
-  width: min(100%, 1460px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(26px, 3.2vw, 48px);
+  width: min(100%, 760px);
 }
 .concept h2 {
   font-family: Georgia, 'Times New Roman', serif;
-  font-size: clamp(76px, 9.1vw, 146px);
+  font-size: clamp(56px, 7.7vw, 108px);
   font-style: italic;
   font-weight: 400;
   line-height: .96;
@@ -145,16 +145,15 @@ body { margin: 0; }
   margin: 0;
 }
 .concept h2 span {
-  display: block;
   color: #CB9075;
 }
 .concept h2:focus { outline: none; }
 .concept p {
-  max-width: 610px;
+  max-width: 100%;
   margin: 0;
-  font-size: clamp(19px, 1.7vw, 27px);
-  font-weight: 300;
-  line-height: 1.75;
+  font-size: clamp(19px, 1.7vw, 24px);
+  font-weight: 350;
+  line-height: 1.7;
   letter-spacing: .015em;
   text-wrap: pretty;
 }
@@ -169,15 +168,15 @@ body { margin: 0; }
 .slide-navigation { z-index: 3; }
 .replay { z-index: 3; }
 @media (max-width: 850px) {
-  .concept { place-items: center start; padding: 48px max(7vw, 24px) 105px; }
-  .concept-content { grid-template-columns: 1fr; gap: clamp(30px, 6vw, 56px); }
-  .concept h2 { font-size: clamp(55px, 12vw, 94px); }
-  .concept p { font-size: clamp(17px, 3.6vw, 22px); }
+  .concept { place-items: center; padding: 48px max(7vw, 24px) 84px; }
+  .concept-content { gap: clamp(24px, 5vw, 38px); }
+  .concept h2 { font-size: clamp(48px, 9.6vw, 81px); }
+  .concept p { font-size: clamp(17px, 3.5vw, 22px); }
 }
 @media (max-height: 500px) and (orientation: landscape) {
   .concept { padding-block: 22px 65px; }
-  .concept-content { grid-template-columns: minmax(0, .85fr) minmax(0, 1fr); gap: 30px; }
-  .concept h2 { font-size: clamp(42px, 13vh, 75px); }
+  .concept-content { gap: 14px; }
+  .concept h2 { font-size: clamp(40px, 11vh, 65px); }
   .concept p { font-size: clamp(15px, 3.7vh, 19px); line-height: 1.5; }
 }
 @media (prefers-reduced-motion: reduce) {
