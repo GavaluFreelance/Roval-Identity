@@ -73,12 +73,27 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
         </div>
       </div>
     </section>
-    <section class="slide identity-opening" aria-labelledby="identity-title" hidden>
+    <section class="slide identity-logo" aria-labelledby="identity-title" hidden>
       <div class="intro-frame">
-        <p class="chapter-label">Kapitel 02</p>
-        <div class="chapter-body identity-composition">
-          <h2 class="identity-title" id="identity-title"><em>Visuel<br />identitet</em></h2>
-          <img class="identity-symbol" src={symbol} alt="Rovals symbol i terrakotta og salvie" width="2092" height="752" />
+        <p class="chapter-label">Visuel identitet</p>
+        <div class="chapter-body">
+          <div class="identity-heading-row">
+            <h2 class="intro-title" id="identity-title"><em>Logo &amp; symbolik</em></h2>
+            <p class="identity-description">De to former i terrakotta og salvie griber ind i hinanden – en visuel reference til samspillet mellem krop og sind.</p>
+          </div>
+          <div class="identity-logo-grid">
+            <figure class="identity-logo-field primary-logo">
+              <div class="identity-lockup">
+                <img src={symbol} alt="" width="2092" height="752" />
+                <div class="identity-wordmark">ROVAL</div>
+              </div>
+              <figcaption>Primært logo</figcaption>
+            </figure>
+            <figure class="identity-logo-field symbol-only">
+              <img src={symbol} alt="Rovals selvstændige symbol" width="2092" height="752" />
+              <figcaption>Symbol</figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
@@ -126,13 +141,12 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
         slide.hidden = i !== index;
         slide.classList.toggle('is-entering', i === index && index !== 0);
       });
-      presentation.classList.toggle('is-dark', index === 4);
       previous.disabled = index === 0;
       next.disabled = index === slides.length - 1;
       count.textContent = String(index + 1).padStart(2, '0') + ' / 13';
       count.setAttribute('aria-label', 'Slide ' + (index + 1) + ' af 13');
       if (replay) replay.hidden = index !== 0;
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', index === 4 ? '#3D402D' : '#F8F5EE');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#F8F5EE');
       if (updateUrl) history.replaceState(null, '', index === 0 ? location.pathname + location.search : '#slide-' + (index + 1));
       if (updateUrl) window.scrollTo({ top: 0, behavior: 'instant' });
     }
