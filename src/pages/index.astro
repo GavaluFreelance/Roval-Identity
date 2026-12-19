@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
 const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/RovalLogo.png';
-const portrait = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Pb2.jpg';
 ---
 <!doctype html>
 <html lang="da">
@@ -26,23 +25,23 @@ const portrait = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Pb
       </div>
     </section>
     <section class="slide concept" aria-labelledby="concept-title" hidden>
-      <div class="concept-content">
-        <h2 id="concept-title" class="chapter-heading">Hvad er Roval?</h2>
-        <div class="chapter-body concept-body">
-          <p>Roval bygger på Robie Valenzuelas mangeårige erfaring inden for kropsbehandling og undervisning.</p>
-          <p>Gennem foredrag, workshops og kurser formidler virksomheden viden om samspillet mellem krop og sind og kroppens betydning for vores trivsel, personlige udvikling og relationer.</p>
+      <div class="intro-frame">
+        <h2 id="concept-title" class="chapter-label">Hvad er Roval?</h2>
+        <div class="chapter-body">
+          <h3 class="intro-title"><em>Et nyt kapitel</em></h3>
+          <div class="intro-columns">
+            <p>Efter mange år som behandler, underviser og leder af Skolen for Kropsbehandling tager Robie sin faglighed og erfaring med sig i en ny retning.</p>
+            <p>Med Roval får hans interesse for kroppen og menneskelig forståelse en ny form gennem foredrag, workshops og kurser.</p>
+          </div>
         </div>
       </div>
-      <figure class="concept-portrait">
-        <img src={portrait} width="1122" height="1422" alt="Robie Valenzuela" />
-      </figure>
     </section>
     <section class="slide purpose" aria-labelledby="purpose-title" hidden>
-      <div class="purpose-title-field">
-        <h2 id="purpose-title" class="chapter-heading">Formål</h2>
-      </div>
-      <div class="chapter-body purpose-body">
-        <p>At styrke menneskers forståelse af sig selv og deres relationer gennem <em>større kropsbevidsthed.</em></p>
+      <div class="intro-frame">
+        <h2 id="purpose-title" class="chapter-label">Formål</h2>
+        <div class="chapter-body">
+          <p class="intro-title">At styrke menneskers forståelse af sig selv og deres relationer gennem <em>større kropsbevidsthed</em></p>
+        </div>
       </div>
     </section>
     <section class="slide model" aria-labelledby="model-title" hidden>
