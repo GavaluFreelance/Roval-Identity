@@ -1,5 +1,61 @@
 ---
 import '../styles/global.css';
+const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/RovalLogo.png';
 ---
 <!doctype html>
-<html lang="da"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex, nofollow"/><title>Roval — Visuel identitet</title></head><body><main><h1>Roval — Visuel identitet</h1><p>Teknisk prototype</p></main></body></html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#F8F5EE" />
+  <title>Roval — Virksomhedskoncept &amp; visuel identitet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+  <main class="presentation" aria-label="Roval — Virksomhedskoncept og visuel identitet">
+    <section class="slide cover" aria-labelledby="cover-title">
+      <div class="cover-content">
+        <div class="brand-lockup">
+          <img class="symbol reveal" src={symbol} alt="" width="2092" height="752" fetchpriority="high" />
+          <h1 class="wordmark reveal" id="cover-title">ROVAL</h1>
+        </div>
+        <p class="subtitle reveal">Virksomhedskoncept &amp; visuel identitet</p>
+      </div>
+    </section>
+    <nav class="slide-navigation" aria-label="Præsentationsnavigation">
+      <button type="button" class="nav-button" aria-label="Forrige slide" disabled>←</button>
+      <span class="slide-count" aria-label="Slide 1 af 13">01 / 13</span>
+      <button type="button" class="nav-button" aria-label="Næste slide" disabled>→</button>
+    </nav>
+    <button class="replay nav-button" type="button" aria-label="Afspil åbningsanimation igen" title="Afspil igen">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a9 9 0 1 1 2.5 9.5M3 4v5h5"/></svg>
+    </button>
+  </main>
+  <script>
+    const cover = document.querySelector<HTMLElement>('.cover');
+    const replay = document.querySelector<HTMLButtonElement>('.replay');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let animationRun = 0;
+    async function playReveal() {
+      if (!cover || reduceMotion.matches) return;
+      const run = ++animationRun;
+      cover.classList.remove('is-revealing');
+      await Promise.all([
+        document.fonts.ready,
+        cover.querySelector('img')?.decode().catch(() => undefined),
+      ]);
+      if (run !== animationRun) return;
+      void cover.offsetWidth;
+      cover.classList.add('is-revealing');
+    }
+    if (!reduceMotion.matches) {
+      // Start after the original logo and fonts are ready to avoid a font swap in the reveal.
+      cover?.classList.add('is-preparing');
+      playReveal().finally(() => cover?.classList.remove('is-preparing'));
+    }
+    replay?.addEventListener('click', playReveal);
+  </script>
+</body>
+</html>
