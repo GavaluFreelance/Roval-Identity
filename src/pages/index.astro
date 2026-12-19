@@ -24,10 +24,17 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
         <p class="subtitle reveal">Virksomhedskoncept &amp; visuel identitet</p>
       </div>
     </section>
+    <section class="slide concept" aria-labelledby="concept-title" hidden>
+      <div class="concept-content">
+        <h2 id="concept-title" tabindex="-1">Hvad er Roval?</h2>
+        <p>Roval bygger på Robie Valenzuelas mangeårige erfaring inden for kropsbehandling og undervisning. Gennem foredrag, workshops og kurser formidler virksomheden viden om samspillet mellem krop og sind og kroppens betydning for vores trivsel, personlige udvikling og relationer.</p>
+      </div>
+      <img class="concept-motif" src={symbol} alt="" aria-hidden="true" width="2092" height="752" />
+    </section>
     <nav class="slide-navigation" aria-label="Præsentationsnavigation">
       <button type="button" class="nav-button" aria-label="Forrige slide" disabled>←</button>
       <span class="slide-count" aria-label="Slide 1 af 13">01 / 13</span>
-      <button type="button" class="nav-button" aria-label="Næste slide" disabled>→</button>
+      <button type="button" class="nav-button" aria-label="Næste slide">→</button>
     </nav>
     <button class="replay nav-button" type="button" aria-label="Afspil åbningsanimation igen" title="Afspil igen">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a9 9 0 1 1 2.5 9.5M3 4v5h5"/></svg>
@@ -50,7 +57,52 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
       void cover.offsetWidth;
       cover.classList.add('is-revealing');
     }
-    if (!reduceMotion.matches) {
+    const presentation = document.querySelector<HTMLElement>('.presentation')!;
+    const slides = Array.from(presentation.querySelectorAll<HTMLElement>('.slide'));
+    const previous = presentation.querySelector<HTMLButtonElement>('[aria-label="Forrige slide"]')!;
+    const next = presentation.querySelector<HTMLButtonElement>('[aria-label="Næste slide"]')!;
+    const count = presentation.querySelector<HTMLElement>('.slide-count')!;
+    let current = location.hash === '#slide-2' ? 1 : 0;
+    function showSlide(index: number, updateUrl = true) {
+      if (index < 0 || index >= slides.length) return;
+      current = index;
+      slides.forEach((slide, i) => {
+        slide.hidden = i !== index;
+        slide.classList.toggle('is-entering', i === index && index !== 0);
+      });
+      presentation.classList.toggle('is-dark', index === 1);
+      previous.disabled = index === 0;
+      next.disabled = index === slides.length - 1;
+      count.textContent = String(index + 1).padStart(2, '0') + ' / 13';
+      count.setAttribute('aria-label', 'Slide ' + (index + 1) + ' af 13');
+      if (replay) replay.hidden = index !== 0;
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', index === 1 ? '#3D402D' : '#F8F5EE');
+      if (updateUrl) history.replaceState(null, '', index === 0 ? location.pathname + location.search : '#slide-' + (index + 1));
+      if (updateUrl) window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+    showSlide(current, false);
+    previous.addEventListener('click', () => showSlide(current - 1));
+    next.addEventListener('click', () => showSlide(current + 1));
+    window.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key === 'ArrowRight' || event.key === 'PageDown') { event.preventDefault(); showSlide(current + 1); }
+      if (event.key === 'ArrowLeft' || event.key === 'PageUp') { event.preventDefault(); showSlide(current - 1); }
+    });
+    let touchStart: { x: number; y: number } | null = null;
+    presentation.addEventListener('touchstart', event => {
+      const touch = event.changedTouches[0];
+      if (touch) touchStart = { x: touch.clientX, y: touch.clientY };
+    }, { passive: true });
+    presentation.addEventListener('touchend', event => {
+      const touch = event.changedTouches[0];
+      if (!touch || !touchStart) return;
+      const dx = touch.clientX - touchStart.x;
+      const dy = touch.clientY - touchStart.y;
+      touchStart = null;
+      if (Math.abs(dx) > 65 && Math.abs(dx) > 1.6 * Math.abs(dy)) showSlide(current + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    window.addEventListener('hashchange', () => showSlide(location.hash === '#slide-2' ? 1 : 0, false));
+    if (!reduceMotion.matches && current === 0) {
       // Start after the original logo and fonts are ready to avoid a font swap in the reveal.
       cover?.classList.add('is-preparing');
       playReveal().finally(() => cover?.classList.remove('is-preparing'));
