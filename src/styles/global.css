@@ -123,6 +123,7 @@ body { margin: 0; }
 /* Chapter system — one background, one editorial grid. */
 :root {
   --chapter-gutter: max(24px, 8vw);
+  --chapter-ink: #515540;
   --chapter-top: clamp(42px, 15svh, 150px);
   --chapter-title: clamp(36px, 5.5vw, 76px);
   --chapter-body: clamp(18px, 1.65vw, 24px);
@@ -130,7 +131,7 @@ body { margin: 0; }
 .slide[hidden], .nav-button[hidden] { display: none; }
 .concept, .purpose, .model {
   background: var(--chalk);
-  color: var(--olive);
+  color: var(--chapter-ink);
   text-align: left;
   min-height: 100svh;
   grid-template-columns: minmax(0, 1fr);
@@ -147,6 +148,7 @@ body { margin: 0; }
   letter-spacing: .16em;
   text-transform: uppercase;
   margin: 0 0 clamp(16px, 2vw, 30px);
+  transform: translateY(clamp(6px, .7vw, 11px));
 }
 .intro-title {
   font: 400 var(--chapter-title)/1.07 Georgia, 'Times New Roman', serif;
@@ -233,7 +235,7 @@ body { margin: 0; }
 @media (max-height: 560px) and (orientation: landscape) {
   :root { --chapter-top: 20px; --chapter-title: clamp(32px, 9.5vh, 55px); --chapter-body: clamp(15px, 3.5vh, 20px); }
   .concept, .purpose, .model { padding-bottom: 64px; }
-  .chapter-label { margin-bottom: 12px; }
+  .chapter-label { margin-bottom: 12px; transform: translateY(4px); }
   .concept .intro-title { margin-bottom: 16px; }
   .intro-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5%; }
   .model-heading-row { margin-bottom: 14px; }
