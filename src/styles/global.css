@@ -246,53 +246,91 @@ body { margin: 0; }
   .concept.is-entering .chapter-body, .purpose.is-entering .chapter-body, .model.is-entering .chapter-body { animation: none; }
 }
 
-/* Slide 05 — a full-colour opening for the identity chapter. */
-.identity-opening {
-  background: var(--olive);
-  color: var(--chalk);
+/* Slide 05 — logo and symbol, shown as a family. */
+.identity-logo {
+  background: var(--chalk);
+  color: var(--chapter-ink);
   text-align: left;
   min-height: 100svh;
   grid-template-columns: minmax(0, 1fr);
   place-items: start;
   padding: var(--chapter-top) var(--chapter-gutter) 88px;
 }
-.identity-composition {
+.identity-heading-row {
   display: grid;
-  grid-template-columns: 39% minmax(0, 1fr);
-  align-items: center;
-  gap: 2%;
-  margin-top: clamp(30px, 7svh, 90px);
-  min-height: clamp(240px, 40svh, 440px);
+  grid-template-columns: 58% minmax(0, 1fr);
+  gap: 5%;
+  align-items: end;
+  margin-bottom: clamp(20px, 2.4vw, 34px);
 }
-.identity-title {
-  color: var(--chalk);
-  font: 400 clamp(54px, 8.2vw, 115px)/.99 Georgia, 'Times New Roman', serif;
-  letter-spacing: -.045em;
+.identity-description {
+  font: 300 clamp(14px, 1.45vw, 22px)/1.65 Manrope, system-ui, sans-serif;
+  letter-spacing: .025em;
+  margin: 0;
+  max-width: 460px;
+}
+.identity-logo-grid {
+  display: grid;
+  grid-template-columns: 57% 43%;
+}
+.identity-logo-field {
+  min-width: 0;
   margin: 0;
   position: relative;
-  z-index: 1;
+  min-height: clamp(190px, 37svh, 390px);
+  display: grid;
+  place-items: center;
+  padding: 32px 28px 56px;
 }
-.identity-title em { font-style: italic; }
-.identity-symbol {
+.primary-logo { background: var(--sand); color: var(--olive); }
+.symbol-only { background: var(--olive); color: var(--chalk); }
+.identity-lockup {
+  width: min(74%, 430px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.35vw, 20px);
+}
+.identity-lockup img { width: 100%; height: auto; display: block; }
+.identity-wordmark {
+  font: 400 clamp(30px, 5.2vw, 74px)/1 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: .16em;
+  padding-left: .16em;
+}
+.symbol-only > img { display: block; width: min(86%, 430px); height: auto; }
+.identity-logo-field figcaption {
+  position: absolute;
+  bottom: clamp(12px, 1.6vw, 24px);
+  left: 0;
   width: 100%;
-  height: auto;
-  display: block;
-  object-fit: contain;
-  align-self: center;
+  text-align: center;
+  font: 400 11px/1.4 Manrope, system-ui, sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
 }
-.identity-opening.is-entering .identity-composition { animation: rise-in .85s cubic-bezier(.22,.61,.36,1) both; }
-.is-dark .slide-navigation, .is-dark .nav-button { color: var(--chalk); }
-@media (max-width: 760px) {
-  .identity-composition { grid-template-columns: minmax(0, 1fr); gap: 32px; margin-top: 24px; min-height: auto; }
-  .identity-title { font-size: clamp(52px, 11vw, 82px); }
-  .identity-symbol { width: min(100%, 560px); justify-self: center; }
+.identity-logo.is-entering .chapter-body { animation: rise-in .72s cubic-bezier(.22,.61,.36,1) both; }
+@media (max-width: 900px) {
+  .identity-heading-row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .identity-description { max-width: 600px; }
+  .identity-logo-field { padding-inline: 16px; }
+}
+@media (max-width: 540px) {
+  .identity-logo-grid { grid-template-columns: minmax(0, 1fr); }
+  .identity-logo-field { min-height: 190px; }
+  .identity-lockup { width: min(60%, 220px); }
+  .symbol-only > img { width: min(70%, 260px); }
+  .identity-wordmark { font-size: 41px; }
 }
 @media (max-height: 560px) and (orientation: landscape) {
-  .identity-opening { padding-bottom: 64px; }
-  .identity-composition { grid-template-columns: 39% minmax(0, 1fr); gap: 2%; margin-top: 18px; min-height: 0; }
-  .identity-title { font-size: clamp(40px, 11vh, 68px); }
-  .identity-symbol { max-height: 38vh; }
+  .identity-logo { padding-bottom: 64px; }
+  .identity-heading-row { grid-template-columns: 57% minmax(0, 1fr); gap: 5%; margin-bottom: 14px; }
+  .identity-logo-grid { grid-template-columns: 57% 43%; }
+  .identity-logo-field { min-height: 155px; padding: 20px 20px 32px; }
+  .identity-lockup { width: min(65%, 200px); gap: 8px; }
+  .identity-wordmark { font-size: 34px; }
+  .symbol-only > img { width: min(75%, 220px); }
+  .identity-logo-field figcaption { bottom: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .identity-opening.is-entering .identity-composition { animation: none; }
+  .identity-logo.is-entering .chapter-body { animation: none; }
 }
