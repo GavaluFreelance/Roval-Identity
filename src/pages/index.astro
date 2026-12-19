@@ -30,6 +30,12 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
         <p>Roval bygger på Robie Valenzuelas mangeårige erfaring inden for kropsbehandling og undervisning. Gennem foredrag, workshops og kurser formidler virksomheden viden om samspillet mellem krop og sind og kroppens betydning for vores trivsel, personlige udvikling og relationer.</p>
       </div>
     </section>
+    <section class="slide purpose" aria-labelledby="purpose-title" hidden>
+      <div class="purpose-content">
+        <h2 id="purpose-title">Formål</h2>
+        <p>Rovals formål er at styrke menneskers forståelse af sig selv og deres relationer gennem <em>en større bevidsthed om kroppen.</em></p>
+      </div>
+    </section>
     <nav class="slide-navigation" aria-label="Præsentationsnavigation">
       <button type="button" class="nav-button" aria-label="Forrige slide" disabled>←</button>
       <span class="slide-count" aria-label="Slide 1 af 13">01 / 13</span>
@@ -61,7 +67,12 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
     const previous = presentation.querySelector<HTMLButtonElement>('[aria-label="Forrige slide"]')!;
     const next = presentation.querySelector<HTMLButtonElement>('[aria-label="Næste slide"]')!;
     const count = presentation.querySelector<HTMLElement>('.slide-count')!;
-    let current = location.hash === '#slide-2' ? 1 : 0;
+    function slideFromHash() {
+      const match = location.hash.match(/^#slide-(\d+)$/);
+      const index = match ? Number(match[1]) - 1 : 0;
+      return index >= 0 && index < slides.length ? index : 0;
+    }
+    let current = slideFromHash();
     function showSlide(index: number, updateUrl = true) {
       if (index < 0 || index >= slides.length) return;
       current = index;
@@ -70,12 +81,13 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
         slide.classList.toggle('is-entering', i === index && index !== 0);
       });
       presentation.classList.toggle('is-dark', index === 1);
+      presentation.classList.toggle('is-sand', index === 2);
       previous.disabled = index === 0;
       next.disabled = index === slides.length - 1;
       count.textContent = String(index + 1).padStart(2, '0') + ' / 13';
       count.setAttribute('aria-label', 'Slide ' + (index + 1) + ' af 13');
       if (replay) replay.hidden = index !== 0;
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', index === 1 ? '#3D402D' : '#F8F5EE');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', index === 1 ? '#3D402D' : index === 2 ? '#E5D9C9' : '#F8F5EE');
       if (updateUrl) history.replaceState(null, '', index === 0 ? location.pathname + location.search : '#slide-' + (index + 1));
       if (updateUrl) window.scrollTo({ top: 0, behavior: 'instant' });
     }
@@ -100,7 +112,7 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
       touchStart = null;
       if (Math.abs(dx) > 65 && Math.abs(dx) > 1.6 * Math.abs(dy)) showSlide(current + (dx < 0 ? 1 : -1));
     }, { passive: true });
-    window.addEventListener('hashchange', () => showSlide(location.hash === '#slide-2' ? 1 : 0, false));
+    window.addEventListener('hashchange', () => showSlide(slideFromHash(), false));
     if (!reduceMotion.matches && current === 0) {
       // Start after the original logo and fonts are ready to avoid a font swap in the reveal.
       cover?.classList.add('is-preparing');

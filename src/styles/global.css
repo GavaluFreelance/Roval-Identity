@@ -182,3 +182,51 @@ body { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .concept.is-entering h2, .concept.is-entering p { animation: none; }
 }
+
+/* Slide 03 — purpose */
+.presentation.is-sand { background: var(--sand); color: var(--olive); }
+.purpose {
+  background: var(--sand);
+  color: var(--olive);
+  place-items: center;
+  text-align: left;
+  padding: clamp(42px, 6vw, 88px) max(8vw, 24px) 96px;
+}
+.purpose-content {
+  width: min(100%, 1030px);
+}
+.purpose h2 {
+  margin: 0 0 clamp(22px, 3.2vw, 48px);
+  font-family: Manrope, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+}
+.purpose p {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(40px, 4.65vw, 76px);
+  font-weight: 400;
+  line-height: 1.16;
+  letter-spacing: -.035em;
+  text-wrap: pretty;
+}
+.purpose p em { font-style: italic; }
+.purpose.is-entering .purpose-content {
+  animation: rise-in .85s cubic-bezier(.22,.61,.36,1) both;
+}
+.is-sand .slide-navigation, .is-sand .nav-button { color: var(--olive); }
+@media (max-width: 700px) {
+  .purpose { padding: 48px max(7vw, 24px) 84px; }
+  .purpose p { font-size: clamp(32px, 7vw, 49px); line-height: 1.2; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .purpose { padding-block: 22px 65px; }
+  .purpose p { font-size: clamp(28px, 8.5vh, 42px); }
+  .purpose h2 { margin-bottom: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .purpose.is-entering .purpose-content { animation: none; }
+}
