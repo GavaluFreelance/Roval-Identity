@@ -45,40 +45,31 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
       </div>
     </section>
     <section class="slide model" aria-labelledby="model-title" hidden>
-      <div class="model-content">
-        <h2 id="model-title" class="chapter-heading">Virksomhedsmodel</h2>
-        <div class="chapter-body model-body">
-        <div class="model-diagram">
-          <div class="model-foundation">
-            <h3>Det faglige fundament</h3>
-            <p>Erfaring · Kropsforståelse · Formidling</p>
+      <div class="intro-frame">
+        <h2 id="model-title" class="chapter-label">Virksomhedsmodel</h2>
+        <div class="chapter-body">
+          <div class="model-heading-row">
+            <h3 class="intro-title"><em>Målgrupper</em></h3>
+            <p class="model-formats">Foredrag · Workshops · Kurser</p>
           </div>
-          <div class="model-stem" aria-hidden="true"></div>
-          <div class="model-brand">ROVAL</div>
-          <div class="model-stem lower" aria-hidden="true"></div>
           <div class="model-audiences" aria-label="Målgrupper">
             <article class="model-audience">
-              <h3>Virksomheder</h3>
-              <p>Trivsel og arbejdsfællesskab</p>
+              <h4>Virksomheder</h4>
+              <p>Trivsel</p>
             </article>
             <article class="model-audience">
-              <h3>Unge</h3>
-              <p>Identitet og selvforståelse</p>
+              <h4>Unge</h4>
+              <p>Selvforståelse</p>
             </article>
             <article class="model-audience">
-              <h3>Livsovergange</h3>
-              <p>Afklaring og personlig udvikling</p>
+              <h4>Livsovergange</h4>
+              <p>Personlig udvikling</p>
             </article>
             <article class="model-audience">
-              <h3>Fagprofessionelle</h3>
-              <p>Faglighed og behandlingskvalitet</p>
+              <h4>Fagprofessionelle</h4>
+              <p>Faglig udvikling</p>
             </article>
           </div>
-          <div class="model-formats">
-            <h3>Ydelsesformater</h3>
-            <p>Foredrag <span>·</span> Workshops <span>·</span> Kurser <span>·</span> Faglig sparring</p>
-          </div>
-        </div>
         </div>
       </div>
     </section>
@@ -126,15 +117,12 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
         slide.hidden = i !== index;
         slide.classList.toggle('is-entering', i === index && index !== 0);
       });
-      presentation.classList.toggle('is-dark', index === 2 || index === 3);
-      presentation.classList.toggle('is-sand', index === 1);
-      presentation.classList.toggle('is-muted', false);
       previous.disabled = index === 0;
       next.disabled = index === slides.length - 1;
       count.textContent = String(index + 1).padStart(2, '0') + ' / 13';
       count.setAttribute('aria-label', 'Slide ' + (index + 1) + ' af 13');
       if (replay) replay.hidden = index !== 0;
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', ['#F8F5EE', '#E5D9C9', '#3D402D', '#3D402D'][index] ?? '#F8F5EE');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#F8F5EE');
       if (updateUrl) history.replaceState(null, '', index === 0 ? location.pathname + location.search : '#slide-' + (index + 1));
       if (updateUrl) window.scrollTo({ top: 0, behavior: 'instant' });
     }
