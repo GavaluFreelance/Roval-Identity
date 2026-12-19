@@ -26,8 +26,9 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
     </section>
     <section class="slide concept" aria-labelledby="concept-title" hidden>
       <div class="concept-content">
-        <h2 id="concept-title" tabindex="-1">Hvad er <span>Roval?</span></h2>
-        <p>Roval bygger på Robie Valenzuelas mangeårige erfaring inden for kropsbehandling og undervisning. Gennem foredrag, workshops og kurser formidler virksomheden viden om samspillet mellem krop og sind og kroppens betydning for vores trivsel, personlige udvikling og relationer.</p>
+        <h2 id="concept-title" tabindex="-1">Hvad er Roval?</h2>
+        <p class="concept-lead">Roval bygger på Robie Valenzuelas mangeårige erfaring inden for kropsbehandling og undervisning.</p>
+        <p class="concept-detail">Gennem foredrag, workshops og kurser formidler virksomheden viden om samspillet mellem krop og sind og kroppens betydning for vores trivsel, personlige udvikling og relationer.</p>
       </div>
     </section>
     <section class="slide purpose" aria-labelledby="purpose-title" hidden>
@@ -80,14 +81,14 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
         slide.hidden = i !== index;
         slide.classList.toggle('is-entering', i === index && index !== 0);
       });
-      presentation.classList.toggle('is-dark', index === 1);
-      presentation.classList.toggle('is-sand', index === 2);
+      presentation.classList.toggle('is-dark', false);
+      presentation.classList.toggle('is-sand', index === 1 || index === 2);
       previous.disabled = index === 0;
       next.disabled = index === slides.length - 1;
       count.textContent = String(index + 1).padStart(2, '0') + ' / 13';
       count.setAttribute('aria-label', 'Slide ' + (index + 1) + ' af 13');
       if (replay) replay.hidden = index !== 0;
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', index === 1 ? '#3D402D' : index === 2 ? '#E5D9C9' : '#F8F5EE');
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', index === 1 || index === 2 ? '#E5D9C9' : '#F8F5EE');
       if (updateUrl) history.replaceState(null, '', index === 0 ? location.pathname + location.search : '#slide-' + (index + 1));
       if (updateUrl) window.scrollTo({ top: 0, behavior: 'instant' });
     }
