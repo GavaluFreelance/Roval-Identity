@@ -82,7 +82,51 @@
 }
 .identity-signature .sequence-wordmark { font-size: 11cqw; }
 
-/* 07 — original silhouette, three exploratory sticker colourways. */
+/* Compact, left-aligned lettering is an expressive companion to the original
+   horizontal signature. The italic wordmark is a deliberately secondary study. */
+.identity-wordmark-play {
+  display: grid;
+  grid-template-columns: minmax(0, 60fr) minmax(0, 40fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.wordmark-play-stacked, .wordmark-play-italic {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  color: var(--olive);
+}
+.wordmark-play-stacked { background: var(--clay); }
+.wordmark-play-italic { background: var(--sand); }
+.stacked-wordmark, .italic-wordmark { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; white-space: nowrap; }
+.stacked-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: min(21cqw, 36svh);
+  line-height: .80;
+  letter-spacing: .005em;
+  transform: translateY(-.045em);
+}
+.stacked-wordmark span { display: block; }
+.italic-wordmark {
+  font-size: min(14cqw, 31svh);
+  line-height: 1;
+  letter-spacing: -.025em;
+  font-style: italic;
+  transform: translateY(-.06em);
+}
+@media (max-aspect-ratio: 1/1) {
+  .identity-wordmark-play {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 60fr) minmax(0, 40fr);
+  }
+  .stacked-wordmark { font-size: min(36cqw, 31svh); }
+  .italic-wordmark { font-size: min(25cqw, 24svh); }
+}
+
+/* Three exploratory sticker colourways, using the original silhouette. */
 .identity-stickers { background: var(--sage); }
 .brand-sticker {
   position: absolute;

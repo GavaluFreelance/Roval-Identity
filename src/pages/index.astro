@@ -179,6 +179,16 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
         <div class="sequence-wordmark">ROVAL</div>
       </div>
     </section>
+    <section class="slide identity-sequence-slide" aria-label="Alternative typografiske udtryk for Roval" hidden>
+      <div class="identity-sequence-art identity-wordmark-play">
+        <div class="wordmark-play-stacked" role="img" aria-label="ROVAL i to venstrestillede linjer">
+          <div class="stacked-wordmark" aria-hidden="true"><span>RO</span><span>VAL</span></div>
+        </div>
+        <div class="wordmark-play-italic" role="img" aria-label="Roval med små kursive bogstaver">
+          <div class="italic-wordmark" aria-hidden="true">roval</div>
+        </div>
+      </div>
+    </section>
     <section class="slide identity-sequence-slide" aria-label="Tre tofarvede klistermærker på hør" hidden>
       <div class="identity-sequence-art identity-stickers">
         <img class="sequence-photo" src={asset('texture.webp')} alt="Bølgende hørstof i olivengrønne og varme sandtoner" width="1672" height="941" />
@@ -276,7 +286,7 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
     </section>
     <nav class="slide-navigation" aria-label="Præsentationsnavigation">
       <button type="button" class="nav-button" aria-label="Forrige slide" disabled>←</button>
-      <span class="slide-count" aria-label="Slide 1 af 12">01 / 12</span>
+      <span class="slide-count" aria-label="Slide 1 af 13">01 / 13</span>
       <button type="button" class="nav-button" aria-label="Næste slide">→</button>
     </nav>
     <button class="replay nav-button" type="button" aria-label="Afspil åbningsanimation igen" title="Afspil igen">
