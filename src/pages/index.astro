@@ -17,6 +17,96 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
 </head>
 <body>
   <main class="presentation" aria-label="Roval — Virksomhedskoncept og visuel identitet">
+    <svg class="sticker-filter-defs" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs>
+          <filter id="sticker-variant-1" x="-15%" y="-40%" width="130%" height="180%" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+            <feMorphology in="SourceAlpha" operator="dilate" radius=".013 .036" result="expanded" />
+            <feGaussianBlur in="expanded" stdDeviation=".0055 .0153" result="rounded" />
+            <feComponentTransfer in="rounded" result="contour"><feFuncA type="linear" slope="9" intercept="-1.2" /></feComponentTransfer>
+            <feFlood flood-color="#3D402D" result="colour" />
+            <feComposite in="colour" in2="contour" operator="in" result="edge" />
+            <feFlood flood-color="#C5A365" result="ink" />
+            <feComposite in="ink" in2="SourceAlpha" operator="in" result="art" />
+            <feMerge><feMergeNode in="edge" /><feMergeNode in="art" /></feMerge>
+          </filter>
+          <filter id="sticker-variant-2" x="-15%" y="-40%" width="130%" height="180%" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+            <feMorphology in="SourceAlpha" operator="dilate" radius=".013 .036" result="expanded" />
+            <feGaussianBlur in="expanded" stdDeviation=".0055 .0153" result="rounded" />
+            <feComponentTransfer in="rounded" result="contour"><feFuncA type="linear" slope="9" intercept="-1.2" /></feComponentTransfer>
+            <feFlood flood-color="#C5A365" result="colour" />
+            <feComposite in="colour" in2="contour" operator="in" result="edge" />
+            <feFlood flood-color="#3D402D" result="ink" />
+            <feComposite in="ink" in2="SourceAlpha" operator="in" result="art" />
+            <feMerge><feMergeNode in="edge" /><feMergeNode in="art" /></feMerge>
+          </filter>
+          <filter id="sticker-variant-3" x="-15%" y="-40%" width="130%" height="180%" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+            <feMorphology in="SourceAlpha" operator="dilate" radius=".013 .036" result="expanded" />
+            <feGaussianBlur in="expanded" stdDeviation=".0055 .0153" result="rounded" />
+            <feComponentTransfer in="rounded" result="contour"><feFuncA type="linear" slope="9" intercept="-1.2" /></feComponentTransfer>
+            <feFlood flood-color="#3D402D" result="colour" />
+            <feComposite in="colour" in2="contour" operator="in" result="edge" />
+            <feFlood flood-color="#CB9075" result="ink" />
+            <feComposite in="ink" in2="SourceAlpha" operator="in" result="art" />
+            <feMerge><feMergeNode in="edge" /><feMergeNode in="art" /></feMerge>
+          </filter>
+          <filter id="sticker-variant-4" x="-15%" y="-40%" width="130%" height="180%" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+            <feMorphology in="SourceAlpha" operator="dilate" radius=".013 .036" result="expanded" />
+            <feGaussianBlur in="expanded" stdDeviation=".0055 .0153" result="rounded" />
+            <feComponentTransfer in="rounded" result="contour"><feFuncA type="linear" slope="9" intercept="-1.2" /></feComponentTransfer>
+            <feFlood flood-color="#CB9075" result="colour" />
+            <feComposite in="colour" in2="contour" operator="in" result="edge" />
+            <feFlood flood-color="#3D402D" result="ink" />
+            <feComposite in="ink" in2="SourceAlpha" operator="in" result="art" />
+            <feMerge><feMergeNode in="edge" /><feMergeNode in="art" /></feMerge>
+          </filter>
+          <filter id="sticker-variant-5" x="-15%" y="-40%" width="130%" height="180%" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+            <feMorphology in="SourceAlpha" operator="dilate" radius=".013 .036" result="expanded" />
+            <feGaussianBlur in="expanded" stdDeviation=".0055 .0153" result="rounded" />
+            <feComponentTransfer in="rounded" result="contour"><feFuncA type="linear" slope="9" intercept="-1.2" /></feComponentTransfer>
+            <feFlood flood-color="#E5D9C9" result="colour" />
+            <feComposite in="colour" in2="contour" operator="in" result="edge" />
+            <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="redChannel" />
+            <feComponentTransfer in="redChannel" result="topThreshold"><feFuncA type="linear" slope="20" intercept="-12.8" /></feComponentTransfer>
+            <feComposite in="topThreshold" in2="SourceAlpha" operator="in" result="topMask" />
+            <feComposite in="SourceAlpha" in2="topMask" operator="out" result="lowerMask" />
+            <feFlood flood-color="#CB9075" result="topColor" />
+            <feComposite in="topColor" in2="topMask" operator="in" result="topArt" />
+            <feFlood flood-color="#C5A365" result="lowerColor" />
+            <feComposite in="lowerColor" in2="lowerMask" operator="in" result="lowerArt" />
+            <feMerge><feMergeNode in="edge" /><feMergeNode in="lowerArt" /><feMergeNode in="topArt" /></feMerge>
+          </filter>
+          <filter id="sticker-variant-6" x="-15%" y="-40%" width="130%" height="180%" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+            <feMorphology in="SourceAlpha" operator="dilate" radius=".013 .036" result="expanded" />
+            <feGaussianBlur in="expanded" stdDeviation=".0055 .0153" result="rounded" />
+            <feComponentTransfer in="rounded" result="contour"><feFuncA type="linear" slope="9" intercept="-1.2" /></feComponentTransfer>
+            <feFlood flood-color="#E5D9C9" result="colour" />
+            <feComposite in="colour" in2="contour" operator="in" result="edge" />
+            <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="redChannel" />
+            <feComponentTransfer in="redChannel" result="topThreshold"><feFuncA type="linear" slope="20" intercept="-12.8" /></feComponentTransfer>
+            <feComposite in="topThreshold" in2="SourceAlpha" operator="in" result="topMask" />
+            <feComposite in="SourceAlpha" in2="topMask" operator="out" result="lowerMask" />
+            <feFlood flood-color="#858972" result="topColor" />
+            <feComposite in="topColor" in2="topMask" operator="in" result="topArt" />
+            <feFlood flood-color="#3D402D" result="lowerColor" />
+            <feComposite in="lowerColor" in2="lowerMask" operator="in" result="lowerArt" />
+            <feMerge><feMergeNode in="edge" /><feMergeNode in="lowerArt" /><feMergeNode in="topArt" /></feMerge>
+          </filter>
+          <filter id="sticker-variant-7" x="-15%" y="-40%" width="130%" height="180%" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+            <feMorphology in="SourceAlpha" operator="dilate" radius=".013 .036" result="expanded" />
+            <feGaussianBlur in="expanded" stdDeviation=".0055 .0153" result="rounded" />
+            <feComponentTransfer in="rounded" result="contour"><feFuncA type="linear" slope="9" intercept="-1.2" /></feComponentTransfer>
+            <feFlood flood-color="#E5D9C9" result="colour" />
+            <feComposite in="colour" in2="contour" operator="in" result="edge" />
+            <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="redChannel" />
+            <feComponentTransfer in="redChannel" result="topThreshold"><feFuncA type="linear" slope="20" intercept="-12.8" /></feComponentTransfer>
+            <feComposite in="topThreshold" in2="SourceAlpha" operator="in" result="topMask" />
+            <feComposite in="SourceAlpha" in2="topMask" operator="out" result="lowerMask" />
+            <feFlood flood-color="#CB9075" result="topColor" />
+            <feComposite in="topColor" in2="topMask" operator="in" result="topArt" />
+            <feFlood flood-color="#858972" result="lowerColor" />
+            <feComposite in="lowerColor" in2="lowerMask" operator="in" result="lowerArt" />
+            <feMerge><feMergeNode in="edge" /><feMergeNode in="lowerArt" /><feMergeNode in="topArt" /></feMerge>
+          </filter>
+    </defs></svg>
     <section class="slide cover" aria-labelledby="cover-title">
       <div class="cover-content">
         <div class="brand-lockup">
@@ -89,43 +179,41 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
         <div class="sequence-wordmark">ROVAL</div>
       </div>
     </section>
-    <section class="slide identity-sequence-slide" aria-label="Tre farvevarianter af Rovals symbol" hidden>
-      <svg class="sticker-filter-defs" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs>
-          <filter id="sticker-outline-sand" x="-15%" y="-40%" width="130%" height="180%" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
-            <feMorphology in="SourceAlpha" operator="dilate" radius=".013 .036" result="expanded" />
-            <feGaussianBlur in="expanded" stdDeviation=".0055 .0153" result="rounded" />
-            <feComponentTransfer in="rounded" result="contour"><feFuncA type="linear" slope="9" intercept="-1.2" /></feComponentTransfer>
-            <feFlood flood-color="#E5D9C9" result="colour" />
-            <feComposite in="colour" in2="contour" operator="in" result="edge" />
-            <feMerge><feMergeNode in="edge" /><feMergeNode in="SourceGraphic" /></feMerge>
-          </filter>
-          <filter id="sticker-outline-clay" x="-15%" y="-40%" width="130%" height="180%" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
-            <feMorphology in="SourceAlpha" operator="dilate" radius=".013 .036" result="expanded" />
-            <feGaussianBlur in="expanded" stdDeviation=".0055 .0153" result="rounded" />
-            <feComponentTransfer in="rounded" result="contour"><feFuncA type="linear" slope="9" intercept="-1.2" /></feComponentTransfer>
-            <feFlood flood-color="#CB9075" result="colour" />
-            <feComposite in="colour" in2="contour" operator="in" result="edge" />
-            <feMerge><feMergeNode in="edge" /><feMergeNode in="SourceGraphic" /></feMerge>
-          </filter>
-          <filter id="sticker-outline-ochre" x="-15%" y="-40%" width="130%" height="180%" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
-            <feMorphology in="SourceAlpha" operator="dilate" radius=".013 .036" result="expanded" />
-            <feGaussianBlur in="expanded" stdDeviation=".0055 .0153" result="rounded" />
-            <feComponentTransfer in="rounded" result="contour"><feFuncA type="linear" slope="9" intercept="-1.2" /></feComponentTransfer>
-            <feFlood flood-color="#C5A365" result="colour" />
-            <feComposite in="colour" in2="contour" operator="in" result="edge" />
-            <feMerge><feMergeNode in="edge" /><feMergeNode in="SourceGraphic" /></feMerge>
-          </filter>
-      </defs></svg>
-      <div class="identity-sequence-art identity-stickers" style={`--symbol-mask: url("${symbol}")`}>
+    <section class="slide identity-sequence-slide" aria-label="Tre tofarvede klistermærker på hør" hidden>
+      <div class="identity-sequence-art identity-stickers">
         <img class="sequence-photo" src={asset('texture.webp')} alt="Bølgende hørstof i olivengrønne og varme sandtoner" width="1672" height="941" />
-        <div class="brand-sticker sticker-original" style="--outline-filter: url(#sticker-outline-sand)" aria-label="Ler og salvie med sandfarvet kontur" role="img">
+        <div class="brand-sticker sticker-original" style="--outline-filter: url(#sticker-variant-5)" aria-label="Ler og okker med sandfarvet kontur" role="img">
           <img src={symbol} alt="" width="2092" height="752" />
         </div>
-        <div class="brand-sticker sticker-clay" style="--outline-filter: url(#sticker-outline-clay)" aria-label="Sandfarvet symbol med lerkontur" role="img">
-          <div class="sticker-ink"></div>
+        <div class="brand-sticker sticker-clay" style="--outline-filter: url(#sticker-variant-7)" aria-label="Ler og salvie med sandfarvet kontur" role="img">
+          <img src={symbol} alt="" width="2092" height="752" />
         </div>
-        <div class="brand-sticker sticker-ochre" style="--outline-filter: url(#sticker-outline-ochre)" aria-label="Olivengrønt symbol med okkerkontur" role="img">
-          <div class="sticker-ink"></div>
+        <div class="brand-sticker sticker-ochre" style="--outline-filter: url(#sticker-variant-6)" aria-label="Salvie og mørk oliven med sandfarvet kontur" role="img">
+          <img src={symbol} alt="" width="2092" height="752" />
+        </div>
+      </div>
+    </section>
+    <section class="slide identity-sequence-slide" aria-label="Fire klistermærkevariationer på farveflader" hidden>
+      <div class="identity-sequence-art identity-sticker-grid">
+        <div class="sticker-field sticker-field-clay">
+          <div class="grid-sticker" style="--outline-filter: url(#sticker-variant-1)" aria-label="Okkerfarvet symbol med mørk olivenkontur" role="img">
+            <img src={symbol} alt="" width="2092" height="752" />
+          </div>
+        </div>
+        <div class="sticker-field sticker-field-sand">
+          <div class="grid-sticker" style="--outline-filter: url(#sticker-variant-2)" aria-label="Mørk oliven med okkerkontur" role="img">
+            <img src={symbol} alt="" width="2092" height="752" />
+          </div>
+        </div>
+        <div class="sticker-field sticker-field-ochre">
+          <div class="grid-sticker" style="--outline-filter: url(#sticker-variant-3)" aria-label="Lerfarvet symbol med mørk olivenkontur" role="img">
+            <img src={symbol} alt="" width="2092" height="752" />
+          </div>
+        </div>
+        <div class="sticker-field sticker-field-sage">
+          <div class="grid-sticker" style="--outline-filter: url(#sticker-variant-4)" aria-label="Mørk oliven med lerkontur" role="img">
+            <img src={symbol} alt="" width="2092" height="752" />
+          </div>
         </div>
       </div>
     </section>
@@ -188,7 +276,7 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
     </section>
     <nav class="slide-navigation" aria-label="Præsentationsnavigation">
       <button type="button" class="nav-button" aria-label="Forrige slide" disabled>←</button>
-      <span class="slide-count" aria-label="Slide 1 af 11">01 / 11</span>
+      <span class="slide-count" aria-label="Slide 1 af 12">01 / 12</span>
       <button type="button" class="nav-button" aria-label="Næste slide">→</button>
     </nav>
     <button class="replay nav-button" type="button" aria-label="Afspil åbningsanimation igen" title="Afspil igen">
