@@ -1,0 +1,169 @@
+/* Visual identity sequence — the art fills a consistent 16:9 canvas.
+   The first four concept slides retain their original presentation styles. */
+.identity-sequence-slide {
+  padding: 0 0 68px;
+  min-height: 100svh;
+  background: var(--chalk);
+  place-items: center;
+}
+.identity-sequence-art {
+  position: relative;
+  width: min(100%, calc((100svh - 68px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+  overflow: hidden;
+  isolation: isolate;
+  text-align: left;
+  --deep-ochre: #C5A365;
+  --print-ink: #464A32;
+}
+.sequence-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sequence-wordmark {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: .16em;
+  padding-left: .16em;
+  white-space: nowrap;
+}
+
+/* 05 — an atmospheric encounter with the original full lockup. */
+.identity-human { background: var(--olive); color: var(--sand); }
+.photo-lockup {
+  position: absolute;
+  width: 28%;
+  left: 5.2%;
+  top: 46%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.3cqw;
+}
+.photo-lockup img { display: block; width: 100%; height: auto; }
+.photo-lockup .sequence-wordmark { font-size: 5.6cqw; }
+
+/* 06 — the wordmark has room to stand by itself. */
+.identity-signature {
+  background: var(--olive);
+  color: var(--sand);
+  display: grid;
+  place-items: center;
+}
+.identity-signature .sequence-wordmark { font-size: 11cqw; }
+
+/* 07 — original silhouette, three exploratory sticker colourways. */
+.identity-stickers { background: var(--sage); }
+.brand-sticker {
+  position: absolute;
+  width: 26%;
+  aspect-ratio: 2092 / 752;
+  filter:
+    drop-shadow(.38cqw 0 0 var(--sticker-edge))
+    drop-shadow(-.38cqw 0 0 var(--sticker-edge))
+    drop-shadow(0 .38cqw 0 var(--sticker-edge))
+    drop-shadow(0 -.38cqw 0 var(--sticker-edge))
+    drop-shadow(.08cqw .38cqw .24cqw rgb(37 39 28 / .33));
+}
+.brand-sticker img { display: block; width: 100%; height: auto; }
+.sticker-ink, .material-symbol {
+  width: 100%;
+  height: 100%;
+  background: var(--sticker-ink, var(--olive));
+  -webkit-mask: var(--symbol-mask) center / contain no-repeat;
+  mask: var(--symbol-mask) center / contain no-repeat;
+}
+.sticker-original {
+  left: 12.5%;
+  top: 26%;
+  transform: rotate(-9deg);
+  --sticker-edge: var(--sand);
+}
+.sticker-clay {
+  left: 38%;
+  top: 57%;
+  transform: rotate(6deg);
+  --sticker-ink: var(--sand);
+  --sticker-edge: var(--clay);
+}
+.sticker-ochre {
+  left: 62%;
+  top: 24%;
+  transform: rotate(8deg);
+  --sticker-ink: var(--olive);
+  --sticker-edge: var(--deep-ochre);
+}
+
+/* 08 — flat-lay print mockup. The exact logo and editable text are composited
+   onto the unprinted photograph, with angles matched to the physical paper. */
+.identity-material { background: var(--sage); }
+.material-workbook {
+  position: absolute;
+  left: 32%;
+  top: 48%;
+  transform: translate(-50%, -50%) rotate(-7deg);
+  width: 27.6cqw;
+  height: 40cqw;
+  padding: 2cqw 1.6cqw 2cqw 2.1cqw;
+  color: var(--print-ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.material-book-lockup {
+  display: flex;
+  flex-direction: column;
+  gap: .45cqw;
+  align-items: center;
+  align-self: flex-start;
+}
+.material-book-lockup img { width: 12cqw; height: auto; }
+.material-book-lockup .sequence-wordmark { font-size: 2.55cqw; }
+.material-book-content h2 {
+  margin: 0;
+  font: 400 2.65cqw/1.1 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.025em;
+}
+.material-book-content h2 em { font-style: italic; }
+.material-book-content p {
+  margin: 2.7cqw 0 0;
+  font: 400 1cqw/1.4 Manrope, system-ui, sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.material-card {
+  position: absolute;
+  left: 69.65%;
+  top: 35.5%;
+  transform: translate(-50%, -50%) rotate(9deg);
+  width: 30cqw;
+  color: var(--sand);
+  text-align: center;
+}
+.material-card .sequence-wordmark { font-size: 4.8cqw; }
+.material-symbol {
+  position: absolute;
+  left: 64.7%;
+  top: 73.4%;
+  transform: translate(-50%, -50%) rotate(1.2deg);
+  width: 14.8cqw;
+  height: auto;
+  aspect-ratio: 2092 / 752;
+}
+
+.identity-sequence-slide.is-entering .identity-sequence-art { animation: fade-in .45s ease both; }
+@media (max-height: 500px) and (orientation: landscape) {
+  .identity-sequence-slide { padding-bottom: 60px; }
+  .identity-sequence-art { width: min(100%, calc((100svh - 60px) * 16 / 9)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .identity-sequence-slide.is-entering .identity-sequence-art { animation: none; }
+}
