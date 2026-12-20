@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/identity-lab.css';
 const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/RovalLogo.png';
 ---
 <!doctype html>
@@ -73,25 +74,43 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
         </div>
       </div>
     </section>
-    <section class="slide identity-logo" aria-labelledby="identity-title" hidden>
-      <div class="identity-board">
-        <figure class="identity-logo-field primary-logo">
-          <h2 class="identity-board-label" id="identity-title">Logo &amp; symbolik</h2>
-          <div class="identity-lockup">
-            <img src={symbol} alt="" width="2092" height="752" />
-            <div class="identity-wordmark">ROVAL</div>
-          </div>
-          <figcaption class="identity-board-label">Primært logo</figcaption>
-        </figure>
-        <figure class="identity-logo-field symbol-only">
-          <img src={symbol} alt="Detalje af Rovals symbol i terrakotta og salvie" width="2092" height="752" />
-          <figcaption class="identity-board-label">Symbol i detalje</figcaption>
-        </figure>
-        <div class="identity-story">
-          <div class="identity-story-inner">
-            <h3>Symbolik</h3>
-            <p>De to organiske former griber ind i hinanden – en visuel reference til samspillet mellem krop og sind.</p>
-          </div>
+    <section class="slide identity-lab-slide" aria-label="Visuel identitet — tre kompositioner" hidden>
+      <div class="identity-lab">
+        <div class="identity-canvas" id="identity-canvas">
+          <article class="identity-study study-form" data-study="form" aria-labelledby="study-form-title">
+            <img class="form-gesture" src={symbol} alt="" width="2092" height="752" />
+            <h2 class="study-heading form-heading" id="study-form-title">Visuel<br /><em>identitet</em></h2>
+            <div class="study-wordmark form-wordmark">ROVAL</div>
+          </article>
+
+          <article class="identity-study study-fields" data-study="fields" aria-labelledby="study-fields-title" hidden>
+            <div class="fields-lockup">
+              <img src={symbol} alt="" width="2092" height="752" />
+              <div class="study-wordmark">ROVAL</div>
+            </div>
+            <div class="fields-detail">
+              <img src={symbol} alt="" width="2092" height="752" />
+            </div>
+            <h2 class="fields-heading study-heading" id="study-fields-title">
+              <span>Visuel</span><em>identitet</em>
+            </h2>
+          </article>
+
+          <article class="identity-study study-type" data-study="type" aria-labelledby="study-type-title" hidden>
+            <div class="type-header">
+              <h2 id="study-type-title">Visuel identitet</h2>
+              <img src={symbol} alt="" width="2092" height="752" />
+            </div>
+            <div class="study-wordmark type-wordmark">ROVAL</div>
+            <div class="type-poster">
+              <p>Kropsbevidsthed<br /><em>i mødet med os selv og andre</em></p>
+            </div>
+          </article>
+        </div>
+        <div class="identity-study-controls" role="group" aria-label="Vælg komposition">
+          <button type="button" class="study-choice" data-select-study="form" aria-pressed="true" aria-controls="identity-canvas">A · Formen</button>
+          <button type="button" class="study-choice" data-select-study="fields" aria-pressed="false" aria-controls="identity-canvas">B · Fladerne</button>
+          <button type="button" class="study-choice" data-select-study="type" aria-pressed="false" aria-controls="identity-canvas">C · Typografien</button>
         </div>
       </div>
     </section>
@@ -148,6 +167,24 @@ const symbol = import.meta.env.BASE_URL.replace(/\/$/, '') + '/images/brand/Rova
       if (updateUrl) history.replaceState(null, '', index === 0 ? location.pathname + location.search : '#slide-' + (index + 1));
       if (updateUrl) window.scrollTo({ top: 0, behavior: 'instant' });
     }
+    // The test lab uses a URL parameter so the selected composition can be shared.
+    const studies = Array.from(presentation.querySelectorAll<HTMLElement>('[data-study]'));
+    const studyChoices = Array.from(presentation.querySelectorAll<HTMLButtonElement>('[data-select-study]'));
+    function selectStudy(name: string, updateUrl = true) {
+      if (!studies.some(study => study.dataset.study === name)) return;
+      studies.forEach(study => { study.hidden = study.dataset.study !== name; });
+      studyChoices.forEach(choice => choice.setAttribute('aria-pressed', String(choice.dataset.selectStudy === name)));
+      if (updateUrl) {
+        const url = new URL(location.href);
+        url.searchParams.set('design', name);
+        history.replaceState(null, '', url.pathname + url.search + url.hash);
+      }
+    }
+    const requestedStudy = new URLSearchParams(location.search).get('design');
+    if (requestedStudy) selectStudy(requestedStudy, false);
+    studyChoices.forEach(choice => choice.addEventListener('click', () => {
+      if (choice.dataset.selectStudy) selectStudy(choice.dataset.selectStudy);
+    }));
     showSlide(current, false);
     previous.addEventListener('click', () => showSlide(current - 1));
     next.addEventListener('click', () => showSlide(current + 1));
