@@ -179,16 +179,6 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
         <div class="sequence-wordmark">ROVAL</div>
       </div>
     </section>
-    <section class="slide identity-sequence-slide" aria-label="Alternative typografiske udtryk for Roval" hidden>
-      <div class="identity-sequence-art identity-wordmark-play">
-        <div class="wordmark-play-stacked" role="img" aria-label="ROVAL i to venstrestillede linjer">
-          <div class="stacked-wordmark" aria-hidden="true"><span>RO</span><span>VAL</span></div>
-        </div>
-        <div class="wordmark-play-italic" role="img" aria-label="Roval med små kursive bogstaver">
-          <div class="italic-wordmark" aria-hidden="true">roval</div>
-        </div>
-      </div>
-    </section>
     <section class="slide identity-sequence-slide" aria-label="Tre tofarvede klistermærker på hør" hidden>
       <div class="identity-sequence-art identity-stickers">
         <img class="sequence-photo" src={asset('texture.webp')} alt="Bølgende hørstof i olivengrønne og varme sandtoner" width="1672" height="941" />
@@ -228,14 +218,13 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
       </div>
     </section>
     <section class="slide identity-sequence-slide" aria-label="Rovals illustrative univers på fotografi og farveflade" hidden>
-      <div class="identity-sequence-art identity-illustrations" style={`--motif-sheet: url("${asset('illustration-silhouettes.webp')}"); --symbol-mask: url("${symbol}")`}>
+      <div class="identity-sequence-art identity-illustrations" style={`--motif-sheet: url("${asset('illustration-silhouettes.webp')}")`}>
         <div class="illustration-photo-panel">
           <img class="sequence-photo" src={asset('workshop-room.webp')} alt="Et solbeskinnet rum med varme træmøbler, hør og olivengrønne tekstiler" width="1122" height="1402" />
           <div class="illustrative-motif illustration-hand" role="img" aria-label="En åben hånd"></div>
           <div class="illustrative-motif illustration-movement" role="img" aria-label="En krop i bevægelse"></div>
           <div class="illustrative-motif illustration-connection" role="img" aria-label="To organiske figurer i forbindelse"></div>
           <div class="illustrative-motif illustration-spiral" role="img" aria-label="En håndtegnet spiral"></div>
-          <div class="illustration-roval-symbol" role="img" aria-label="Rovals originale symbol i sand"></div>
         </div>
         <div class="illustration-signature" role="img" aria-label="ROVAL i to linjer">
           <div class="stacked-wordmark" aria-hidden="true"><span>RO</span><span>VAL</span></div>
@@ -301,7 +290,7 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
     </section>
     <nav class="slide-navigation" aria-label="Præsentationsnavigation">
       <button type="button" class="nav-button" aria-label="Forrige slide" disabled>←</button>
-      <span class="slide-count" aria-label="Slide 1 af 14">01 / 14</span>
+      <span class="slide-count" aria-label="Slide 1 af 13">01 / 13</span>
       <button type="button" class="nav-button" aria-label="Næste slide">→</button>
     </nav>
     <button class="replay nav-button" type="button" aria-label="Afspil åbningsanimation igen" title="Afspil igen">
