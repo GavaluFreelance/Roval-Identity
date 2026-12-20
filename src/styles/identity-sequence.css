@@ -1,15 +1,18 @@
-/* Visual identity sequence — the art fills a consistent 16:9 canvas.
-   The first four concept slides retain their original presentation styles. */
+/* Visual identity sequence — art runs to every viewport edge.
+   Photography and printed mockups keep their proportions. */
 .identity-sequence-slide {
-  padding: 0 0 68px;
+  padding: 0;
+  position: relative;
   min-height: 100svh;
+  height: 100svh;
+  overflow: hidden;
   background: var(--chalk);
-  place-items: center;
 }
 .identity-sequence-art {
-  position: relative;
-  width: min(100%, calc((100svh - 68px) * 16 / 9));
-  aspect-ratio: 16 / 9;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   container-type: inline-size;
   overflow: hidden;
   isolation: isolate;
@@ -17,6 +20,25 @@
   --deep-ochre: #C5A365;
   --print-ink: #464A32;
 }
+.identity-material, .identity-poster {
+  /* Scale the photograph and its overlaid artwork as a single composition. */
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  width: max(100%, calc(100svh * 16 / 9));
+  height: auto;
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+}
+.presentation.is-visual-slide .slide-navigation {
+  background: rgb(37 39 28 / .60);
+  color: var(--sand);
+  padding-inline: 8px;
+  border-radius: 999px;
+  gap: 7px;
+  backdrop-filter: blur(7px);
+}
+.presentation.is-visual-slide .nav-button { color: var(--sand); }
 .sequence-photo {
   position: absolute;
   inset: 0;
@@ -66,12 +88,7 @@
   position: absolute;
   width: 26%;
   aspect-ratio: 2092 / 752;
-  filter:
-    drop-shadow(.38cqw 0 0 var(--sticker-edge))
-    drop-shadow(-.38cqw 0 0 var(--sticker-edge))
-    drop-shadow(0 .38cqw 0 var(--sticker-edge))
-    drop-shadow(0 -.38cqw 0 var(--sticker-edge))
-    drop-shadow(.08cqw .38cqw .24cqw rgb(37 39 28 / .33));
+  filter: var(--outline-filter) drop-shadow(0 .3cqw .22cqw rgb(37 39 28 / .28));
 }
 .brand-sticker img { display: block; width: 100%; height: auto; }
 .sticker-ink, .material-symbol {
@@ -85,21 +102,18 @@
   left: 12.5%;
   top: 26%;
   transform: rotate(-9deg);
-  --sticker-edge: var(--sand);
 }
 .sticker-clay {
   left: 38%;
   top: 57%;
   transform: rotate(6deg);
   --sticker-ink: var(--sand);
-  --sticker-edge: var(--clay);
 }
 .sticker-ochre {
   left: 62%;
   top: 24%;
   transform: rotate(8deg);
   --sticker-ink: var(--olive);
-  --sticker-edge: var(--deep-ochre);
 }
 
 /* 08 — flat-lay print mockup. The exact logo and editable text are composited
@@ -160,9 +174,97 @@
 }
 
 .identity-sequence-slide.is-entering .identity-sequence-art { animation: fade-in .45s ease both; }
-@media (max-height: 500px) and (orientation: landscape) {
-  .identity-sequence-slide { padding-bottom: 60px; }
-  .identity-sequence-art { width: min(100%, calc((100svh - 60px) * 16 / 9)); }
+/* Keep printed objects complete on unusually narrow or ultra-wide screens.
+   A softly extended photograph, rather than a white frame, fills the rest. */
+@media (max-aspect-ratio: 5/4), (min-aspect-ratio: 21/10) {
+  .identity-material-slide::before, .identity-poster-slide::before {
+    content: "";
+    position: absolute;
+    inset: -24px;
+    background: var(--sequence-backdrop) center / cover no-repeat;
+    filter: blur(20px) brightness(.85);
+  }
+  .identity-material, .identity-poster {
+    width: min(100%, calc(100svh * 16 / 9));
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .identity-human .sequence-photo { object-position: 70% center; }
+  .photo-lockup { left: 9%; width: 65%; top: 24%; gap: 2cqw; }
+  .photo-lockup .sequence-wordmark { font-size: 13cqw; }
+  .identity-signature .sequence-wordmark { font-size: 17cqw; }
+  .brand-sticker { width: 52%; }
+  .sticker-original { left: 10%; top: 17%; }
+  .sticker-clay { left: 37%; top: 43%; }
+  .sticker-ochre { left: 12%; top: 67%; }
+}
+.sticker-filter-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+
+/* Additional visual applications — a bright companion image, colour pairings,
+   and an editorial poster set in a real material context. */
+.identity-light { background: var(--sand); }
+.light-symbol, .colorway-symbol, .poster-symbol {
+  aspect-ratio: 2092 / 752;
+  -webkit-mask: var(--symbol-mask) center / contain no-repeat;
+  mask: var(--symbol-mask) center / contain no-repeat;
+}
+.light-symbol {
+  position: absolute;
+  width: 34%;
+  left: 9%;
+  top: 46%;
+  transform: translateY(-50%);
+  background: var(--print-ink);
+}
+.identity-colorways {
+  display: grid;
+  grid-template-columns: 52% 48%;
+  grid-template-rows: 52% 48%;
+}
+.colorway { display: grid; place-items: center; min-width: 0; min-height: 0; }
+.colorway-sand { background: var(--sand); color: var(--print-ink); }
+.colorway-clay { background: var(--clay); color: var(--olive); }
+.colorway-olive { background: var(--olive); color: var(--sand); }
+.colorway-ochre { background: var(--deep-ochre); color: var(--olive); }
+.colorway .sequence-wordmark { font-size: 6.1cqw; }
+.colorway-lockup { display: flex; flex-direction: column; align-items: center; gap: .9cqw; width: 57%; }
+.colorway-lockup img { width: 100%; height: auto; }
+.colorway-lockup .sequence-wordmark { font-size: 5.2cqw; }
+.colorway-symbol { background: var(--sand); width: 60%; }
+.identity-poster { background: var(--sand); }
+.poster-design {
+  position: absolute;
+  left: 62.75%;
+  top: 49.4%;
+  transform: translate(-50%, -50%);
+  width: 31.7cqw;
+  height: 45.4cqw;
+  padding: 2.4cqw 2.15cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  color: var(--chalk);
+}
+.poster-symbol { background: var(--chalk); width: 16.8cqw; align-self: center; }
+.poster-copy h2 {
+  font: 400 3.25cqw/1.12 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.025em;
+  margin: 0;
+}
+.poster-copy h2 em { font-style: italic; }
+.poster-copy p {
+  margin: 1.8cqw 0 0;
+  font: 400 1.2cqw/1.4 Manrope, system-ui, sans-serif;
+  letter-spacing: .07em;
+}
+.poster-design .sequence-wordmark { font-size: 3.4cqw; }
+@media (max-aspect-ratio: 1/1) {
+  .identity-light .sequence-photo { object-position: 64% center; }
+  .light-symbol { width: 57%; left: 9%; top: 23%; }
+  .colorway .sequence-wordmark { font-size: 7.5cqw; }
+  .colorway-lockup { width: 70%; }
+  .colorway-lockup .sequence-wordmark { font-size: 6.4cqw; }
 }
 @media (prefers-reduced-motion: reduce) {
   .identity-sequence-slide.is-entering .identity-sequence-art { animation: none; }

@@ -90,20 +90,46 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
       </div>
     </section>
     <section class="slide identity-sequence-slide" aria-label="Tre farvevarianter af Rovals symbol" hidden>
+      <svg class="sticker-filter-defs" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs>
+          <filter id="sticker-outline-sand" x="-15%" y="-40%" width="130%" height="180%" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+            <feMorphology in="SourceAlpha" operator="dilate" radius=".013 .036" result="expanded" />
+            <feGaussianBlur in="expanded" stdDeviation=".0055 .0153" result="rounded" />
+            <feComponentTransfer in="rounded" result="contour"><feFuncA type="linear" slope="9" intercept="-1.2" /></feComponentTransfer>
+            <feFlood flood-color="#E5D9C9" result="colour" />
+            <feComposite in="colour" in2="contour" operator="in" result="edge" />
+            <feMerge><feMergeNode in="edge" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <filter id="sticker-outline-clay" x="-15%" y="-40%" width="130%" height="180%" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+            <feMorphology in="SourceAlpha" operator="dilate" radius=".013 .036" result="expanded" />
+            <feGaussianBlur in="expanded" stdDeviation=".0055 .0153" result="rounded" />
+            <feComponentTransfer in="rounded" result="contour"><feFuncA type="linear" slope="9" intercept="-1.2" /></feComponentTransfer>
+            <feFlood flood-color="#CB9075" result="colour" />
+            <feComposite in="colour" in2="contour" operator="in" result="edge" />
+            <feMerge><feMergeNode in="edge" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <filter id="sticker-outline-ochre" x="-15%" y="-40%" width="130%" height="180%" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+            <feMorphology in="SourceAlpha" operator="dilate" radius=".013 .036" result="expanded" />
+            <feGaussianBlur in="expanded" stdDeviation=".0055 .0153" result="rounded" />
+            <feComponentTransfer in="rounded" result="contour"><feFuncA type="linear" slope="9" intercept="-1.2" /></feComponentTransfer>
+            <feFlood flood-color="#C5A365" result="colour" />
+            <feComposite in="colour" in2="contour" operator="in" result="edge" />
+            <feMerge><feMergeNode in="edge" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+      </defs></svg>
       <div class="identity-sequence-art identity-stickers" style={`--symbol-mask: url("${symbol}")`}>
         <img class="sequence-photo" src={asset('texture.webp')} alt="Bølgende hørstof i olivengrønne og varme sandtoner" width="1672" height="941" />
-        <div class="brand-sticker sticker-original" aria-label="Ler og salvie med sandfarvet kontur" role="img">
+        <div class="brand-sticker sticker-original" style="--outline-filter: url(#sticker-outline-sand)" aria-label="Ler og salvie med sandfarvet kontur" role="img">
           <img src={symbol} alt="" width="2092" height="752" />
         </div>
-        <div class="brand-sticker sticker-clay" aria-label="Sandfarvet symbol med lerkontur" role="img">
+        <div class="brand-sticker sticker-clay" style="--outline-filter: url(#sticker-outline-clay)" aria-label="Sandfarvet symbol med lerkontur" role="img">
           <div class="sticker-ink"></div>
         </div>
-        <div class="brand-sticker sticker-ochre" aria-label="Olivengrønt symbol med okkerkontur" role="img">
+        <div class="brand-sticker sticker-ochre" style="--outline-filter: url(#sticker-outline-ochre)" aria-label="Olivengrønt symbol med okkerkontur" role="img">
           <div class="sticker-ink"></div>
         </div>
       </div>
     </section>
-    <section class="slide identity-sequence-slide" aria-label="Rovals identitet på trykt workshopmateriale" hidden>
+    <section class="slide identity-sequence-slide identity-material-slide" aria-label="Rovals identitet på trykt workshopmateriale" style={`--sequence-backdrop: url("${asset('paper.webp')}")`} hidden>
       <div class="identity-sequence-art identity-material" style={`--symbol-mask: url("${symbol}")`}>
         <img class="sequence-photo" src={asset('paper.webp')} alt="Et sandfarvet hæfte og to farvede kort på en olivengrøn flade" width="1672" height="941" />
         <div class="material-workbook">
@@ -122,9 +148,47 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
         <div class="material-symbol" role="img" aria-label="Rovals symbol"></div>
       </div>
     </section>
+    <section class="slide identity-sequence-slide" aria-label="Rovals symbol i et lyst fotografisk univers" hidden>
+      <div class="identity-sequence-art identity-light" style={`--symbol-mask: url("${symbol}")`}>
+        <img class="sequence-photo" src={asset('light.webp')} alt="En person i bevægelse i et solbeskinnet rum" width="1672" height="941" />
+        <div class="light-symbol" role="img" aria-label="Rovals symbol i mørk oliven"></div>
+      </div>
+    </section>
+    <section class="slide identity-sequence-slide" aria-label="Fire forskellige logoudtryk i Rovals farver" hidden>
+      <div class="identity-sequence-art identity-colorways" style={`--symbol-mask: url("${symbol}")`}>
+        <div class="colorway colorway-sand">
+          <div class="colorway-lockup">
+            <img src={symbol} alt="" width="2092" height="752" />
+            <div class="sequence-wordmark">ROVAL</div>
+          </div>
+        </div>
+        <div class="colorway colorway-clay">
+          <div class="sequence-wordmark">ROVAL</div>
+        </div>
+        <div class="colorway colorway-olive">
+          <div class="colorway-symbol" role="img" aria-label="Sandfarvet symbol"></div>
+        </div>
+        <div class="colorway colorway-ochre">
+          <div class="sequence-wordmark">ROVAL</div>
+        </div>
+      </div>
+    </section>
+    <section class="slide identity-sequence-slide identity-poster-slide" aria-label="Rovals identitet på en foredragsplakat" style={`--sequence-backdrop: url("${asset('poster.webp')}")`} hidden>
+      <div class="identity-sequence-art identity-poster" style={`--symbol-mask: url("${symbol}")`}>
+        <img class="sequence-photo" src={asset('poster.webp')} alt="Plakat på en kalket væg i et solbeskinnet rum" width="1672" height="941" />
+        <div class="poster-design">
+          <div class="poster-symbol" role="img" aria-label="Rovals symbol"></div>
+          <div class="poster-copy">
+            <h2>Kropsbevidsthed<br /><em>i mødet med<br />os selv og andre</em></h2>
+            <p>Foredrag og workshops</p>
+          </div>
+          <div class="sequence-wordmark">ROVAL</div>
+        </div>
+      </div>
+    </section>
     <nav class="slide-navigation" aria-label="Præsentationsnavigation">
       <button type="button" class="nav-button" aria-label="Forrige slide" disabled>←</button>
-      <span class="slide-count" aria-label="Slide 1 af 8">01 / 08</span>
+      <span class="slide-count" aria-label="Slide 1 af 11">01 / 11</span>
       <button type="button" class="nav-button" aria-label="Næste slide">→</button>
     </nav>
     <button class="replay nav-button" type="button" aria-label="Afspil åbningsanimation igen" title="Afspil igen">
@@ -166,6 +230,7 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
         slide.hidden = i !== index;
         slide.classList.toggle('is-entering', i === index && index !== 0);
       });
+      presentation.classList.toggle('is-visual-slide', slides[index].classList.contains('identity-sequence-slide'));
       previous.disabled = index === 0;
       next.disabled = index === slides.length - 1;
       count.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
