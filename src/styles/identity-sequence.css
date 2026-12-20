@@ -328,3 +328,63 @@
 @media (prefers-reduced-motion: reduce) {
   .identity-sequence-slide.is-entering .identity-sequence-art { animation: none; }
 }
+/* Illustrations — the transparent sprite is used only for its alpha, making all
+   the hand-cut silhouettes exactly the same solid brand ink on any backdrop. */
+.identity-illustrations {
+  display: grid;
+  grid-template-columns: minmax(0, 57fr) minmax(0, 43fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+.illustration-photo-panel {
+  background: var(--olive);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.illustration-photo-panel .sequence-photo { object-position: 50% 52%; filter: brightness(.83); }
+.illustrative-motif, .illustration-roval-symbol {
+  position: absolute;
+  background: var(--sand);
+}
+.illustrative-motif {
+  -webkit-mask: var(--motif-sheet) var(--motif-position) / var(--motif-size) no-repeat;
+  mask: var(--motif-sheet) var(--motif-position) / var(--motif-size) no-repeat;
+  mask-mode: alpha;
+}
+.illustration-hand { aspect-ratio: 470 / 461; --motif-size: 326.8085% 222.1258%; --motif-position: 21.4822% 5.8615%; }
+.illustration-movement { aspect-ratio: 530 / 484; --motif-size: 289.8113% 211.5702%; --motif-position: 78.5288% 2.0370%; }
+.illustration-connection { aspect-ratio: 541 / 465; --motif-size: 283.9187% 220.2151%; --motif-position: 18.0905% 95.3488%; }
+.illustration-spiral { aspect-ratio: 498 / 491; --motif-size: 308.4337% 208.5540%; --motif-position: 79.0944% 98.4991%; }
+.illustration-hand { width: min(34%, 32svh); left: 24%; top: 21%; transform: translate(-50%, -50%) rotate(-20deg); }
+.illustration-movement { width: min(39%, 34svh); left: 72%; top: 23%; transform: translate(-50%, -50%) rotate(9deg); }
+.illustration-connection { width: min(40%, 35svh); left: 26%; top: 77%; transform: translate(-50%, -50%) rotate(-8deg); }
+.illustration-spiral { width: min(31%, 29svh); left: 76%; top: 77%; transform: translate(-50%, -50%) rotate(14deg); }
+.illustration-roval-symbol {
+  width: min(57%, 54svh);
+  aspect-ratio: 2092 / 752;
+  left: 51%;
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-6deg);
+  -webkit-mask: var(--symbol-mask) center / contain no-repeat;
+  mask: var(--symbol-mask) center / contain no-repeat;
+}
+.illustration-signature {
+  display: grid;
+  place-items: center;
+  background: var(--sand);
+  color: var(--olive);
+  overflow: hidden;
+}
+.illustration-signature .stacked-wordmark { font-size: min(15.8cqw, 30svh); }
+@media (max-aspect-ratio: 1/1) {
+  .identity-illustrations {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 64fr) minmax(0, 36fr);
+  }
+  .illustration-signature .stacked-wordmark { font-size: min(25cqw, 16svh); }
+  .illustration-hand { width: min(30%, 18svh); }
+  .illustration-movement { width: min(34%, 20svh); }
+  .illustration-connection { width: min(35%, 19svh); }
+  .illustration-spiral { width: min(27%, 16svh); }
+  .illustration-roval-symbol { width: min(50%, 32svh); }
+}
