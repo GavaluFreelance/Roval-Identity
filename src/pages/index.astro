@@ -12,6 +12,8 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#F8F5EE" />
   <title>Roval — Visuel identitet</title>
+  <link rel="preload" as="image" href={asset('illustration-silhouettes.webp')} crossorigin="anonymous" />
+  <link rel="preload" as="image" href={symbol} crossorigin="anonymous" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 </head>
