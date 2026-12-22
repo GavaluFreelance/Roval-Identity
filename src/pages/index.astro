@@ -11,12 +11,12 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#F8F5EE" />
-  <title>Roval — Virksomhedskoncept &amp; visuel identitet</title>
+  <title>Roval — Visuel identitet</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 </head>
 <body>
-  <main class="presentation" aria-label="Roval — Virksomhedskoncept og visuel identitet">
+  <main class="presentation" aria-label="Roval — Visuel identitet">
     <svg class="sticker-filter-defs" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs>
           <filter id="sticker-variant-1" x="-15%" y="-40%" width="130%" height="180%" filterUnits="objectBoundingBox" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">
             <feMorphology in="SourceAlpha" operator="dilate" radius=".013 .036" result="expanded" />
@@ -113,7 +113,7 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
           <img class="symbol reveal" src={symbol} alt="" width="2092" height="752" fetchpriority="high" />
           <h1 class="wordmark reveal" id="cover-title">ROVAL</h1>
         </div>
-        <p class="subtitle reveal">Virksomhedskoncept &amp; visuel identitet</p>
+        <p class="subtitle reveal">Visuel identitet</p>
       </div>
     </section>
     <section class="slide concept" aria-labelledby="concept-title" hidden>
@@ -136,38 +136,9 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
         </div>
       </div>
     </section>
-    <section class="slide model" aria-labelledby="model-title" hidden>
-      <div class="intro-frame">
-        <h2 id="model-title" class="chapter-label">Ydelser</h2>
-        <div class="chapter-body">
-          <div class="model-heading-row">
-            <h3 class="intro-title"><em>Målgrupper</em></h3>
-            <p class="model-formats">Foredrag · Workshops · Kurser</p>
-          </div>
-          <div class="model-audiences" aria-label="Målgrupper">
-            <article class="model-audience">
-              <h4>Virksomheder</h4>
-              <p>Trivsel</p>
-            </article>
-            <article class="model-audience">
-              <h4>Unge</h4>
-              <p>Selvforståelse</p>
-            </article>
-            <article class="model-audience">
-              <h4>Livsovergange</h4>
-              <p>Personlig udvikling</p>
-            </article>
-            <article class="model-audience">
-              <h4>Fagprofessionelle</h4>
-              <p>Faglig udvikling</p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
     <section class="slide identity-sequence-slide" aria-label="Roval i et fotografisk univers" hidden>
       <div class="identity-sequence-art identity-human">
-        <img class="sequence-photo" src={asset('human.webp')} alt="To personer i et roligt øjeblik af menneskelig kontakt" width="1672" height="941" />
+        <img class="sequence-photo" src={asset('course-conversation.webp')} alt="Illustrativt foto af voksne kursusdeltagere i en faglig samtale" width="1672" height="941" />
         <div class="photo-lockup">
           <img src={symbol} alt="" width="2092" height="752" />
           <div class="sequence-wordmark">ROVAL</div>
@@ -176,6 +147,21 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
     </section>
     <section class="slide identity-sequence-slide" aria-label="Rovals navnetræk på mørk oliven" hidden>
       <div class="identity-sequence-art identity-signature">
+        <div class="sequence-wordmark">ROVAL</div>
+      </div>
+    </section>
+    <section class="slide identity-sequence-slide" aria-label="Rovals navnetræk på sand" hidden>
+      <div class="identity-sequence-art identity-signature signature-sand">
+        <div class="sequence-wordmark">ROVAL</div>
+      </div>
+    </section>
+    <section class="slide identity-sequence-slide" aria-label="Rovals navnetræk på ler" hidden>
+      <div class="identity-sequence-art identity-signature signature-clay">
+        <div class="sequence-wordmark">ROVAL</div>
+      </div>
+    </section>
+    <section class="slide identity-sequence-slide" aria-label="Rovals navnetræk på salvie" hidden>
+      <div class="identity-sequence-art identity-signature signature-sage">
         <div class="sequence-wordmark">ROVAL</div>
       </div>
     </section>
@@ -193,34 +179,10 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
         </div>
       </div>
     </section>
-    <section class="slide identity-sequence-slide" aria-label="Fire klistermærkevariationer på farveflader" hidden>
-      <div class="identity-sequence-art identity-sticker-grid">
-        <div class="sticker-field sticker-field-clay">
-          <div class="grid-sticker" style="--outline-filter: url(#sticker-variant-1)" aria-label="Okkerfarvet symbol med mørk olivenkontur" role="img">
-            <img src={symbol} alt="" width="2092" height="752" />
-          </div>
-        </div>
-        <div class="sticker-field sticker-field-sand">
-          <div class="grid-sticker" style="--outline-filter: url(#sticker-variant-2)" aria-label="Mørk oliven med okkerkontur" role="img">
-            <img src={symbol} alt="" width="2092" height="752" />
-          </div>
-        </div>
-        <div class="sticker-field sticker-field-ochre">
-          <div class="grid-sticker" style="--outline-filter: url(#sticker-variant-3)" aria-label="Lerfarvet symbol med mørk olivenkontur" role="img">
-            <img src={symbol} alt="" width="2092" height="752" />
-          </div>
-        </div>
-        <div class="sticker-field sticker-field-sage">
-          <div class="grid-sticker" style="--outline-filter: url(#sticker-variant-4)" aria-label="Mørk oliven med lerkontur" role="img">
-            <img src={symbol} alt="" width="2092" height="752" />
-          </div>
-        </div>
-      </div>
-    </section>
     <section class="slide identity-sequence-slide" aria-label="Rovals illustrative univers på fotografi og farveflade" hidden>
       <div class="identity-sequence-art identity-illustrations" style={`--motif-sheet: url("${asset('illustration-silhouettes.webp')}")`}>
         <div class="illustration-photo-panel">
-          <img class="sequence-photo" src={asset('workshop-room.webp')} alt="Et solbeskinnet rum med varme træmøbler, hør og olivengrønne tekstiler" width="1122" height="1402" />
+          <img class="sequence-photo" src={asset('course-room.webp')} alt="Illustrativt foto af et lyst, almindeligt undervisningslokale" width="1122" height="1402" />
           <div class="illustrative-motif illustration-hand" role="img" aria-label="En åben hånd"></div>
           <div class="illustrative-motif illustration-movement" role="img" aria-label="En krop i bevægelse"></div>
           <div class="illustrative-motif illustration-connection" role="img" aria-label="To organiske figurer i forbindelse"></div>
@@ -252,7 +214,7 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
     </section>
     <section class="slide identity-sequence-slide" aria-label="Rovals symbol i et lyst fotografisk univers" hidden>
       <div class="identity-sequence-art identity-light" style={`--symbol-mask: url("${symbol}")`}>
-        <img class="sequence-photo" src={asset('light.webp')} alt="En person i bevægelse i et solbeskinnet rum" width="1672" height="941" />
+        <img class="sequence-photo" src={asset('course-notes.webp')} alt="Illustrativt foto af en kursusdeltager, der tager noter under undervisning" width="1672" height="941" />
         <div class="light-symbol" role="img" aria-label="Rovals symbol i mørk oliven"></div>
       </div>
     </section>
@@ -290,7 +252,7 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
     </section>
     <nav class="slide-navigation" aria-label="Præsentationsnavigation">
       <button type="button" class="nav-button" aria-label="Forrige slide" disabled>←</button>
-      <span class="slide-count" aria-label="Slide 1 af 13">01 / 13</span>
+      <span class="slide-count" aria-label="Slide 1 af 14">01 / 14</span>
       <button type="button" class="nav-button" aria-label="Næste slide">→</button>
     </nav>
     <button class="replay nav-button" type="button" aria-label="Afspil åbningsanimation igen" title="Afspil igen">

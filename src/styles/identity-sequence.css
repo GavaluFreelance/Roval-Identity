@@ -57,8 +57,16 @@
   white-space: nowrap;
 }
 
-/* 05 — an atmospheric encounter with the original full lockup. */
+/* An authentic teaching context with the original full lockup. */
 .identity-human { background: var(--olive); color: var(--sand); }
+.identity-human::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(37 39 28 / .50) 0%, rgb(37 39 28 / .19) 37%, transparent 62%);
+  pointer-events: none;
+}
+.photo-lockup { z-index: 1; }
 .photo-lockup {
   position: absolute;
   width: 28%;
@@ -73,7 +81,7 @@
 .photo-lockup img { display: block; width: 100%; height: auto; }
 .photo-lockup .sequence-wordmark { font-size: 5.6cqw; }
 
-/* 06 — the wordmark has room to stand by itself. */
+/* The wordmark has room to stand by itself across four brand colours. */
 .identity-signature {
   background: var(--olive);
   color: var(--sand);
@@ -81,6 +89,9 @@
   place-items: center;
 }
 .identity-signature .sequence-wordmark { font-size: 11cqw; }
+.signature-sand { background: var(--sand); color: var(--print-ink); }
+.signature-clay { background: var(--clay); color: var(--olive); }
+.signature-sage { background: var(--sage); color: var(--chalk); }
 
 /* Compact, left-aligned secondary wordmark for material applications. */
 .stacked-wordmark {
@@ -129,24 +140,7 @@
   transform: rotate(8deg);
 }
 
-/* 08 — a flat, bold companion to the atmospheric sticker photograph. */
-.identity-sticker-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-}
-.sticker-field { display: grid; place-items: center; min-width: 0; min-height: 0; }
-.sticker-field-clay { background: var(--clay); }
-.sticker-field-sand { background: var(--sand); }
-.sticker-field-ochre { background: var(--deep-ochre); }
-.sticker-field-sage { background: var(--sage); }
-.grid-sticker { width: 63%; max-height: 64%; aspect-ratio: 2092 / 752; filter: var(--outline-filter); }
-.grid-sticker img { display: block; width: 100%; height: auto; }
-@media (max-aspect-ratio: 1/1) {
-  .grid-sticker { width: 77%; }
-}
-
-/* 09 — flat-lay print mockup. The exact logo and editable text are composited
+/* Flat-lay print mockup. The exact logo and editable text are composited
    onto the unprinted photograph, with angles matched to the physical paper. */
 .identity-material { background: var(--sage); }
 .material-workbook {
@@ -203,7 +197,24 @@
   aspect-ratio: 2092 / 752;
 }
 
-.identity-sequence-slide.is-entering .identity-sequence-art { animation: fade-in .45s ease both; }
+/* Full-bleed colour fields and photos are always opaque. Only the artwork
+   settles gently into place; there is no transition through the chalk base. */
+@keyframes visual-content-rise {
+  from { translate: 0 7px; opacity: .88; }
+  to { translate: 0 0; opacity: 1; }
+}
+@keyframes visual-photo-settle {
+  from { scale: 1.014; }
+  to { scale: 1; }
+}
+.identity-sequence-slide.is-entering :is(
+  .photo-lockup, .identity-signature > .sequence-wordmark, .brand-sticker,
+  .light-symbol, .illustrative-motif, .illustration-signature .stacked-wordmark,
+  .colorway-lockup, .colorway > .sequence-wordmark, .colorway-symbol
+) { animation: visual-content-rise .72s cubic-bezier(.22,.61,.36,1) both; }
+.identity-sequence-slide.is-entering :is(
+  .identity-human, .identity-stickers, .identity-light, .illustration-photo-panel
+) > .sequence-photo { animation: visual-photo-settle .85s cubic-bezier(.22,.61,.36,1) both; }
 /* Keep printed objects complete on unusually narrow or ultra-wide screens.
    A softly extended photograph, rather than a white frame, fills the rest. */
 @media (max-aspect-ratio: 5/4), (min-aspect-ratio: 21/10) {
@@ -220,6 +231,7 @@
 }
 @media (max-aspect-ratio: 1/1) {
   .identity-human .sequence-photo { object-position: 70% center; }
+  .identity-human::after { background: linear-gradient(180deg, rgb(37 39 28 / .54), rgb(37 39 28 / .18) 49%, transparent 75%); }
   .photo-lockup { left: 9%; width: 65%; top: 24%; gap: 2cqw; }
   .photo-lockup .sequence-wordmark { font-size: 13cqw; }
   .identity-signature .sequence-wordmark { font-size: 17cqw; }
@@ -297,10 +309,9 @@
   .colorway-lockup .sequence-wordmark { font-size: 6.4cqw; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .identity-sequence-slide.is-entering .identity-sequence-art { animation: none; }
+  .identity-sequence-slide.is-entering * { animation: none !important; }
 }
-/* Illustrations — the transparent sprite is used only for its alpha, making all
-   the hand-cut silhouettes exactly the same solid brand ink on any backdrop. */
+/* Illustrations — four original hand-cut outlines in four solid brand inks. */
 .identity-illustrations {
   display: grid;
   grid-template-columns: minmax(0, 57fr) minmax(0, 43fr);
@@ -312,7 +323,15 @@
   overflow: hidden;
   isolation: isolate;
 }
-.illustration-photo-panel .sequence-photo { object-position: 50% 52%; filter: brightness(.83); }
+.illustration-photo-panel .sequence-photo { object-position: 50% 52%; filter: saturate(.72); }
+.illustration-photo-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(248 245 238 / .28);
+  pointer-events: none;
+}
+.illustrative-motif { z-index: 1; }
 .illustrative-motif {
   position: absolute;
   background: var(--sand);
@@ -326,10 +345,10 @@
 .illustration-movement { aspect-ratio: 530 / 484; --motif-size: 289.8113% 211.5702%; --motif-position: 78.5288% 2.0370%; }
 .illustration-connection { aspect-ratio: 541 / 465; --motif-size: 283.9187% 220.2151%; --motif-position: 18.0905% 95.3488%; }
 .illustration-spiral { aspect-ratio: 498 / 491; --motif-size: 308.4337% 208.5540%; --motif-position: 79.0944% 98.4991%; }
-.illustration-hand { width: min(38%, 35svh); left: 25%; top: 26%; transform: translate(-50%, -50%) rotate(-20deg); }
-.illustration-movement { width: min(43%, 38svh); left: 73%; top: 28%; transform: translate(-50%, -50%) rotate(9deg); }
-.illustration-connection { width: min(43%, 39svh); left: 28%; top: 74%; transform: translate(-50%, -50%) rotate(-8deg); }
-.illustration-spiral { width: min(34%, 33svh); left: 74%; top: 71%; transform: translate(-50%, -50%) rotate(14deg); }
+.illustration-hand { background: var(--olive); width: min(38%, 35svh); left: 25%; top: 26%; transform: translate(-50%, -50%) rotate(-20deg); }
+.illustration-movement { background: var(--clay); width: min(43%, 38svh); left: 73%; top: 28%; transform: translate(-50%, -50%) rotate(9deg); }
+.illustration-connection { background: var(--sage); width: min(43%, 39svh); left: 28%; top: 74%; transform: translate(-50%, -50%) rotate(-8deg); }
+.illustration-spiral { background: var(--deep-ochre); width: min(34%, 33svh); left: 74%; top: 71%; transform: translate(-50%, -50%) rotate(14deg); }
 
 .illustration-signature {
   display: grid;
