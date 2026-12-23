@@ -575,16 +575,18 @@
   white-space: nowrap;
 }
 .typeface-display .typeface-specimen {
-  font: 400 min(19cqw, 59cqh)/.93 'Cormorant Garamond', Georgia, serif;
+  font: 400 min(24cqw, 59cqh)/.93 'Cormorant Garamond', Georgia, serif;
   letter-spacing: -.025em;
 }
 .typeface-accent .typeface-specimen {
-  font: italic 400 min(12cqw, 52cqh)/1 Georgia, 'Times New Roman', serif;
+  font: italic 400 min(17cqw, 52cqh)/1 Georgia, 'Times New Roman', serif;
   letter-spacing: -.035em;
 }
 .typeface-body .typeface-specimen {
-  font: 300 min(3.4cqw, 16cqh)/1.45 Manrope, system-ui, sans-serif;
+  font: 300 min(4.1cqw, 16cqh)/1.45 Manrope, system-ui, sans-serif;
   letter-spacing: .005em;
+  top: 48%;
+  transform: translateY(-65%);
 }
 .typeface-body .typeface-specimen span { display: block; }
 .presentation.is-typography-slide .replay { color: var(--olive); opacity: .8; }
@@ -608,7 +610,7 @@
 }
 @media (max-height: 520px) and (orientation: landscape) {
   .typeface-band .typeface-name { top: 6px; font-size: 10px; }
-  .typeface-body .typeface-specimen { font-size: min(2.6cqw, 14cqh); transform: translateY(-34%); }
+  .typeface-body .typeface-specimen { font-size: min(2.6cqw, 14cqh); }
 }
 @media (prefers-reduced-motion: reduce) {
   .typography-slide.is-entering .identity-typography,
