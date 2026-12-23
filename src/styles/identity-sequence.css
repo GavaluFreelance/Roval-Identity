@@ -838,7 +838,7 @@
 .symbol-story-copy {
   grid-row: 2;
   min-width: 0;
-  width: min(100%, 66ch);
+  width: min(100%, 1000px);
   text-align: center;
 }
 .symbol-story-copy h2 {
@@ -852,7 +852,7 @@
 }
 .symbol-story-copy p {
   margin: 0;
-  font: 400 clamp(14px, 1.12cqw, 21px)/1.55 Manrope, system-ui, sans-serif;
+  font: 400 var(--chapter-body)/1.55 Manrope, system-ui, sans-serif;
   letter-spacing: .01em;
   text-wrap: pretty;
 }
@@ -872,46 +872,45 @@
 .story-wave-final { opacity: 1; }
 .symbol-story-slide.is-entering .symbol-story-mark {
   transform-origin: center;
-  animation: story-mark-rotation 1.8s cubic-bezier(.22,.61,.36,1) both;
+  animation: story-mark-rotation 2.6s cubic-bezier(.22,.61,.36,1) both;
 }
 @keyframes story-mark-rotation {
-  from { transform: rotate(-30deg); }
+  from { transform: rotate(30deg); }
   to { transform: rotate(0deg); }
 }
 @media (prefers-reduced-motion: reduce) {
   .symbol-story-slide.is-entering .symbol-story-mark { animation: none !important; }
 }
 .symbol-story-slide.is-entering .story-wave-top {
-  animation: story-wave-from-left 1.8s cubic-bezier(.22,.61,.36,1) both;
+  animation: story-wave-from-left 2.6s cubic-bezier(.22,.61,.36,1) both;
 }
 .symbol-story-slide.is-entering .story-wave-lower {
-  animation: story-wave-from-right 1.8s cubic-bezier(.22,.61,.36,1) both;
+  animation: story-wave-from-right 2.6s cubic-bezier(.22,.61,.36,1) both;
 }
 @keyframes story-wave-from-left {
-  0% { visibility: visible; opacity: .84; transform: translate(7%, -12%); }
+  0% { visibility: visible; opacity: .84; transform: translate(4%, -7%); }
   99.9% { visibility: visible; opacity: 1; transform: translate(0, 0); }
   100% { visibility: hidden; opacity: 0; transform: translate(0, 0); }
 }
 @keyframes story-wave-from-right {
-  0% { visibility: visible; opacity: .84; transform: translate(-7%, 12%); }
+  0% { visibility: visible; opacity: .84; transform: translate(-4%, 7%); }
   99.9% { visibility: visible; opacity: 1; transform: translate(0, 0); }
   100% { visibility: hidden; opacity: 0; transform: translate(0, 0); }
 }
 .symbol-story-slide.is-entering .story-wave-final {
-  animation: story-final 1.8s linear both;
+  animation: story-final 2.6s linear both;
 }
 @keyframes story-final {
   0%, 99.9% { opacity: 0; }
   100% { opacity: 1; }
 }
-.symbol-story-slide.is-entering .symbol-story-copy p { animation: palette-label-in .75s cubic-bezier(.22,.61,.36,1) 1.5s both; }
+.symbol-story-slide.is-entering .symbol-story-copy p { animation: palette-label-in .75s cubic-bezier(.22,.61,.36,1) 2.2s both; }
 .presentation.is-symbol-story-slide .replay { color: var(--olive); opacity: .8; }
 @media (max-aspect-ratio: 1/1) {
   .identity-symbol-story {
     padding: 8svh 8cqw 12svh;
     gap: 3svh;
   }
-  .symbol-story-copy p { font-size: clamp(13px, 3.5cqw, 19px); }
   .symbol-story-mark { width: min(94%, 85svh); }
 }
 @media (prefers-reduced-motion: reduce) {
