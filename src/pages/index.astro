@@ -147,6 +147,24 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
         </div>
       </div>
     </section>
+    <section class="slide identity-sequence-slide palette-slide" aria-label="Rovals farvepalet" hidden>
+      <div class="identity-sequence-art identity-palette">
+        <div class="palette-column palette-neutrals">
+          <div class="palette-block palette-chalk"><span class="palette-name">Kalk</span><span class="palette-code">#F8F5EE</span></div>
+          <div class="palette-block palette-sand"><span class="palette-name">Sand</span><span class="palette-code">#E5D9C9</span></div>
+          <div class="palette-block palette-olive"><span class="palette-name">Mørk oliven</span><span class="palette-code">#3D402D</span></div>
+        </div>
+        <div class="palette-column palette-core">
+          <div class="palette-block palette-sage"><span class="palette-name">Salvie</span><span class="palette-code">#858972</span></div>
+          <div class="palette-block palette-clay"><span class="palette-name">Ler</span><span class="palette-code">#CB9075</span></div>
+        </div>
+        <div class="palette-column palette-accents">
+          <div class="palette-block palette-muted"><span class="palette-name">Lys oliven</span><span class="palette-code">#B4B29B</span></div>
+          <div class="palette-block palette-ochre-light"><span class="palette-name">Lys okker</span><span class="palette-code">#D6B77D</span></div>
+          <div class="palette-block palette-ochre-deep"><span class="palette-name">Mørk okker</span><span class="palette-code">#C5A365</span></div>
+        </div>
+      </div>
+    </section>
     <section class="slide identity-sequence-slide" aria-label="Rovals navnetræk på mørk oliven" hidden>
       <div class="identity-sequence-art identity-signature">
         <div class="sequence-wordmark">ROVAL</div>
@@ -254,7 +272,7 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
     </section>
     <nav class="slide-navigation" aria-label="Præsentationsnavigation">
       <button type="button" class="nav-button" aria-label="Forrige slide" disabled>←</button>
-      <span class="slide-count" aria-label="Slide 1 af 14">01 / 14</span>
+      <span class="slide-count" aria-label="Slide 1 af 15">01 / 15</span>
       <button type="button" class="nav-button" aria-label="Næste slide">→</button>
     </nav>
     <button class="replay nav-button" type="button" aria-label="Afspil åbningsanimation igen" title="Afspil igen">
@@ -301,7 +319,12 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
       next.disabled = index === slides.length - 1;
       count.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
       count.setAttribute('aria-label', 'Slide ' + (index + 1) + ' af ' + slides.length);
-      if (replay) replay.hidden = index !== 0;
+      const isPalette = slides[index].classList.contains('palette-slide');
+      presentation.classList.toggle('is-palette-slide', isPalette);
+      if (replay) {
+        replay.hidden = index !== 0 && !isPalette;
+        replay.setAttribute('aria-label', isPalette ? 'Afspil farveanimation igen' : 'Afspil åbningsanimation igen');
+      }
       document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#F8F5EE');
       if (updateUrl) history.replaceState(null, '', index === 0 ? location.pathname + location.search : '#slide-' + (index + 1));
       if (updateUrl) window.scrollTo({ top: 0, behavior: 'instant' });
@@ -333,7 +356,17 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
       cover?.classList.add('is-preparing');
       playReveal().finally(() => cover?.classList.remove('is-preparing'));
     }
-    replay?.addEventListener('click', playReveal);
+    replay?.addEventListener('click', () => {
+      if (slides[current].classList.contains('palette-slide')) {
+        if (reduceMotion.matches) return;
+        const slide = slides[current];
+        slide.classList.remove('is-entering');
+        void slide.offsetWidth;
+        slide.classList.add('is-entering');
+      } else {
+        void playReveal();
+      }
+    });
   </script>
 </body>
 </html>
