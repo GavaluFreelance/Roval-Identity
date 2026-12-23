@@ -226,9 +226,9 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
         </div>
       </div>
     </section>
-    <section class="slide identity-sequence-slide" aria-label="Tre tofarvede klistermærker på hør" hidden>
+    <section class="slide identity-sequence-slide" aria-label="Tre tofarvede klistermærker i et nordisk interiør" hidden>
       <div class="identity-sequence-art identity-stickers">
-        <img class="sequence-photo" src={asset('texture.webp')} alt="Bølgende hørstof i olivengrønne og varme sandtoner" width="1672" height="941" />
+        <img class="sequence-photo" src={asset('sticker-nordic.webp')} alt="Nordisk interiørdetalje med afdæmpet olivengrønt uldstof og egetræ" width="1672" height="941" />
         <div class="brand-sticker sticker-original" style="--outline-filter: url(#sticker-variant-5)" aria-label="Ler og okker med sandfarvet kontur" role="img">
           <img src={symbol} alt="" width="2092" height="752" />
         </div>
@@ -240,9 +240,10 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
         </div>
       </div>
     </section>
-    <section class="slide identity-sequence-slide" aria-label="Rovals illustrationer og navnetræk på rolige farveflader" hidden>
+    <section class="slide identity-sequence-slide" aria-label="Rovals illustrationer på et oliventonet fotografi med navnetræk" hidden>
       <div class="identity-sequence-art identity-illustrations" style={`--motif-sheet: url("${asset('illustration-silhouettes.webp')}")`}>
-        <div class="illustration-photo-panel illustration-solid-panel">
+        <div class="illustration-photo-panel illustration-dark-panel">
+          <img class="sequence-photo" src={asset('nordic-room.webp')} alt="Nordisk interiør med træmøbler, planter og naturligt dagslys" width="660" height="880" />
           <div class="illustrative-motif illustration-hand" role="img" aria-label="En åben hånd"></div>
           <div class="illustrative-motif illustration-movement" role="img" aria-label="En krop i bevægelse"></div>
           <div class="illustrative-motif illustration-connection" role="img" aria-label="To organiske figurer i forbindelse"></div>
@@ -313,24 +314,19 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
         </div>
       </div>
     </section>
-    <section class="slide identity-sequence-slide" aria-label="Mockup af Rovals eksisterende hjemmesideprototype på desktop og mobil" hidden>
+    <section class="slide identity-sequence-slide" aria-label="Forsidens hero på desktop og mobil – en forsmag på Rovals hjemmeside" hidden>
       <div class="identity-sequence-art identity-website">
-        <div class="website-desktop" aria-label="Hjemmesidens ydelsesside, desktop">
+        <div class="website-desktop" aria-label="Hjemmesidens forside, desktop">
           <div class="website-screen">
             <div class="website-header">
               <div class="sequence-wordmark">ROVAL</div>
               <div class="website-menu"><span>Ydelser</span><span>Kalender</span><span>Om Roval</span><span>Kontakt</span></div>
             </div>
-            <div class="website-reflection">
-              <p>Ydelser</p>
-              <h2>Kropsbevidsthed<br /><em>i mødet med os selv og andre</em></h2>
-              <div class="website-reflection-copy"><p>Roval formidler viden og erfaring om kroppens betydning for vores personlige udvikling, trivsel og relationer.</p><p>Med afsæt i mange års erfaring med kropsbehandling og undervisning tilbyder Roval nye perspektiver og praktiske redskaber.</p></div>
-            </div>
-            <div class="website-mosaic">
-              <div class="website-service website-service-1"><span>Virksomheder</span><span class="website-plus" aria-hidden="true">+</span></div>
-              <div class="website-service website-service-2"><span>Unge og uddannelsesinstitutioner</span><span class="website-plus" aria-hidden="true">+</span></div>
-              <div class="website-service website-service-3"><span>Mennesker i livsovergange</span><span class="website-plus" aria-hidden="true">+</span></div>
-              <div class="website-service website-service-4"><span>Fagprofessionelle</span><span class="website-plus" aria-hidden="true">+</span></div>
+            <div class="website-desktop-hero">
+              <img src={symbol} alt="Rovals symbol" />
+              <div class="sequence-wordmark">ROVAL</div>
+              <p>Foredrag og workshops om kropsbevidsthed, nærvær og menneskelig forbindelse.</p>
+              <span class="website-down" aria-hidden="true">↓</span>
             </div>
           </div>
         </div>
@@ -343,7 +339,6 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
               <p>Foredrag og workshops om kropsbevidsthed, nærvær og menneskelig forbindelse.</p>
               <span class="website-down" aria-hidden="true">↓</span>
             </div>
-            <div class="website-mobile-band"><h2>Kropsbevidsthed<br /><em>i mødet med os selv og andre</em></h2></div>
           </div>
         </div>
       </div>
