@@ -615,3 +615,198 @@
   .typography-slide.is-entering .identity-typography,
   .typography-slide.is-entering .typeface-name { animation: none !important; }
 }
+
+
+/* Clear, untextured background gives each illustration its own readable silhouette. */
+.illustration-solid-panel { background: var(--chalk); }
+.illustration-solid-panel::after { display: none; }
+
+/* Instagram feed concept: original Roval posts, not a live Instagram profile or UI. */
+.identity-social {
+  background: var(--sand);
+  display: grid;
+  grid-template-columns: minmax(0, 64fr) minmax(0, 36fr);
+  align-items: center;
+  padding: clamp(20px, 5cqw, 88px);
+  gap: 2.5cqw;
+}
+.social-post-pair {
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(12px, 1.55cqw, 28px);
+}
+.social-feature {
+  flex: 1 1 0;
+  max-width: min(29cqw, 37svh);
+  aspect-ratio: 4 / 5;
+  position: relative;
+  container-type: inline-size;
+  overflow: hidden;
+  color: var(--olive);
+  background: var(--chalk);
+  box-shadow: 0 1.2cqw 2.8cqw rgb(61 64 45 / .13);
+}
+.social-feature h2, .social-feature p { margin: 0; }
+.social-feature-workshop { transform: translateY(-2.2svh); }
+.social-feature-workshop .social-kicker {
+  position: absolute;
+  left: 9%; top: 8%;
+  font: 400 3.8cqw/1.3 Manrope, system-ui, sans-serif;
+  letter-spacing: .13em; text-transform: uppercase;
+}
+.social-feature-workshop h2 {
+  position: absolute; left: 9%; top: 18%;
+  font: 400 12.5cqw/.98 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -.025em;
+}
+.social-feature-workshop h2 em { font-family: Georgia, serif; font-size: .88em; color: var(--clay); }
+.social-feature .sequence-wordmark { position: absolute; left: 9%; bottom: 8%; font-size: 7.6cqw; }
+.social-glyph {
+  position: absolute;
+  -webkit-mask: var(--motif-sheet) var(--motif-position) / var(--motif-size) no-repeat;
+  mask: var(--motif-sheet) var(--motif-position) / var(--motif-size) no-repeat;
+  mask-mode: alpha;
+}
+.social-feature-workshop .social-glyph {
+  background: var(--sage);
+  width: 43%; top: 61%; left: 64%;
+  transform: translate(-50%, -50%) rotate(-14deg);
+}
+.social-feature-events { transform: translateY(2.2svh); background: var(--clay); }
+.social-feature-photo { width: 100%; height: 54%; object-fit: cover; display: block; object-position: 70% center; }
+.social-event-copy { position: absolute; inset: 54% 0 0; padding: 7% 9%; }
+.social-event-copy h2 { font: 400 10.1cqw/1.06 'Cormorant Garamond', Georgia, serif; letter-spacing: -.02em; }
+.social-event-copy h2 em { font-family: Georgia, serif; font-size: .88em; }
+.social-event-copy .sequence-wordmark { font-size: 6.6cqw; bottom: 10%; }
+.social-phone {
+  justify-self: center;
+  width: min(26cqw, 36svh);
+  aspect-ratio: 0.53;
+  padding: clamp(6px, .75cqw, 12px);
+  border-radius: clamp(19px, 2.5cqw, 40px);
+  background: #3d402d;
+  box-shadow: 0 1.5cqw 3.5cqw rgb(61 64 45 / .22);
+  container-type: inline-size;
+}
+.social-phone-inner {
+  min-height: 100%; background: var(--chalk);
+  display: flex; flex-direction: column;
+  border-radius: clamp(14px, 1.8cqw, 28px);
+  overflow: hidden;
+  position: relative;
+  padding-top: 11%;
+}
+.social-profile {
+  display: flex; align-items: center; gap: 5%;
+  padding: 0 8%;
+}
+.social-avatar {
+  flex: 0 0 23%;
+  aspect-ratio: 1;
+  display: grid; place-items: center;
+  border-radius: 50%; background: var(--sand);
+}
+.social-avatar img { width: 77%; height: auto; }
+.social-profile .sequence-wordmark { font-size: 8cqw; }
+.social-profile p { margin: 2% 0 0; font: 400 3.3cqw/1.3 Manrope, system-ui, sans-serif; letter-spacing: 0; }
+.social-bio { padding: 6% 8% 7%; font: 400 3.55cqw/1.45 Manrope, system-ui, sans-serif; letter-spacing: 0; color: var(--olive); }
+.social-feed-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5px;
+  padding: 0 1.5px;
+}
+.social-tile { position: relative; aspect-ratio: 3 / 4; display:grid; place-items:center; overflow:hidden; color: var(--olive); container-type:inline-size; }
+.tile-chalk { background: var(--chalk); }
+.tile-sand { background: var(--sand); }
+.tile-clay { background: var(--clay); }
+.tile-ochre { background: var(--deep-ochre); }
+.tile-sage { background: var(--sage); }
+.tile-olive { background: var(--olive); color: var(--chalk); }
+.social-tile.tile-photo img { width:100%; height:100%; object-fit:cover; }
+.tile-logo { width: 77%; height: auto; }
+.social-tile .sequence-wordmark { font-size: 13cqw; letter-spacing: .11em; }
+.tile-title { text-align: center; font: 400 13cqw/1.0 'Cormorant Garamond', Georgia, serif; letter-spacing: -.018em; }
+.tile-title em { font-family: Georgia, serif; font-size: .85em; }
+.social-tile .social-glyph { width:73%; top:50%; left:50%; transform:translate(-50%, -50%); background:var(--olive); }
+.social-tile .illustration-connection { background:var(--sage); }
+.social-phone-caption { margin: auto; padding: 6% 4%; text-align:center; font:400 3cqw/1.3 Manrope, system-ui, sans-serif; letter-spacing:.08em; color:var(--olive); }
+
+/* Website mockup based on the existing Roval design prototype:
+   desktop services section and mobile home hero, both typographic and editable. */
+.identity-website {
+  background: var(--muted-olive);
+  display: grid;
+  grid-template-columns: minmax(0, 76fr) minmax(0, 24fr);
+  align-items: center;
+  gap: clamp(13px, 2.5cqw, 40px);
+  padding: clamp(20px, 5.5cqw, 84px);
+}
+.website-desktop {
+  width: 100%; aspect-ratio: 1.52;
+  max-height: 76svh;
+  background: var(--olive);
+  border-radius: clamp(8px, 1.3cqw, 22px);
+  padding: clamp(5px, .8cqw, 14px);
+  box-shadow: 0 1.4cqw 3.5cqw rgb(31 34 22 / .24);
+}
+.website-screen {
+  height: 100%; background: var(--chalk); overflow: hidden;
+  border-radius: clamp(3px, .65cqw, 12px);
+  display: grid;
+  grid-template-rows: 12% 45% minmax(0, 1fr);
+  container-type: inline-size;
+}
+.website-header { display: flex; justify-content: space-between; align-items:center; padding: 0 4.5%; }
+.website-header .sequence-wordmark { font-size: 3.3cqw; }
+.website-menu { display:flex; gap: 2.4cqw; font:400 1.38cqw/1 Manrope,system-ui,sans-serif; text-transform:uppercase; letter-spacing:.09em; white-space:nowrap; }
+.website-reflection { background: var(--olive); color: var(--sand); display:flex; flex-direction:column; justify-content:center; padding: 2.2% 8%; }
+.website-reflection > p { font:400 1.35cqw/1.2 Manrope,system-ui,sans-serif; letter-spacing:.15em; text-transform:uppercase; margin:0 0 1.5%; }
+.website-reflection h2 { font:400 5.45cqw/1.02 Georgia,'Times New Roman',serif; letter-spacing:-.04em; margin:0 0 2.7%; }
+.website-reflection h2 em { color:#C98363; }
+.website-reflection-copy { display:grid;grid-template-columns:1fr 1fr;gap:4%; }
+.website-reflection-copy p { margin:0; font:300 1.5cqw/1.48 Manrope,system-ui,sans-serif; letter-spacing:0; }
+.website-mosaic { min-height:0; display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr; }
+.website-service { min-width:0; position:relative; padding: 4.3% 6%; color:var(--olive); font:italic 400 3.1cqw/1.05 Georgia,'Times New Roman',serif; letter-spacing:-.03em; overflow:hidden; }
+.website-service > span:first-child { display:block; max-width:88%; }
+.website-service-1 { background:var(--sand); }
+.website-service-2 { background:var(--sage); color:#202318; }
+.website-service-3 { background:var(--clay); }
+.website-service-4 { background:var(--muted-olive); }
+.website-plus { position:absolute; right:6%; bottom:10%; width:3.3cqw; aspect-ratio:1; border:1px solid currentColor; border-radius:50%; display:grid;place-items:center; font:300 2.2cqw/1 Manrope,system-ui,sans-serif; }
+.website-mobile {
+  width: min(100%, 30svh);
+  aspect-ratio: .51;
+  padding: clamp(6px, .65cqw, 11px);
+  border-radius: clamp(18px, 2.25cqw, 34px);
+  background: var(--olive);
+  box-shadow: 0 1.4cqw 3.5cqw rgb(31 34 22 / .24);
+  justify-self:center;
+  container-type:inline-size;
+}
+.website-mobile-screen { height:100%; border-radius:clamp(12px, 1.6cqw, 25px); overflow:hidden; background:var(--chalk); display:grid; grid-template-rows: 12% 68% 20%; }
+.website-mobile-header { display:flex; align-items:center; justify-content:space-between; padding:0 6%; }
+.website-mobile-header .sequence-wordmark { font-size:6.7cqw; }
+.website-mobile-menu { font:400 3.1cqw/1.2 Manrope,system-ui,sans-serif; text-transform:uppercase; letter-spacing:.035em; }
+.website-mobile-hero { display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 9%; gap:4.2cqw; }
+.website-mobile-hero img { width:77%; height:auto; }
+.website-mobile-hero .sequence-wordmark { font-size:15cqw; line-height:1; }
+.website-mobile-hero p { margin:0; font:300 4.15cqw/1.65 Manrope,system-ui,sans-serif; letter-spacing:.01em; }
+.website-down { margin-top:1%;width:11cqw;aspect-ratio:1;border:1px solid var(--sage);border-radius:50%;display:grid;place-items:center;font-size:5.5cqw; }
+.website-mobile-band { background:var(--olive);color:var(--sand);padding:9% 9%; }
+.website-mobile-band h2 { margin:0;font:400 6.8cqw/1.1 Georgia,serif;letter-spacing:-.02em; }
+.website-mobile-band h2 em { color:var(--clay); }
+.identity-sequence-slide.is-entering :is(.social-post-pair, .social-phone,.website-desktop,.website-mobile) { animation: visual-content-rise .72s cubic-bezier(.22,.61,.36,1) both; }
+@media (max-aspect-ratio: 1/1) {
+  .identity-social { grid-template-columns: 1fr; grid-template-rows: minmax(0, 42fr) minmax(0, 58fr); gap: 2svh; padding: 4cqw 5cqw 7svh; }
+  .social-feature { max-width:min(40cqw, 25svh); }
+  .social-feature-workshop,.social-feature-events { transform:none; }
+  .social-phone { width:min(48cqw, 24svh); }
+  .identity-website { grid-template-columns:1fr; grid-template-rows:minmax(0, 52fr) minmax(0, 48fr); gap:2svh; padding:5cqw 6cqw 7svh; }
+  .website-desktop { width:min(100%, 67svh); justify-self:center; max-height:100%; }
+  .website-mobile { width:min(32cqw, 19svh); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .identity-sequence-slide.is-entering :is(.social-post-pair, .social-phone,.website-desktop,.website-mobile) { animation:none !important; }
+}

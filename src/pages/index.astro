@@ -207,6 +207,25 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
         <div class="sequence-wordmark">ROVAL</div>
       </div>
     </section>
+    <section class="slide identity-sequence-slide" aria-label="Fire forskellige logoudtryk i Rovals farver" hidden>
+      <div class="identity-sequence-art identity-colorways" style={`--symbol-mask: url("${symbol}")`}>
+        <div class="colorway colorway-sand">
+          <div class="colorway-lockup">
+            <img src={symbol} alt="" width="2092" height="752" />
+            <div class="sequence-wordmark">ROVAL</div>
+          </div>
+        </div>
+        <div class="colorway colorway-clay">
+          <div class="sequence-wordmark">ROVAL</div>
+        </div>
+        <div class="colorway colorway-olive">
+          <div class="colorway-symbol" role="img" aria-label="Sandfarvet symbol"></div>
+        </div>
+        <div class="colorway colorway-ochre">
+          <div class="sequence-wordmark">ROVAL</div>
+        </div>
+      </div>
+    </section>
     <section class="slide identity-sequence-slide" aria-label="Tre tofarvede klistermærker på hør" hidden>
       <div class="identity-sequence-art identity-stickers">
         <img class="sequence-photo" src={asset('texture.webp')} alt="Bølgende hørstof i olivengrønne og varme sandtoner" width="1672" height="941" />
@@ -221,10 +240,9 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
         </div>
       </div>
     </section>
-    <section class="slide identity-sequence-slide" aria-label="Rovals illustrative univers på fotografi og farveflade" hidden>
+    <section class="slide identity-sequence-slide" aria-label="Rovals illustrationer og navnetræk på rolige farveflader" hidden>
       <div class="identity-sequence-art identity-illustrations" style={`--motif-sheet: url("${asset('illustration-silhouettes.webp')}")`}>
-        <div class="illustration-photo-panel">
-          <img class="sequence-photo" src={asset('nordic-room.webp')} alt="Lyst nordisk interiør med trægulv, grønne planter og naturligt dagslys" width="660" height="880" />
+        <div class="illustration-photo-panel illustration-solid-panel">
           <div class="illustrative-motif illustration-hand" role="img" aria-label="En åben hånd"></div>
           <div class="illustrative-motif illustration-movement" role="img" aria-label="En krop i bevægelse"></div>
           <div class="illustrative-motif illustration-connection" role="img" aria-label="To organiske figurer i forbindelse"></div>
@@ -254,47 +272,91 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
         <div class="material-symbol" role="img" aria-label="Rovals symbol"></div>
       </div>
     </section>
+
+    <section class="slide identity-sequence-slide" aria-label="Rovals visuelle identitet i et Instagram-feed" hidden>
+      <div class="identity-sequence-art identity-social" style={`--motif-sheet: url("${asset('illustration-silhouettes.webp')}"); --symbol-mask: url("${symbol}")`}>
+        <div class="social-post-pair">
+          <article class="social-feature social-feature-workshop" aria-label="Eksempel på workshopopslag">
+            <p class="social-kicker">Workshop</p>
+            <h2>Kroppens<br /><em>signaler</em></h2>
+            <div class="social-glyph illustration-hand" aria-hidden="true"></div>
+            <div class="sequence-wordmark">ROVAL</div>
+          </article>
+          <article class="social-feature social-feature-events" aria-label="Eksempel på opslag om foredrag">
+            <img class="social-feature-photo" src={asset('nordic-wide.webp')} alt="Lyst nordisk rum, træmøbler og planter" />
+            <div class="social-event-copy">
+              <h2>Foredrag og<br /><em>workshops</em></h2>
+              <div class="sequence-wordmark">ROVAL</div>
+            </div>
+          </article>
+        </div>
+        <div class="social-phone" aria-label="Instagram-inspireret feedskitse">
+          <div class="social-phone-inner">
+            <div class="social-profile">
+              <div class="social-avatar"><img src={symbol} alt="" /></div>
+              <div><div class="sequence-wordmark">ROVAL</div><p>Foredrag og workshops</p></div>
+            </div>
+            <div class="social-bio">Kropsbevidsthed, nærvær og menneskelig forbindelse</div>
+            <div class="social-feed-grid">
+              <div class="social-tile tile-chalk"><img class="tile-logo" src={symbol} alt="Rovals symbol" /></div>
+              <div class="social-tile tile-photo"><img src={asset('nordic-detail.webp')} alt="Nordisk interiørdetalje" /></div>
+              <div class="social-tile tile-clay"><span class="tile-title">Kroppens<br /><em>signaler</em></span></div>
+              <div class="social-tile tile-ochre"><div class="social-glyph illustration-hand"></div></div>
+              <div class="social-tile tile-olive"><span class="sequence-wordmark">ROVAL</span></div>
+              <div class="social-tile tile-photo"><img src={asset('paper-nordic.webp')} alt="Workshopmateriale på egetræsbord" /></div>
+              <div class="social-tile tile-sand"><div class="social-glyph illustration-connection"></div></div>
+              <div class="social-tile tile-photo"><img src={asset('nordic-room.webp')} alt="Et lyst rum med planter" /></div>
+              <div class="social-tile tile-sage"><span class="tile-title">Foredrag<br /><em>og workshops</em></span></div>
+            </div>
+            <div class="social-phone-caption">Instagram-feed · skitse</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide identity-sequence-slide" aria-label="Mockup af Rovals eksisterende hjemmesideprototype på desktop og mobil" hidden>
+      <div class="identity-sequence-art identity-website">
+        <div class="website-desktop" aria-label="Hjemmesidens ydelsesside, desktop">
+          <div class="website-screen">
+            <div class="website-header">
+              <div class="sequence-wordmark">ROVAL</div>
+              <div class="website-menu"><span>Ydelser</span><span>Kalender</span><span>Om Roval</span><span>Kontakt</span></div>
+            </div>
+            <div class="website-reflection">
+              <p>Ydelser</p>
+              <h2>Kropsbevidsthed<br /><em>i mødet med os selv og andre</em></h2>
+              <div class="website-reflection-copy"><p>Roval formidler viden og erfaring om kroppens betydning for vores personlige udvikling, trivsel og relationer.</p><p>Med afsæt i mange års erfaring med kropsbehandling og undervisning tilbyder Roval nye perspektiver og praktiske redskaber.</p></div>
+            </div>
+            <div class="website-mosaic">
+              <div class="website-service website-service-1"><span>Virksomheder</span><span class="website-plus" aria-hidden="true">+</span></div>
+              <div class="website-service website-service-2"><span>Unge og uddannelsesinstitutioner</span><span class="website-plus" aria-hidden="true">+</span></div>
+              <div class="website-service website-service-3"><span>Mennesker i livsovergange</span><span class="website-plus" aria-hidden="true">+</span></div>
+              <div class="website-service website-service-4"><span>Fagprofessionelle</span><span class="website-plus" aria-hidden="true">+</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="website-mobile" aria-label="Hjemmesidens forside, mobil">
+          <div class="website-mobile-screen">
+            <div class="website-mobile-header"><span class="sequence-wordmark">ROVAL</span><div class="website-mobile-menu">Ydelser&nbsp; &nbsp; Kontakt</div></div>
+            <div class="website-mobile-hero">
+              <img src={symbol} alt="Rovals symbol" />
+              <div class="sequence-wordmark">ROVAL</div>
+              <p>Foredrag og workshops om kropsbevidsthed, nærvær og menneskelig forbindelse.</p>
+              <span class="website-down" aria-hidden="true">↓</span>
+            </div>
+            <div class="website-mobile-band"><h2>Kropsbevidsthed<br /><em>i mødet med os selv og andre</em></h2></div>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="slide identity-sequence-slide" aria-label="Rovals symbol i et lyst fotografisk univers" hidden>
       <div class="identity-sequence-art identity-light" style={`--symbol-mask: url("${symbol}")`}>
         <img class="sequence-photo" src={asset('nordic-detail.webp')} alt="Illustrativt foto af en rolig detalje fra et lyst nordisk interiør" width="1672" height="941" />
         <div class="light-symbol" role="img" aria-label="Rovals symbol i mørk oliven"></div>
       </div>
     </section>
-    <section class="slide identity-sequence-slide" aria-label="Fire forskellige logoudtryk i Rovals farver" hidden>
-      <div class="identity-sequence-art identity-colorways" style={`--symbol-mask: url("${symbol}")`}>
-        <div class="colorway colorway-sand">
-          <div class="colorway-lockup">
-            <img src={symbol} alt="" width="2092" height="752" />
-            <div class="sequence-wordmark">ROVAL</div>
-          </div>
-        </div>
-        <div class="colorway colorway-clay">
-          <div class="sequence-wordmark">ROVAL</div>
-        </div>
-        <div class="colorway colorway-olive">
-          <div class="colorway-symbol" role="img" aria-label="Sandfarvet symbol"></div>
-        </div>
-        <div class="colorway colorway-ochre">
-          <div class="sequence-wordmark">ROVAL</div>
-        </div>
-      </div>
-    </section>
-    <section class="slide identity-sequence-slide identity-poster-slide" aria-label="Rovals identitet på en foredragsplakat" style={`--sequence-backdrop: url("${asset('nordic-poster.webp')}")`} hidden>
-      <div class="identity-sequence-art identity-poster" style={`--symbol-mask: url("${symbol}")`}>
-        <img class="sequence-photo" src={asset('nordic-poster.webp')} alt="Illustrativt foto af en olivengrøn plakat på væggen i et lyst nordisk rum" width="1672" height="941" />
-        <div class="poster-design">
-          <div class="poster-symbol" role="img" aria-label="Rovals symbol"></div>
-          <div class="poster-copy">
-            <h2>Kropsbevidsthed<br /><em>i mødet med<br />os selv og andre</em></h2>
-            <p>Foredrag og workshops</p>
-          </div>
-          <div class="sequence-wordmark">ROVAL</div>
-        </div>
-      </div>
-    </section>
     <nav class="slide-navigation" aria-label="Præsentationsnavigation">
       <button type="button" class="nav-button" aria-label="Forrige slide" disabled>←</button>
-      <span class="slide-count" aria-label="Slide 1 af 16">01 / 16</span>
+      <span class="slide-count" aria-label="Slide 1 af 17">01 / 17</span>
       <button type="button" class="nav-button" aria-label="Næste slide">→</button>
     </nav>
     <button class="replay nav-button" type="button" aria-label="Afspil åbningsanimation igen" title="Afspil igen">
