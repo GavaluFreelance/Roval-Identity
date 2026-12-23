@@ -825,30 +825,41 @@
 /* The actual two parts of the mark approach one another, then the original
    unchanged symbol takes over. The slide is a brief pause after the purpose. */
 .identity-symbol-story {
-  background: var(--sand);
+  background: var(--chalk);
   color: var(--olive);
   display: grid;
-  grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 3cqw;
-  padding: 5cqw 5.5cqw 7cqw;
+  justify-items: center;
+  gap: clamp(16px, 3svh, 36px);
+  padding: 8svh 8cqw 13svh;
 }
-.symbol-story-copy { min-width: 0; }
+.symbol-story-copy {
+  grid-row: 2;
+  min-width: 0;
+  width: min(100%, 66ch);
+  text-align: center;
+}
 .symbol-story-copy h2 {
-  margin: 0;
-  font: italic 400 min(7.5cqw, 13svh)/.98 Georgia, 'Times New Roman', serif;
-  letter-spacing: -.025em;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
-.symbol-story-copy h2 em { font: italic 400 .82em/1 Georgia, 'Times New Roman', serif; }
 .symbol-story-copy p {
-  margin: 1.8cqw 0 0;
-  max-width: 30cqw;
-  font: 400 clamp(14px, 1.55cqw, 28px)/1.55 Manrope, system-ui, sans-serif;
+  margin: 0;
+  font: 400 clamp(14px, 1.12cqw, 21px)/1.55 Manrope, system-ui, sans-serif;
   letter-spacing: .01em;
   text-wrap: pretty;
 }
+.symbol-story-copy p + p { margin-top: .65em; }
 .symbol-story-mark {
-  width: min(100%, 125svh);
+  grid-row: 1;
+  width: min(78%, 105svh);
   justify-self: center;
   aspect-ratio: 2092 / 752;
   position: relative;
@@ -893,20 +904,15 @@
   0%, 99.9% { opacity: 0; }
   100% { opacity: 1; }
 }
-.symbol-story-slide.is-entering .symbol-story-copy h2 { animation: visual-content-rise .72s cubic-bezier(.22,.61,.36,1) both; }
 .symbol-story-slide.is-entering .symbol-story-copy p { animation: palette-label-in .75s cubic-bezier(.22,.61,.36,1) 1.5s both; }
 .presentation.is-symbol-story-slide .replay { color: var(--olive); opacity: .8; }
 @media (max-aspect-ratio: 1/1) {
   .identity-symbol-story {
-    grid-template-columns: 1fr;
-    grid-template-rows: minmax(0, 46fr) minmax(0, 54fr);
-    gap: 4svh;
-    padding: 9svh 9cqw 10svh;
+    padding: 8svh 8cqw 12svh;
+    gap: 3svh;
   }
-  .symbol-story-copy { align-self: end; }
-  .symbol-story-copy h2 { font-size: min(12cqw, 9svh); }
-  .symbol-story-copy p { max-width: 75cqw; font-size: clamp(15px, 3.8cqw, 24px); margin-top: 3cqw; }
-  .symbol-story-mark { width: 94%; align-self: center; }
+  .symbol-story-copy p { font-size: clamp(13px, 3.5cqw, 19px); }
+  .symbol-story-mark { width: min(94%, 85svh); }
 }
 @media (prefers-reduced-motion: reduce) {
   .symbol-story-slide.is-entering .story-wave { animation: none !important; }
