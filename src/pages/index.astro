@@ -148,20 +148,6 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
         </div>
       </div>
     </section>
-    <section class="slide identity-sequence-slide symbol-story-slide" aria-labelledby="symbol-story-title" hidden>
-      <div class="identity-sequence-art identity-symbol-story">
-        <div class="symbol-story-copy">
-          <h2 id="symbol-story-title">Logo &amp; symbolik</h2>
-          <p>Symbolet har sit udspring i en meditation, hvor to hænder griber ind i hinanden og danner en åben spiral med plads til flere hænder.</p>
-          <p>Formen afspejler sammenhængen mellem krop og sind, relationen mellem individet og andre samt bevægelse og balance i energi.</p>
-        </div>
-        <div class="symbol-story-mark" role="img" aria-label="To former bevæger sig mod hinanden og danner Rovals symbol">
-          <img class="story-wave story-wave-top" src={symbol} alt="" width="2092" height="752" />
-          <img class="story-wave story-wave-lower" src={symbol} alt="" width="2092" height="752" />
-          <img class="story-wave story-wave-final" src={symbol} alt="" width="2092" height="752" />
-        </div>
-      </div>
-    </section>
     <section class="slide identity-sequence-slide" aria-label="Roval i et fotografisk univers" hidden>
       <div class="identity-sequence-art identity-human">
         <img class="sequence-photo" src={asset('nordic-wide.webp')} alt="Illustrativt foto af et lyst nordisk rum med træmøbler og grønne planter" width="1672" height="941" />
@@ -231,6 +217,34 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
         <div class="sequence-wordmark">ROVAL</div>
       </div>
     </section>
+    <section class="slide identity-sequence-slide symbol-story-slide" aria-labelledby="symbol-story-title" hidden>
+      <div class="identity-sequence-art identity-symbol-story">
+        <div class="symbol-story-copy">
+          <h2 id="symbol-story-title">Logo &amp; symbolik</h2>
+          <p>Symbolet har sit udspring i en meditation, hvor to hænder griber ind i hinanden og danner en åben spiral med plads til flere hænder.</p>
+          <p>Formen afspejler sammenhængen mellem krop og sind, relationen mellem individet og andre samt bevægelse og balance i energi.</p>
+        </div>
+        <div class="symbol-story-mark" role="img" aria-label="To former bevæger sig mod hinanden og danner Rovals symbol">
+          <img class="story-wave story-wave-top" src={symbol} alt="" width="2092" height="752" />
+          <img class="story-wave story-wave-lower" src={symbol} alt="" width="2092" height="752" />
+          <img class="story-wave story-wave-final" src={symbol} alt="" width="2092" height="752" />
+        </div>
+      </div>
+    </section>
+    <section class="slide identity-sequence-slide" aria-label="Tre tofarvede klistermærker i et nordisk interiør" hidden>
+      <div class="identity-sequence-art identity-stickers">
+        <img class="sequence-photo" src={asset('sticker-nordic.webp')} alt="Nordisk interiørdetalje med afdæmpet olivengrønt uldstof og egetræ" width="1672" height="941" />
+        <div class="brand-sticker sticker-original" style="--outline-filter: url(#sticker-variant-5)" aria-label="Ler og okker med sandfarvet kontur" role="img">
+          <img src={symbol} alt="" width="2092" height="752" />
+        </div>
+        <div class="brand-sticker sticker-clay" style="--outline-filter: url(#sticker-variant-7)" aria-label="Ler og salvie med sandfarvet kontur" role="img">
+          <img src={symbol} alt="" width="2092" height="752" />
+        </div>
+        <div class="brand-sticker sticker-ochre" style="--outline-filter: url(#sticker-variant-6)" aria-label="Salvie og mørk oliven med sandfarvet kontur" role="img">
+          <img src={symbol} alt="" width="2092" height="752" />
+        </div>
+      </div>
+    </section>
     <section class="slide identity-sequence-slide" aria-label="Fire forskellige logoudtryk i Rovals farver" hidden>
       <div class="identity-sequence-art identity-colorways" style={`--symbol-mask: url("${symbol}")`}>
         <div class="colorway colorway-sand">
@@ -247,20 +261,6 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
         </div>
         <div class="colorway colorway-ochre">
           <div class="sequence-wordmark">ROVAL</div>
-        </div>
-      </div>
-    </section>
-    <section class="slide identity-sequence-slide" aria-label="Tre tofarvede klistermærker i et nordisk interiør" hidden>
-      <div class="identity-sequence-art identity-stickers">
-        <img class="sequence-photo" src={asset('sticker-nordic.webp')} alt="Nordisk interiørdetalje med afdæmpet olivengrønt uldstof og egetræ" width="1672" height="941" />
-        <div class="brand-sticker sticker-original" style="--outline-filter: url(#sticker-variant-5)" aria-label="Ler og okker med sandfarvet kontur" role="img">
-          <img src={symbol} alt="" width="2092" height="752" />
-        </div>
-        <div class="brand-sticker sticker-clay" style="--outline-filter: url(#sticker-variant-7)" aria-label="Ler og salvie med sandfarvet kontur" role="img">
-          <img src={symbol} alt="" width="2092" height="752" />
-        </div>
-        <div class="brand-sticker sticker-ochre" style="--outline-filter: url(#sticker-variant-6)" aria-label="Salvie og mørk oliven med sandfarvet kontur" role="img">
-          <img src={symbol} alt="" width="2092" height="752" />
         </div>
       </div>
     </section>
