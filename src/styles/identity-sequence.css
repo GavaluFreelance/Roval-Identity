@@ -550,7 +550,7 @@
    the display, accent and reading hierarchy. The glyphs respond to
    the available band height without stretching their proportions. */
 .identity-typography {
-  --type-motion-duration: 3.2s;
+  --type-motion-duration: 3.8s;
   display: grid;
   grid-template-rows: minmax(0, 48fr) minmax(0, 30fr) minmax(0, 22fr);
   grid-template-columns: minmax(0, 1fr);
@@ -620,9 +620,9 @@
 }
 @keyframes typeface-bands {
   0% { grid-template-rows: minmax(0, 43fr) minmax(0, 33fr) minmax(0, 24fr); }
-  34% { grid-template-rows: minmax(0, 52fr) minmax(0, 28fr) minmax(0, 20fr); }
-  69% { grid-template-rows: minmax(0, 45fr) minmax(0, 35fr) minmax(0, 20fr); }
-  88% { grid-template-rows: minmax(0, 44fr) minmax(0, 29fr) minmax(0, 27fr); }
+  28.63% { grid-template-rows: minmax(0, 52fr) minmax(0, 28fr) minmax(0, 20fr); }
+  58.1% { grid-template-rows: minmax(0, 45fr) minmax(0, 35fr) minmax(0, 20fr); }
+  74.1% { grid-template-rows: minmax(0, 44fr) minmax(0, 29fr) minmax(0, 27fr); }
   100% { grid-template-rows: minmax(0, 48fr) minmax(0, 30fr) minmax(0, 22fr); }
 }
 @media (max-aspect-ratio: 1/1) {
