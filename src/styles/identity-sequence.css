@@ -90,7 +90,7 @@
 }
 .identity-signature .sequence-wordmark { font-size: 11cqw; }
 .signature-sand { background: var(--sand); color: var(--print-ink); }
-.signature-clay { background: var(--clay); color: var(--olive); }
+.signature-ochre { background: var(--deep-ochre); color: var(--olive); }
 .signature-sage { background: var(--sage); color: var(--chalk); }
 
 /* Compact, left-aligned secondary wordmark for material applications. */
@@ -183,7 +183,7 @@
   top: 35.5%;
   transform: translate(-50%, -50%) rotate(9deg);
   width: 30cqw;
-  color: var(--sand);
+  color: var(--olive);
   text-align: center;
 }
 .material-card .sequence-wordmark { font-size: 4.8cqw; }
@@ -324,12 +324,12 @@
   overflow: hidden;
   isolation: isolate;
 }
-.illustration-photo-panel .sequence-photo { object-position: 50% 52%; filter: saturate(.90); }
+.illustration-photo-panel .sequence-photo { object-position: 50% 52%; filter: saturate(.58) contrast(.86); }
 .illustration-photo-panel::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgb(248 245 238 / .20);
+  background: rgb(248 245 238 / .51);
   pointer-events: none;
 }
 .illustrative-motif { z-index: 1; }
