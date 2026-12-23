@@ -864,7 +864,7 @@
   animation: story-mark-rotation 1.8s cubic-bezier(.22,.61,.36,1) both;
 }
 @keyframes story-mark-rotation {
-  from { transform: rotate(-10deg); }
+  from { transform: rotate(-30deg); }
   to { transform: rotate(0deg); }
 }
 @media (prefers-reduced-motion: reduce) {
