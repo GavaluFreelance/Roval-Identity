@@ -109,17 +109,14 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
             <feMerge><feMergeNode in="edge" /><feMergeNode in="lowerArt" /><feMergeNode in="topArt" /></feMerge>
           </filter>
               <filter id="story-wave-top" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-            <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="redChannel" />
-            <feComponentTransfer in="redChannel" result="topThreshold"><feFuncA type="linear" slope="20" intercept="-12.8" /></feComponentTransfer>
-            <feComposite in="topThreshold" in2="SourceAlpha" operator="in" result="topMask" />
-            <feComposite in="SourceGraphic" in2="topMask" operator="in" />
+            <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 -1 0 0 .2" result="waveDifference" />
+            <feComponentTransfer in="waveDifference" result="waveMask"><feFuncA type="linear" slope="30" intercept="-8.1" /></feComponentTransfer>
+            <feComposite in="SourceGraphic" in2="waveMask" operator="in" />
           </filter>
           <filter id="story-wave-lower" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-            <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="redChannel" />
-            <feComponentTransfer in="redChannel" result="topThreshold"><feFuncA type="linear" slope="20" intercept="-12.8" /></feComponentTransfer>
-            <feComposite in="topThreshold" in2="SourceAlpha" operator="in" result="topMask" />
-            <feComposite in="SourceAlpha" in2="topMask" operator="out" result="lowerMask" />
-            <feComposite in="SourceGraphic" in2="lowerMask" operator="in" />
+            <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1 1 0 0 .2" result="waveDifference" />
+            <feComponentTransfer in="waveDifference" result="waveMask"><feFuncA type="linear" slope="30" intercept="-3.3" /></feComponentTransfer>
+            <feComposite in="SourceGraphic" in2="waveMask" operator="in" />
           </filter>
     </defs></svg>
     <section class="slide cover" aria-labelledby="cover-title">
