@@ -868,17 +868,6 @@
 .story-wave-top { filter: url(#story-wave-top); visibility: hidden; }
 .story-wave-lower { filter: url(#story-wave-lower); visibility: hidden; }
 .story-wave-final { opacity: 1; }
-.symbol-story-slide.is-entering .symbol-story-mark {
-  transform-origin: center;
-  animation: story-mark-rotation 2.4s cubic-bezier(.32,.08,.28,1) both;
-}
-@keyframes story-mark-rotation {
-  from { transform: rotate(7deg); }
-  to { transform: rotate(0deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .symbol-story-slide.is-entering .symbol-story-mark { animation: none !important; }
-}
 .symbol-story-slide.is-entering .story-wave-top {
   animation: story-wave-from-left 2.4s cubic-bezier(.32,.08,.28,1) both;
 }
@@ -886,12 +875,12 @@
   animation: story-wave-from-right 2.4s cubic-bezier(.32,.08,.28,1) both;
 }
 @keyframes story-wave-from-left {
-  0% { visibility: visible; opacity: 1; transform: translate(1.4%, -2%); }
+  0% { visibility: visible; opacity: 1; transform: translate(.6%, -.9%); }
   99.9% { visibility: visible; opacity: 1; transform: translate(0, 0); }
   100% { visibility: hidden; opacity: 0; transform: translate(0, 0); }
 }
 @keyframes story-wave-from-right {
-  0% { visibility: visible; opacity: 1; transform: translate(-1.4%, 2%); }
+  0% { visibility: visible; opacity: 1; transform: translate(-.6%, .9%); }
   99.9% { visibility: visible; opacity: 1; transform: translate(0, 0); }
   100% { visibility: hidden; opacity: 0; transform: translate(0, 0); }
 }
