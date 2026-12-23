@@ -171,6 +171,22 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
         </div>
       </div>
     </section>
+    <section class="slide identity-sequence-slide typography-slide" aria-label="Rovals typografiske hierarki" hidden>
+      <div class="identity-sequence-art identity-typography">
+        <div class="typeface-band typeface-display">
+          <div class="typeface-name">Cormorant Garamond</div>
+          <div class="typeface-specimen">Aa Bb Cc</div>
+        </div>
+        <div class="typeface-band typeface-accent">
+          <div class="typeface-name">Georgia Italic</div>
+          <div class="typeface-specimen">Aa Bb Cc Dd Ee</div>
+        </div>
+        <div class="typeface-band typeface-body">
+          <div class="typeface-name">Manrope</div>
+          <div class="typeface-specimen"><span>ABCDEFGHIJKLMNOPQRSTUVWXYZÆØÅ</span><span>abcdefghijklmnopqrstuvwxyzæøå&nbsp; 0123456789</span></div>
+        </div>
+      </div>
+    </section>
     <section class="slide identity-sequence-slide" aria-label="Rovals navnetræk på mørk oliven" hidden>
       <div class="identity-sequence-art identity-signature">
         <div class="sequence-wordmark">ROVAL</div>
@@ -278,7 +294,7 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
     </section>
     <nav class="slide-navigation" aria-label="Præsentationsnavigation">
       <button type="button" class="nav-button" aria-label="Forrige slide" disabled>←</button>
-      <span class="slide-count" aria-label="Slide 1 af 15">01 / 15</span>
+      <span class="slide-count" aria-label="Slide 1 af 16">01 / 16</span>
       <button type="button" class="nav-button" aria-label="Næste slide">→</button>
     </nav>
     <button class="replay nav-button" type="button" aria-label="Afspil åbningsanimation igen" title="Afspil igen">
@@ -326,10 +342,12 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
       count.textContent = String(index + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
       count.setAttribute('aria-label', 'Slide ' + (index + 1) + ' af ' + slides.length);
       const isPalette = slides[index].classList.contains('palette-slide');
+      const isTypography = slides[index].classList.contains('typography-slide');
       presentation.classList.toggle('is-palette-slide', isPalette);
+      presentation.classList.toggle('is-typography-slide', isTypography);
       if (replay) {
-        replay.hidden = index !== 0 && !isPalette;
-        replay.setAttribute('aria-label', isPalette ? 'Afspil farveanimation igen' : 'Afspil åbningsanimation igen');
+        replay.hidden = index !== 0 && !isPalette && !isTypography;
+        replay.setAttribute('aria-label', isPalette ? 'Afspil farveanimation igen' : isTypography ? 'Afspil typografianimation igen' : 'Afspil åbningsanimation igen');
       }
       document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#F8F5EE');
       if (updateUrl) history.replaceState(null, '', index === 0 ? location.pathname + location.search : '#slide-' + (index + 1));
@@ -363,7 +381,7 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
       playReveal().finally(() => cover?.classList.remove('is-preparing'));
     }
     replay?.addEventListener('click', () => {
-      if (slides[current].classList.contains('palette-slide')) {
+      if (slides[current].matches('.palette-slide, .typography-slide')) {
         if (reduceMotion.matches) return;
         const slide = slides[current];
         slide.classList.remove('is-entering');

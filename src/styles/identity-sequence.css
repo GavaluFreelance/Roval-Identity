@@ -533,3 +533,84 @@
     animation: none !important;
   }
 }
+
+
+/* Typography: three flush bands take turns expanding, then settle into
+   the display, accent and reading hierarchy. The glyphs respond to
+   the available band height without stretching their proportions. */
+.identity-typography {
+  --type-motion-duration: 4.5s;
+  display: grid;
+  grid-template-rows: minmax(0, 48fr) minmax(0, 30fr) minmax(0, 22fr);
+  grid-template-columns: minmax(0, 1fr);
+  color: var(--olive);
+  background: var(--sand);
+}
+.typeface-band {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  container-type: size;
+  overflow: hidden;
+  color: var(--olive);
+}
+.typeface-display { background: var(--chalk); }
+.typeface-accent { background: var(--sand); }
+.typeface-body { background: var(--muted-olive); }
+.typeface-name {
+  position: absolute;
+  top: clamp(10px, 6cqh, 31px);
+  left: clamp(18px, 4cqw, 76px);
+  font: 400 clamp(10px, 1.05cqw, 16px)/1.2 Manrope, system-ui, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.typeface-specimen {
+  position: absolute;
+  left: clamp(18px, 4cqw, 76px);
+  right: clamp(18px, 4cqw, 76px);
+  top: 50%;
+  transform: translateY(-42%);
+  white-space: nowrap;
+}
+.typeface-display .typeface-specimen {
+  font: 400 min(19cqw, 59cqh)/.93 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -.025em;
+}
+.typeface-accent .typeface-specimen {
+  font: italic 400 min(12cqw, 52cqh)/1 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.035em;
+}
+.typeface-body .typeface-specimen {
+  font: 300 min(3.4cqw, 16cqh)/1.45 Manrope, system-ui, sans-serif;
+  letter-spacing: .005em;
+}
+.typeface-body .typeface-specimen span { display: block; }
+.presentation.is-typography-slide .replay { color: var(--olive); opacity: .8; }
+.typography-slide.is-entering .identity-typography {
+  animation: typeface-bands var(--type-motion-duration) cubic-bezier(.44,.07,.22,1) both;
+}
+.typography-slide.is-entering .typeface-name {
+  animation: palette-label-in .65s cubic-bezier(.22,.61,.36,1) var(--type-motion-duration) both;
+}
+@keyframes typeface-bands {
+  0% { grid-template-rows: minmax(0, 38fr) minmax(0, 34fr) minmax(0, 28fr); }
+  21% { grid-template-rows: minmax(0, 74fr) minmax(0, 16fr) minmax(0, 10fr); }
+  46% { grid-template-rows: minmax(0, 13fr) minmax(0, 73fr) minmax(0, 14fr); }
+  72% { grid-template-rows: minmax(0, 15fr) minmax(0, 15fr) minmax(0, 70fr); }
+  100% { grid-template-rows: minmax(0, 48fr) minmax(0, 30fr) minmax(0, 22fr); }
+}
+@media (max-aspect-ratio: 1/1) {
+  .typeface-display .typeface-specimen { font-size: min(20cqw, 59cqh); }
+  .typeface-accent .typeface-specimen { font-size: min(13cqw, 52cqh); }
+  .typeface-body .typeface-specimen { font-size: min(3.2cqw, 16cqh); }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .typeface-band .typeface-name { top: 6px; font-size: 10px; }
+  .typeface-body .typeface-specimen { font-size: min(2.6cqw, 14cqh); transform: translateY(-34%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typography-slide.is-entering .identity-typography,
+  .typography-slide.is-entering .typeface-name { animation: none !important; }
+}
