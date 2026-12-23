@@ -825,30 +825,30 @@
 /* The actual two parts of the mark approach one another, then the original
    unchanged symbol takes over. The slide is a brief pause after the purpose. */
 .identity-symbol-story {
-  background: var(--chalk);
+  background: var(--sand);
   color: var(--olive);
   display: grid;
-  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+  grid-template-columns: minmax(0, 38fr) minmax(0, 62fr);
   align-items: center;
-  gap: 5cqw;
-  padding: 5cqw 7.5cqw 7cqw;
+  gap: 3cqw;
+  padding: 5cqw 5.5cqw 7cqw;
 }
 .symbol-story-copy { min-width: 0; }
 .symbol-story-copy h2 {
   margin: 0;
-  font: 400 min(6.65cqw, 12svh)/.98 'Cormorant Garamond', Georgia, serif;
+  font: italic 400 min(7.5cqw, 13svh)/.98 Georgia, 'Times New Roman', serif;
   letter-spacing: -.025em;
 }
 .symbol-story-copy h2 em { font: italic 400 .82em/1 Georgia, 'Times New Roman', serif; }
 .symbol-story-copy p {
-  margin: 2.4cqw 0 0;
-  max-width: 27cqw;
-  font: 300 clamp(14px, 1.65cqw, 30px)/1.65 Manrope, system-ui, sans-serif;
+  margin: 1.8cqw 0 0;
+  max-width: 30cqw;
+  font: 400 clamp(14px, 1.55cqw, 28px)/1.55 Manrope, system-ui, sans-serif;
   letter-spacing: .01em;
   text-wrap: pretty;
 }
 .symbol-story-mark {
-  width: min(100%, 112svh);
+  width: min(100%, 125svh);
   justify-self: center;
   aspect-ratio: 2092 / 752;
   position: relative;
@@ -904,9 +904,9 @@
     padding: 9svh 9cqw 10svh;
   }
   .symbol-story-copy { align-self: end; }
-  .symbol-story-copy h2 { font-size: min(13cqw, 10svh); }
-  .symbol-story-copy p { max-width: 75cqw; font-size: clamp(15px, 3.8cqw, 24px); margin-top: 5cqw; }
-  .symbol-story-mark { width: 83%; align-self: center; }
+  .symbol-story-copy h2 { font-size: min(12cqw, 9svh); }
+  .symbol-story-copy p { max-width: 75cqw; font-size: clamp(15px, 3.8cqw, 24px); margin-top: 3cqw; }
+  .symbol-story-mark { width: 94%; align-self: center; }
 }
 @media (prefers-reduced-motion: reduce) {
   .symbol-story-slide.is-entering .story-wave { animation: none !important; }
