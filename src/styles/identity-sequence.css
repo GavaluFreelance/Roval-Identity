@@ -828,7 +828,7 @@
 /* The actual two parts of the mark approach one another, then the original
    unchanged symbol takes over. The slide is a brief pause after the purpose. */
 .identity-symbol-story {
-  background: var(--sand);
+  background: var(--chalk);
   color: var(--olive);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -870,33 +870,33 @@
 .story-wave-final { opacity: 1; }
 .symbol-story-slide.is-entering .symbol-story-mark {
   transform-origin: center;
-  animation: story-mark-rotation 2.6s cubic-bezier(.22,.61,.36,1) both;
+  animation: story-mark-rotation 2.4s cubic-bezier(.32,.08,.28,1) both;
 }
 @keyframes story-mark-rotation {
-  from { transform: rotate(30deg); }
+  from { transform: rotate(7deg); }
   to { transform: rotate(0deg); }
 }
 @media (prefers-reduced-motion: reduce) {
   .symbol-story-slide.is-entering .symbol-story-mark { animation: none !important; }
 }
 .symbol-story-slide.is-entering .story-wave-top {
-  animation: story-wave-from-left 2.6s cubic-bezier(.22,.61,.36,1) both;
+  animation: story-wave-from-left 2.4s cubic-bezier(.32,.08,.28,1) both;
 }
 .symbol-story-slide.is-entering .story-wave-lower {
-  animation: story-wave-from-right 2.6s cubic-bezier(.22,.61,.36,1) both;
+  animation: story-wave-from-right 2.4s cubic-bezier(.32,.08,.28,1) both;
 }
 @keyframes story-wave-from-left {
-  0% { visibility: visible; opacity: .84; transform: translate(2%, -3%); }
+  0% { visibility: visible; opacity: 1; transform: translate(1.4%, -2%); }
   99.9% { visibility: visible; opacity: 1; transform: translate(0, 0); }
   100% { visibility: hidden; opacity: 0; transform: translate(0, 0); }
 }
 @keyframes story-wave-from-right {
-  0% { visibility: visible; opacity: .84; transform: translate(-2%, 3%); }
+  0% { visibility: visible; opacity: 1; transform: translate(-1.4%, 2%); }
   99.9% { visibility: visible; opacity: 1; transform: translate(0, 0); }
   100% { visibility: hidden; opacity: 0; transform: translate(0, 0); }
 }
 .symbol-story-slide.is-entering .story-wave-final {
-  animation: story-final 2.6s linear both;
+  animation: story-final 2.4s linear both;
 }
 @keyframes story-final {
   0%, 99.9% { opacity: 0; }
@@ -916,29 +916,3 @@
   .symbol-story-slide.is-entering .symbol-story-copy p { animation: none !important; }
 }
 
-
-/* The symbol stays unchanged. Two broad, matte planes make the meeting
-   of its forms visible without introducing another motif or any words. */
-.identity-symbol-story {
-  background: var(--chalk);
-}
-.identity-symbol-story::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--sand);
-  clip-path: ellipse(76% 114% at -8% 0%);
-  pointer-events: none;
-  z-index: 0;
-}
-.symbol-story-mark { z-index: 1; }
-.symbol-story-slide.is-entering .identity-symbol-story::before {
-  animation: story-field-settle 2.6s cubic-bezier(.22,.61,.36,1) both;
-}
-@keyframes story-field-settle {
-  from { clip-path: ellipse(76% 114% at -14% -4%); }
-  to { clip-path: ellipse(76% 114% at -8% 0%); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .symbol-story-slide.is-entering .identity-symbol-story::before { animation: none; }
-}
