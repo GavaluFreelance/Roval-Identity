@@ -57,13 +57,13 @@
   white-space: nowrap;
 }
 
-/* An authentic teaching context with the original full lockup. */
-.identity-human { background: var(--olive); color: var(--sand); }
+/* A quiet daylight interior with the original full lockup. */
+.identity-human { background: var(--sand); color: var(--print-ink); }
 .identity-human::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgb(37 39 28 / .50) 0%, rgb(37 39 28 / .19) 37%, transparent 62%);
+  background: none;
   pointer-events: none;
 }
 .photo-lockup { z-index: 1; }
@@ -230,8 +230,8 @@
   }
 }
 @media (max-aspect-ratio: 1/1) {
-  .identity-human .sequence-photo { object-position: 70% center; }
-  .identity-human::after { background: linear-gradient(180deg, rgb(37 39 28 / .54), rgb(37 39 28 / .18) 49%, transparent 75%); }
+  .identity-human .sequence-photo { object-position: 57% center; }
+  .identity-human::after { background: linear-gradient(180deg, rgb(248 245 238 / .15), transparent 55%); }
   .photo-lockup { left: 9%; width: 65%; top: 24%; gap: 2cqw; }
   .photo-lockup .sequence-wordmark { font-size: 13cqw; }
   .identity-signature .sequence-wordmark { font-size: 17cqw; }
@@ -245,6 +245,7 @@
 /* Additional visual applications — a bright companion image, colour pairings,
    and an editorial poster set in a real material context. */
 .identity-light { background: var(--sand); }
+.identity-light .sequence-photo { transform: scaleX(-1); }
 .light-symbol, .colorway-symbol, .poster-symbol {
   aspect-ratio: 2092 / 752;
   -webkit-mask: var(--symbol-mask) center / contain no-repeat;
@@ -253,7 +254,7 @@
 .light-symbol {
   position: absolute;
   width: 34%;
-  left: 9%;
+  right: 12%;
   top: 46%;
   transform: translateY(-50%);
   background: var(--print-ink);
@@ -276,8 +277,8 @@
 .identity-poster { background: var(--sand); }
 .poster-design {
   position: absolute;
-  left: 62.75%;
-  top: 49.4%;
+  left: 62.4%;
+  top: 49.7%;
   transform: translate(-50%, -50%);
   width: 31.7cqw;
   height: 45.4cqw;
@@ -302,8 +303,8 @@
 }
 .poster-design .sequence-wordmark { font-size: 3.4cqw; }
 @media (max-aspect-ratio: 1/1) {
-  .identity-light .sequence-photo { object-position: 64% center; }
-  .light-symbol { width: 57%; left: 9%; top: 23%; }
+  .identity-light .sequence-photo { object-position: 57% center; }
+  .light-symbol { width: 57%; right: 9%; top: 23%; }
   .colorway .sequence-wordmark { font-size: 7.5cqw; }
   .colorway-lockup { width: 70%; }
   .colorway-lockup .sequence-wordmark { font-size: 6.4cqw; }
@@ -323,12 +324,12 @@
   overflow: hidden;
   isolation: isolate;
 }
-.illustration-photo-panel .sequence-photo { object-position: 50% 52%; filter: saturate(.72); }
+.illustration-photo-panel .sequence-photo { object-position: 50% 52%; filter: saturate(.90); }
 .illustration-photo-panel::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgb(248 245 238 / .28);
+  background: rgb(248 245 238 / .20);
   pointer-events: none;
 }
 .illustrative-motif { z-index: 1; }
