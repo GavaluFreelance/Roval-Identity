@@ -111,16 +111,7 @@
 /* Three exploratory sticker colourways, using the original silhouette. */
 .identity-stickers { background: var(--sage); }
 .identity-stickers .sequence-photo {
-  transform: scale(1.8);
-  transform-origin: 50% 20%;
-  filter: saturate(.72) contrast(.92) blur(4px);
-}
-.identity-stickers::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgb(61 64 45 / .12);
-  pointer-events: none;
+  object-position: center;
 }
 .brand-sticker {
   position: absolute;

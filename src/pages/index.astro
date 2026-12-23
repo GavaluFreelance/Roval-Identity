@@ -231,9 +231,23 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
         </div>
       </div>
     </section>
-    <section class="slide identity-sequence-slide" aria-label="Tre tofarvede klistermærker i et nordisk interiør" hidden>
-      <div class="identity-sequence-art identity-stickers">
-        <img class="sequence-photo" src={asset('sticker-nordic.webp')} alt="Nordisk interiørdetalje med afdæmpet olivengrønt uldstof og egetræ" width="1672" height="941" />
+    <section class="slide identity-sequence-slide" aria-label="Tre tofarvede klistermærker – grafisk tone-i-tone baggrund" hidden>
+      <div class="identity-sequence-art identity-stickers identity-stickers-graphic">
+        <img class="sequence-photo" src={asset('sticker-wave-background.webp')} alt="To nært beslægtede salviefarver adskilt af en blød kurve" width="1672" height="941" />
+        <div class="brand-sticker sticker-original" style="--outline-filter: url(#sticker-variant-5)" aria-label="Ler og okker med sandfarvet kontur" role="img">
+          <img src={symbol} alt="" width="2092" height="752" />
+        </div>
+        <div class="brand-sticker sticker-clay" style="--outline-filter: url(#sticker-variant-7)" aria-label="Ler og salvie med sandfarvet kontur" role="img">
+          <img src={symbol} alt="" width="2092" height="752" />
+        </div>
+        <div class="brand-sticker sticker-ochre" style="--outline-filter: url(#sticker-variant-6)" aria-label="Salvie og mørk oliven med sandfarvet kontur" role="img">
+          <img src={symbol} alt="" width="2092" height="752" />
+        </div>
+      </div>
+    </section>
+    <section class="slide identity-sequence-slide" aria-label="Tre tofarvede klistermærker – fotografisk nordisk rum" hidden>
+      <div class="identity-sequence-art identity-stickers identity-stickers-room">
+        <img class="sequence-photo" src={asset('sticker-room-background.webp')} alt="Nordisk rum med en salvietonet væg, vindue og dæmpede interiørdetaljer" width="1672" height="941" />
         <div class="brand-sticker sticker-original" style="--outline-filter: url(#sticker-variant-5)" aria-label="Ler og okker med sandfarvet kontur" role="img">
           <img src={symbol} alt="" width="2092" height="752" />
         </div>
@@ -375,7 +389,7 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
     </section>
     <nav class="slide-navigation" aria-label="Præsentationsnavigation">
       <button type="button" class="nav-button" aria-label="Forrige slide" disabled>←</button>
-      <span class="slide-count" aria-label="Slide 1 af 18">01 / 18</span>
+      <span class="slide-count" aria-label="Slide 1 af 19">01 / 19</span>
       <button type="button" class="nav-button" aria-label="Næste slide">→</button>
     </nav>
     <button class="replay nav-button" type="button" aria-label="Afspil åbningsanimation igen" title="Afspil igen">
