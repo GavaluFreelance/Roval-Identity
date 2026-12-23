@@ -535,11 +535,11 @@
 }
 
 
-/* Typography: three flush bands take turns expanding, then settle into
+/* Typography: three flush bands shift gently, then settle into
    the display, accent and reading hierarchy. The glyphs respond to
    the available band height without stretching their proportions. */
 .identity-typography {
-  --type-motion-duration: 4.5s;
+  --type-motion-duration: 3.2s;
   display: grid;
   grid-template-rows: minmax(0, 48fr) minmax(0, 30fr) minmax(0, 22fr);
   grid-template-columns: minmax(0, 1fr);
@@ -597,10 +597,9 @@
   animation: palette-label-in .65s cubic-bezier(.22,.61,.36,1) var(--type-motion-duration) both;
 }
 @keyframes typeface-bands {
-  0% { grid-template-rows: minmax(0, 38fr) minmax(0, 34fr) minmax(0, 28fr); }
-  21% { grid-template-rows: minmax(0, 74fr) minmax(0, 16fr) minmax(0, 10fr); }
-  46% { grid-template-rows: minmax(0, 13fr) minmax(0, 73fr) minmax(0, 14fr); }
-  72% { grid-template-rows: minmax(0, 15fr) minmax(0, 15fr) minmax(0, 70fr); }
+  0% { grid-template-rows: minmax(0, 43fr) minmax(0, 33fr) minmax(0, 24fr); }
+  34% { grid-template-rows: minmax(0, 52fr) minmax(0, 28fr) minmax(0, 20fr); }
+  69% { grid-template-rows: minmax(0, 47fr) minmax(0, 31fr) minmax(0, 22fr); }
   100% { grid-template-rows: minmax(0, 48fr) minmax(0, 30fr) minmax(0, 22fr); }
 }
 @media (max-aspect-ratio: 1/1) {
