@@ -859,6 +859,17 @@
 .story-wave-top { filter: url(#story-wave-top); visibility: hidden; }
 .story-wave-lower { filter: url(#story-wave-lower); visibility: hidden; }
 .story-wave-final { opacity: 1; }
+.symbol-story-slide.is-entering .symbol-story-mark {
+  transform-origin: center;
+  animation: story-mark-rotation 1.8s cubic-bezier(.22,.61,.36,1) both;
+}
+@keyframes story-mark-rotation {
+  from { transform: rotate(-10deg); }
+  to { transform: rotate(0deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .symbol-story-slide.is-entering .symbol-story-mark { animation: none !important; }
+}
 .symbol-story-slide.is-entering .story-wave-top {
   animation: story-wave-from-left 1.8s cubic-bezier(.22,.61,.36,1) both;
 }
