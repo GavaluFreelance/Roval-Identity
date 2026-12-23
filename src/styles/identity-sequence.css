@@ -915,3 +915,36 @@
   .symbol-story-slide.is-entering .story-wave { animation: none !important; }
   .symbol-story-slide.is-entering .symbol-story-copy p { animation: none !important; }
 }
+
+
+/* Two quiet speaking cues frame the original animated symbol.
+   They enter only once the mark has settled; the story remains spoken. */
+.story-cue {
+  position: absolute;
+  color: var(--olive);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(24px, 3.8cqw, 70px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -.025em;
+  z-index: 1;
+  white-space: nowrap;
+}
+.story-cue em { font-family: Georgia, serif; font-size: .79em; font-weight: 400; }
+.story-cue-body { top: 13%; left: 9%; }
+.story-cue-relation { bottom: 13%; right: 9%; }
+.symbol-story-slide.is-entering .story-cue {
+  animation: story-cue-appear .8s cubic-bezier(.22,.61,.36,1) 2.6s both;
+}
+@keyframes story-cue-appear {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (max-aspect-ratio: 1/1) {
+  .story-cue { font-size: clamp(24px, 6.7cqw, 50px); }
+  .story-cue-body { top: 20%; left: 9%; }
+  .story-cue-relation { bottom: 20%; right: 9%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .symbol-story-slide.is-entering .story-cue { animation: none; }
+}
