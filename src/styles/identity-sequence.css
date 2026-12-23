@@ -599,7 +599,18 @@
   top: 48%;
   transform: translateY(-65%);
 }
-.typeface-body .typeface-specimen span { display: block; }
+.typeface-body .typeface-specimen > span { display: block; }
+.typeface-specimen .typeface-glyph { display: inline; }
+.typography-slide.is-entering .typeface-glyph {
+  animation: typeface-glyph-in 1ms step-end var(--glyph-delay) both;
+}
+@keyframes typeface-glyph-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typography-slide.is-entering .typeface-glyph { animation: none !important; }
+}
 .presentation.is-typography-slide .replay { color: var(--olive); opacity: .8; }
 .typography-slide.is-entering .identity-typography {
   animation: typeface-bands var(--type-motion-duration) cubic-bezier(.44,.07,.22,1) both;
