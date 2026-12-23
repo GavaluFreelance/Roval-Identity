@@ -110,9 +110,22 @@
 
 /* Three exploratory sticker colourways, using the original silhouette. */
 .identity-stickers { background: var(--sage); }
+.identity-stickers .sequence-photo {
+  transform: scale(1.8);
+  transform-origin: 50% 20%;
+  filter: saturate(.72) contrast(.92) blur(4px);
+}
+.identity-stickers::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(61 64 45 / .12);
+  pointer-events: none;
+}
 .brand-sticker {
   position: absolute;
-  width: 26%;
+  width: min(35%, 84svh);
+  z-index: 1;
   aspect-ratio: 2092 / 752;
   filter: var(--outline-filter) drop-shadow(0 .3cqw .22cqw rgb(37 39 28 / .28));
 }
@@ -125,15 +138,16 @@
   mask: var(--symbol-mask) center / contain no-repeat;
 }
 .sticker-original {
-  left: 12.5%;
+  left: 13.5%;
   top: 25%;
 }
 .sticker-clay {
-  left: 37%;
-  top: 57%;
+  left: 50%;
+  top: 53.5%;
+  transform: translateX(-50%);
 }
 .sticker-ochre {
-  left: 62%;
+  right: 13.5%;
   top: 25%;
 }
 
@@ -232,10 +246,10 @@
   .photo-lockup { left: 9%; width: 65%; top: 24%; gap: 2cqw; }
   .photo-lockup .sequence-wordmark { font-size: 13cqw; }
   .identity-signature .sequence-wordmark { font-size: 17cqw; }
-  .brand-sticker { width: 52%; }
-  .sticker-original { left: 10%; top: 17%; }
-  .sticker-clay { left: 37%; top: 43%; }
-  .sticker-ochre { left: 12%; top: 67%; }
+  .brand-sticker { width: 69%; }
+  .sticker-original { left: 50%; top: 22%; transform: translateX(-50%); }
+  .sticker-clay { left: 50%; top: 44%; }
+  .sticker-ochre { right: 50%; top: 66%; transform: translateX(50%); }
 }
 .sticker-filter-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
 
@@ -614,16 +628,11 @@
 }
 
 
-/* Bring the room back with a deep, low-contrast olive veil.
-   Four solid brand colours remain individually legible over the photograph. */
-.illustration-dark-panel .sequence-photo {
-  filter: saturate(.62) brightness(.93);
-}
-.illustration-dark-panel::after {
-  background: linear-gradient(145deg, rgb(61 64 45 / .72), rgb(35 38 26 / .79));
-}
-.illustration-dark-panel .illustration-hand { background: var(--sand); }
-.illustration-dark-panel .illustration-connection { background: var(--muted-olive); }
+/* Use a naturally quiet photographic composition rather than a dark veil.
+   The original solid palette is retained for the four illustrations. */
+.illustration-quiet-panel { background: var(--chalk); }
+.illustration-quiet-panel .sequence-photo { filter: saturate(.72) contrast(.94); object-position: left center; }
+.illustration-quiet-panel::after { background: rgb(248 245 238 / .07); }
 
 /* Instagram feed concept: original Roval posts, not a live Instagram profile or UI. */
 .identity-social {
@@ -810,4 +819,85 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .identity-sequence-slide.is-entering :is(.social-post-pair, .social-phone,.website-desktop,.website-mobile) { animation:none !important; }
+}
+
+
+/* The actual two parts of the mark approach one another, then the original
+   unchanged symbol takes over. The slide is a brief pause after the purpose. */
+.identity-symbol-story {
+  background: var(--chalk);
+  color: var(--olive);
+  display: grid;
+  grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+  align-items: center;
+  gap: 5cqw;
+  padding: 5cqw 7.5cqw 7cqw;
+}
+.symbol-story-copy { min-width: 0; }
+.symbol-story-copy h2 {
+  margin: 0;
+  font: 400 min(6.65cqw, 12svh)/.98 'Cormorant Garamond', Georgia, serif;
+  letter-spacing: -.025em;
+}
+.symbol-story-copy h2 em { font: italic 400 .82em/1 Georgia, 'Times New Roman', serif; }
+.symbol-story-copy p {
+  margin: 2.4cqw 0 0;
+  max-width: 27cqw;
+  font: 300 clamp(14px, 1.65cqw, 30px)/1.65 Manrope, system-ui, sans-serif;
+  letter-spacing: .01em;
+  text-wrap: pretty;
+}
+.symbol-story-mark {
+  width: min(100%, 112svh);
+  justify-self: center;
+  aspect-ratio: 2092 / 752;
+  position: relative;
+}
+.story-wave {
+  width: 100%; height: auto; position: absolute; inset: 0;
+}
+.story-wave-top { filter: url(#story-wave-top); visibility: hidden; }
+.story-wave-lower { filter: url(#story-wave-lower); visibility: hidden; }
+.story-wave-final { opacity: 1; }
+.symbol-story-slide.is-entering .story-wave-top {
+  animation: story-wave-from-left 1.8s cubic-bezier(.22,.61,.36,1) both;
+}
+.symbol-story-slide.is-entering .story-wave-lower {
+  animation: story-wave-from-right 1.8s cubic-bezier(.22,.61,.36,1) both;
+}
+@keyframes story-wave-from-left {
+  0% { visibility: visible; opacity: .84; transform: translate(-12%, -13%); }
+  99.9% { visibility: visible; opacity: 1; transform: translate(0, 0); }
+  100% { visibility: hidden; opacity: 0; transform: translate(0, 0); }
+}
+@keyframes story-wave-from-right {
+  0% { visibility: visible; opacity: .84; transform: translate(12%, 13%); }
+  99.9% { visibility: visible; opacity: 1; transform: translate(0, 0); }
+  100% { visibility: hidden; opacity: 0; transform: translate(0, 0); }
+}
+.symbol-story-slide.is-entering .story-wave-final {
+  animation: story-final 1.8s linear both;
+}
+@keyframes story-final {
+  0%, 99.9% { opacity: 0; }
+  100% { opacity: 1; }
+}
+.symbol-story-slide.is-entering .symbol-story-copy h2 { animation: visual-content-rise .72s cubic-bezier(.22,.61,.36,1) both; }
+.symbol-story-slide.is-entering .symbol-story-copy p { animation: palette-label-in .75s cubic-bezier(.22,.61,.36,1) 1.5s both; }
+.presentation.is-symbol-story-slide .replay { color: var(--olive); opacity: .8; }
+@media (max-aspect-ratio: 1/1) {
+  .identity-symbol-story {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 46fr) minmax(0, 54fr);
+    gap: 4svh;
+    padding: 9svh 9cqw 10svh;
+  }
+  .symbol-story-copy { align-self: end; }
+  .symbol-story-copy h2 { font-size: min(13cqw, 10svh); }
+  .symbol-story-copy p { max-width: 75cqw; font-size: clamp(15px, 3.8cqw, 24px); margin-top: 5cqw; }
+  .symbol-story-mark { width: 83%; align-self: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .symbol-story-slide.is-entering .story-wave { animation: none !important; }
+  .symbol-story-slide.is-entering .symbol-story-copy p { animation: none !important; }
 }

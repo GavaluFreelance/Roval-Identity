@@ -108,6 +108,19 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
             <feComposite in="lowerColor" in2="lowerMask" operator="in" result="lowerArt" />
             <feMerge><feMergeNode in="edge" /><feMergeNode in="lowerArt" /><feMergeNode in="topArt" /></feMerge>
           </filter>
+              <filter id="story-wave-top" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="redChannel" />
+            <feComponentTransfer in="redChannel" result="topThreshold"><feFuncA type="linear" slope="20" intercept="-12.8" /></feComponentTransfer>
+            <feComposite in="topThreshold" in2="SourceAlpha" operator="in" result="topMask" />
+            <feComposite in="SourceGraphic" in2="topMask" operator="in" />
+          </filter>
+          <filter id="story-wave-lower" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="redChannel" />
+            <feComponentTransfer in="redChannel" result="topThreshold"><feFuncA type="linear" slope="20" intercept="-12.8" /></feComponentTransfer>
+            <feComposite in="topThreshold" in2="SourceAlpha" operator="in" result="topMask" />
+            <feComposite in="SourceAlpha" in2="topMask" operator="out" result="lowerMask" />
+            <feComposite in="SourceGraphic" in2="lowerMask" operator="in" />
+          </filter>
     </defs></svg>
     <section class="slide cover" aria-labelledby="cover-title">
       <div class="cover-content">
@@ -135,6 +148,19 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
         <h2 id="purpose-title" class="chapter-label">Formål</h2>
         <div class="chapter-body">
           <p class="intro-title">At styrke menneskers forståelse af sig selv og deres relationer gennem <em>større kropsbevidsthed</em></p>
+        </div>
+      </div>
+    </section>
+    <section class="slide identity-sequence-slide symbol-story-slide" aria-labelledby="symbol-story-title" hidden>
+      <div class="identity-sequence-art identity-symbol-story">
+        <div class="symbol-story-copy">
+          <h2 id="symbol-story-title">To bølger,<br />der <em>mødes</em></h2>
+          <p>Et symbol på forbindelsen til os selv og hinanden.</p>
+        </div>
+        <div class="symbol-story-mark" role="img" aria-label="Rovals to bølger bevæger sig mod hinanden og danner symbolet">
+          <img class="story-wave story-wave-top" src={symbol} alt="" width="2092" height="752" />
+          <img class="story-wave story-wave-lower" src={symbol} alt="" width="2092" height="752" />
+          <img class="story-wave story-wave-final" src={symbol} alt="" width="2092" height="752" />
         </div>
       </div>
     </section>
@@ -240,10 +266,10 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
         </div>
       </div>
     </section>
-    <section class="slide identity-sequence-slide" aria-label="Rovals illustrationer på et oliventonet fotografi med navnetræk" hidden>
+    <section class="slide identity-sequence-slide" aria-label="Rovals illustrationer på et lyst nordisk fotografi med navnetræk" hidden>
       <div class="identity-sequence-art identity-illustrations" style={`--motif-sheet: url("${asset('illustration-silhouettes.webp')}")`}>
-        <div class="illustration-photo-panel illustration-dark-panel">
-          <img class="sequence-photo" src={asset('nordic-room.webp')} alt="Nordisk interiør med træmøbler, planter og naturligt dagslys" width="660" height="880" />
+        <div class="illustration-photo-panel illustration-quiet-panel">
+          <img class="sequence-photo" src={asset('illustration-nordic.webp')} alt="Rolig detalje fra et lyst nordisk interiør med naturligt dagslys" width="1448" height="1086" />
           <div class="illustrative-motif illustration-hand" role="img" aria-label="En åben hånd"></div>
           <div class="illustrative-motif illustration-movement" role="img" aria-label="En krop i bevægelse"></div>
           <div class="illustrative-motif illustration-connection" role="img" aria-label="To organiske figurer i forbindelse"></div>
@@ -351,7 +377,7 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
     </section>
     <nav class="slide-navigation" aria-label="Præsentationsnavigation">
       <button type="button" class="nav-button" aria-label="Forrige slide" disabled>←</button>
-      <span class="slide-count" aria-label="Slide 1 af 17">01 / 17</span>
+      <span class="slide-count" aria-label="Slide 1 af 18">01 / 18</span>
       <button type="button" class="nav-button" aria-label="Næste slide">→</button>
     </nav>
     <button class="replay nav-button" type="button" aria-label="Afspil åbningsanimation igen" title="Afspil igen">
@@ -400,11 +426,13 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
       count.setAttribute('aria-label', 'Slide ' + (index + 1) + ' af ' + slides.length);
       const isPalette = slides[index].classList.contains('palette-slide');
       const isTypography = slides[index].classList.contains('typography-slide');
+      const isSymbolStory = slides[index].classList.contains('symbol-story-slide');
       presentation.classList.toggle('is-palette-slide', isPalette);
       presentation.classList.toggle('is-typography-slide', isTypography);
+      presentation.classList.toggle('is-symbol-story-slide', isSymbolStory);
       if (replay) {
-        replay.hidden = index !== 0 && !isPalette && !isTypography;
-        replay.setAttribute('aria-label', isPalette ? 'Afspil farveanimation igen' : isTypography ? 'Afspil typografianimation igen' : 'Afspil åbningsanimation igen');
+        replay.hidden = index !== 0 && !isPalette && !isTypography && !isSymbolStory;
+        replay.setAttribute('aria-label', isPalette ? 'Afspil farveanimation igen' : isTypography ? 'Afspil typografianimation igen' : isSymbolStory ? 'Afspil symbolets animation igen' : 'Afspil åbningsanimation igen');
       }
       document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#F8F5EE');
       if (updateUrl) history.replaceState(null, '', index === 0 ? location.pathname + location.search : '#slide-' + (index + 1));
@@ -438,7 +466,7 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
       playReveal().finally(() => cover?.classList.remove('is-preparing'));
     }
     replay?.addEventListener('click', () => {
-      if (slides[current].matches('.palette-slide, .typography-slide')) {
+      if (slides[current].matches('.palette-slide, .typography-slide, .symbol-story-slide')) {
         if (reduceMotion.matches) return;
         const slide = slides[current];
         slide.classList.remove('is-entering');
