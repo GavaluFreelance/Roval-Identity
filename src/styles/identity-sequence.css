@@ -600,9 +600,9 @@
   transform: translateY(-65%);
 }
 .typeface-body .typeface-specimen > span { display: block; }
-.typeface-specimen .typeface-glyph { display: inline; }
+.typeface-specimen .typeface-glyph { display: inline-block; vertical-align: baseline; }
 .typography-slide.is-entering .typeface-glyph {
-  animation: typeface-glyph-in 1ms step-end var(--glyph-delay) both;
+  animation: typeface-glyph-in 40ms linear var(--glyph-delay) both;
 }
 @keyframes typeface-glyph-in {
   from { opacity: 0; }
@@ -621,7 +621,8 @@
 @keyframes typeface-bands {
   0% { grid-template-rows: minmax(0, 43fr) minmax(0, 33fr) minmax(0, 24fr); }
   34% { grid-template-rows: minmax(0, 52fr) minmax(0, 28fr) minmax(0, 20fr); }
-  69% { grid-template-rows: minmax(0, 47fr) minmax(0, 31fr) minmax(0, 22fr); }
+  69% { grid-template-rows: minmax(0, 45fr) minmax(0, 35fr) minmax(0, 20fr); }
+  88% { grid-template-rows: minmax(0, 44fr) minmax(0, 29fr) minmax(0, 27fr); }
   100% { grid-template-rows: minmax(0, 48fr) minmax(0, 30fr) minmax(0, 22fr); }
 }
 @media (max-aspect-ratio: 1/1) {
