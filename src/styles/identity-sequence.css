@@ -825,7 +825,7 @@
 /* The actual two parts of the mark approach one another, then the original
    unchanged symbol takes over. The slide is a brief pause after the purpose. */
 .identity-symbol-story {
-  background: var(--chalk);
+  background: var(--sand);
   color: var(--olive);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
