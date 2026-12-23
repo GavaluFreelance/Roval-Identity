@@ -149,19 +149,25 @@ const asset = (name: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + '/
     </section>
     <section class="slide identity-sequence-slide palette-slide" aria-label="Rovals farvepalet" hidden>
       <div class="identity-sequence-art identity-palette">
-        <div class="palette-column palette-neutrals">
-          <div class="palette-block palette-chalk"><span class="palette-name">Kalk</span><span class="palette-code">#F8F5EE</span></div>
-          <div class="palette-block palette-sand"><span class="palette-name">Sand</span><span class="palette-code">#E5D9C9</span></div>
-          <div class="palette-block palette-olive"><span class="palette-name">Mørk oliven</span><span class="palette-code">#3D402D</span></div>
+        <div class="palette-wing palette-wing-1">
+          <div class="palette-row palette-row-1">
+            <div class="palette-block palette-chalk"><div class="palette-label"><span class="palette-name">Kalk</span><span class="palette-code">#F8F5EE</span></div></div>
+            <div class="palette-block palette-sand"><div class="palette-label"><span class="palette-name">Sand</span><span class="palette-code">#E5D9C9</span></div></div>
+          </div>
+          <div class="palette-row palette-row-2">
+            <div class="palette-block palette-olive"><div class="palette-label"><span class="palette-name">Mørk oliven</span><span class="palette-code">#3D402D</span></div></div>
+            <div class="palette-block palette-clay"><div class="palette-label"><span class="palette-name">Ler</span><span class="palette-code">#CB9075</span></div></div>
+          </div>
         </div>
-        <div class="palette-column palette-core">
-          <div class="palette-block palette-sage"><span class="palette-name">Salvie</span><span class="palette-code">#858972</span></div>
-          <div class="palette-block palette-clay"><span class="palette-name">Ler</span><span class="palette-code">#CB9075</span></div>
-        </div>
-        <div class="palette-column palette-accents">
-          <div class="palette-block palette-muted"><span class="palette-name">Lys oliven</span><span class="palette-code">#B4B29B</span></div>
-          <div class="palette-block palette-ochre-light"><span class="palette-name">Lys okker</span><span class="palette-code">#D6B77D</span></div>
-          <div class="palette-block palette-ochre-deep"><span class="palette-name">Mørk okker</span><span class="palette-code">#C5A365</span></div>
+        <div class="palette-wing palette-wing-2">
+          <div class="palette-row palette-row-3">
+            <div class="palette-block palette-muted"><div class="palette-label"><span class="palette-name">Lys oliven</span><span class="palette-code">#B4B29B</span></div></div>
+            <div class="palette-block palette-sage"><div class="palette-label"><span class="palette-name">Salvie</span><span class="palette-code">#858972</span></div></div>
+          </div>
+          <div class="palette-row palette-row-4">
+            <div class="palette-block palette-ochre-light"><div class="palette-label"><span class="palette-name">Lys okker</span><span class="palette-code">#D6B77D</span></div></div>
+            <div class="palette-block palette-ochre-deep"><div class="palette-label"><span class="palette-name">Mørk okker</span><span class="palette-code">#C5A365</span></div></div>
+          </div>
         </div>
       </div>
     </section>
